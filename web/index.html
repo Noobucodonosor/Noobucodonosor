@@ -10,7 +10,7 @@
     <title>Noobucodonosor — Vetrina Progetti &amp; Playground AI Prescaricati</title>
     <meta
       name="description"
-      content="Consulenza IT, Sistemi di AI Agentica e Prodotti Digitali. Esplora tutti i 7 progetti e prova subito i playground AI su dati prescaricati con modelli a soglia gratuita."
+      content="8 progetti reali di Noobucodonosor: apri le app online o provale qui gratis, senza registrazione."
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
@@ -23,173 +23,36 @@
         </a>
 
         <nav class="nav-links" aria-label="Navigazione principale">
-          <a href="#vetrina">Vetrina (7)</a>
-          <a href="#playground">Playground AI (4)</a>
-          <a href="#locale">Usa in Locale</a>
+          <a href="#vetrina">Progetti</a>
+          <a href="#assistente" class="nav-secondary">Chiedi</a>
           <a href="https://github.com/Noobucodonosor" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
-
-        <div class="engine-controls">
-          <span id="engine-status" class="status-pill" aria-live="polite">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="engine-status-text">Verifica motore...</span>
-          </span>
-          <button type="button" id="open-byok-btn" class="btn btn-sm">Chiave BYOK</button>
-        </div>
       </div>
     </header>
 
     <main id="top">
-      <div id="focus-banner" class="focus-banner" hidden>
-        <div class="container focus-banner-inner">
-          <span id="focus-banner-label">Modalità Focus</span>
-          <a href="./" id="focus-reset-link" class="btn btn-sm">Esplora tutti i 7 progetti</a>
-        </div>
-      </div>
-
       <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <p class="eyebrow">Consulenza IT · AI Agentica · Prodotti Digitali</p>
-            <h1>Prodotti reali, provabili subito con un clic.</h1>
-            <p class="lead">
-              Ogni progetto in vetrina è già <strong>live online</strong> oppure accessibile qui tramite
-              <strong>servizi prescaricati</strong> collegati a un pool di modelli AI con soglie gratuite
-              (Gemini, Groq, OpenRouter), con paracadute BYOK nel browser e analisi locale deterministica.
-            </p>
-
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#playground">Prova i 4 Playground AI</a>
-              <a class="btn" href="#vetrina">Esplora tutti i 7 Progetti</a>
-              <a class="btn btn-slate" href="#locale">Scarica Kit Locale</a>
-            </div>
-
-            <div class="pillars" aria-label="Aree di consulenza">
-              <div class="pillar">
-                <strong>Automazione &amp; AI</strong>
-                <p>Agenti che leggono documenti, qualificano lead e abbattono il lavoro ripetitivo.</p>
-              </div>
-              <div class="pillar">
-                <strong>Prodotti Su Misura</strong>
-                <p>Web app e PWA offline-first pronte per desktop, smartphone e Cloud Run.</p>
-              </div>
-              <div class="pillar">
-                <strong>Sistemi &amp; IoT</strong>
-                <p>Architetture ADR-Driven, controllo costi API e integrazione sensori sul campo.</p>
-              </div>
-            </div>
-          </div>
-
-          <aside class="assistant-card" aria-labelledby="assistant-title">
-            <div class="assistant-header">
-              <div>
-                <p class="eyebrow" style="margin-bottom: 0.15rem">Guida Interattiva</p>
-                <h2 id="assistant-title" style="font-size: 1.15rem">Assistente Noobucodonosor</h2>
-              </div>
-              <span class="badge badge-playground">Contesto Prescaricato</span>
-            </div>
-
-            <div id="assistant-presets" class="assistant-presets" aria-label="Domande rapide"></div>
-
-            <form id="assistant-form" class="assistant-form">
-              <label for="assistant-input" class="sr-only" style="position: absolute; left: -9999px">
-                Chiedi all'assistente sui progetti e servizi
-              </label>
-              <input
-                id="assistant-input"
-                class="input"
-                type="text"
-                placeholder="Chiedi quale progetto fa per te o come lavoriamo..."
-                autocomplete="off"
-                required
-              />
-              <button type="submit" class="btn btn-primary" id="assistant-submit">Chiedi</button>
-            </form>
-
-            <div id="assistant-output" class="ai-output" aria-live="polite">
-              <p>
-                Chiedimi qualsiasi cosa sui <strong>7 progetti in vetrina</strong>, sullo stack o sul
-                funzionamento dei <strong>servizi prescaricati a costo ~€0</strong>.
-              </p>
-            </div>
-            <div id="assistant-meta" class="ai-meta"></div>
-          </aside>
-        </div>
-      </section>
-
-      <section id="azioni-rapide" class="quick-tasks-section">
         <div class="container">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Flussi Diretti · Risultato Solo Testo</p>
-              <h2>Azioni Rapide (5 Tab)</h2>
-              <p class="lead" style="margin-top: 0.4rem">
-                Scegli un’attività e ottieni direttamente il testo risultante dal processo del progetto
-                (lista spesa, estratto libro, scheda video/reel, bollettino zona o lead B2B).
-              </p>
-            </div>
-          </div>
-
-          <div class="tabs" role="tablist" aria-label="Azioni rapide solo testo">
-            <button type="button" class="tab-btn quick-tab-btn" role="tab" data-task="spesa" aria-selected="true">
-              🛒 Genera lista della spesa
-            </button>
-            <button type="button" class="tab-btn quick-tab-btn" role="tab" data-task="libro" aria-selected="false">
-              📖 Leggi un libro
-            </button>
-            <button type="button" class="tab-btn quick-tab-btn" role="tab" data-task="video" aria-selected="false">
-              🎬 Converti un reel o un video
-            </button>
-            <button type="button" class="tab-btn quick-tab-btn" role="tab" data-task="meteo" aria-selected="false">
-              🌦️ Previsioni per una zona
-            </button>
-            <button type="button" class="tab-btn quick-tab-btn" role="tab" data-task="lead" aria-selected="false">
-              🎯 Trova lead per la mia azienda
-            </button>
-          </div>
-
-          <div class="panel quick-task-panel">
-            <div class="assistant-header" style="margin-bottom: 0.6rem">
-              <div>
-                <p id="qt-project-label" class="eyebrow" style="margin-bottom: 0.1rem">Basilico — Rapallo</p>
-                <h3 id="qt-title" style="font-size: 1.05rem">Genera lista della spesa</h3>
-              </div>
-              <span id="qt-status-badge" class="badge badge-live">Solo Testo</span>
-            </div>
-
-            <form id="qt-form" class="quick-task-form">
-              <div class="field" style="margin-bottom: 0.75rem">
-                <label id="qt-input-label" for="qt-input">Cosa vuoi preparare o comprare?</label>
-                <textarea id="qt-input" class="textarea" rows="2" required></textarea>
-              </div>
-              <div class="card-actions" style="margin-bottom: 0.85rem">
-                <button type="submit" id="qt-run-btn" class="btn btn-primary">Genera Testo</button>
-                <button type="button" id="qt-copy-btn" class="btn btn-sm">Copia Testo</button>
-              </div>
-            </form>
-
-            <pre id="qt-output" class="quick-task-output" aria-live="polite">Inserisci una richiesta e premi Genera Testo.</pre>
-            <div id="qt-meta" class="ai-meta"></div>
-            <div id="qt-notice"></div>
-          </div>
+          <h1>Prodotti reali, provabili subito.</h1>
+          <p class="lead">
+            App che funzionano davvero: aprile online o provale qui, gratis e senza registrazione.
+          </p>
+          <ul class="hero-stats" aria-label="In breve">
+            <li><strong id="stat-total">8</strong> progetti</li>
+            <li><strong id="stat-playground">4</strong> provabili qui</li>
+            <li><strong>€0</strong> per provarli</li>
+          </ul>
         </div>
       </section>
 
       <section id="vetrina">
         <div class="container">
           <div class="section-head">
-            <div>
-              <p class="eyebrow">Binario Web Live · Catalogo Completo</p>
-              <h2>Vetrina Progetti (7)</h2>
-            </div>
+            <h2 class="sr-only">Progetti</h2>
             <div class="filter-bar" role="group" aria-label="Filtra progetti">
-              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tutti (7)</button>
-              <button type="button" class="filter-btn" data-filter="playground" aria-pressed="false">
-                Playground AI (4)
-              </button>
-              <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">
-                App Live (3)
-              </button>
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tutti</button>
+              <button type="button" class="filter-btn" data-filter="playground" aria-pressed="false">Provali qui</button>
+              <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">App online</button>
             </div>
           </div>
 
@@ -197,180 +60,183 @@
         </div>
       </section>
 
-      <section id="playground" class="playground-section">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Servizi Prescaricati · Pool Free-Tier + BYOK</p>
-              <h2>Playground AI Interattivo</h2>
-              <p class="lead" style="margin-top: 0.4rem">
-                I 4 progetti che su GitHub Pages sono solo anteprime statiche diventano qui interattivi:
-                scegli un dato prescaricato (zero PII, zero copyright) e lancia l'analisi AI.
-              </p>
-            </div>
-          </div>
+      <section id="assistente" class="assistant-section">
+        <div class="container assistant-wrap">
+          <h2 id="assistant-title">Non sai da dove partire?</h2>
+          <p class="lead">Descrivi cosa ti serve: ti dico quale progetto guardare.</p>
 
-          <div class="tabs" role="tablist" aria-label="Seleziona playground progetto">
-            <button type="button" class="tab-btn" role="tab" data-tab="leslie" aria-selected="true">
-              Leslie — Agency OS
-            </button>
-            <button type="button" class="tab-btn" role="tab" data-tab="kn5" aria-selected="false">
-              kn5 — Knowledge Ingestor
-            </button>
-            <button type="button" class="tab-btn" role="tab" data-tab="resuscipack" aria-selected="false">
-              resuscipack
-            </button>
-            <button type="button" class="tab-btn" role="tab" data-tab="scooterlab" aria-selected="false">
-              ScooterLab — IoT
-            </button>
-          </div>
+          <form id="assistant-form" class="assistant-form">
+            <label for="assistant-input" class="sr-only">Chiedi quale progetto fa per te</label>
+            <input
+              id="assistant-input"
+              class="input"
+              type="text"
+              placeholder="Es. ho un'agenzia, cosa posso provare?"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn btn-primary" id="assistant-submit">Chiedi</button>
+          </form>
+          <div id="assistant-presets" class="assistant-presets" aria-label="Domande suggerite"></div>
 
-          <div class="playground-grid">
-            <div class="panel" id="playground-left"></div>
-
-            <div class="panel">
-              <div class="assistant-header" style="margin-bottom: 0.6rem">
-                <div>
-                  <p class="eyebrow" style="margin-bottom: 0.1rem">Richiesta AI</p>
-                  <h3 id="pg-active-title" style="font-size: 1.05rem">Leslie — Agency OS</h3>
-                </div>
-                <span id="pg-mode-badge" class="badge badge-live">Pronto</span>
-              </div>
-
-              <div class="field">
-                <label for="pg-prompt">Prompt (puoi usare il preset o personalizzarlo)</label>
-                <textarea id="pg-prompt" class="textarea" rows="3"></textarea>
-              </div>
-
-              <div class="card-actions" style="margin-bottom: 0.85rem">
-                <button type="button" id="pg-run-btn" class="btn btn-primary">Esegui Analisi AI</button>
-                <button type="button" id="pg-reset-btn" class="btn btn-sm">Ripristina Preset</button>
-              </div>
-
-              <div id="pg-output" class="ai-output" aria-live="polite">
-                <p>Seleziona un elemento prescaricato a sinistra e premi <strong>Esegui Analisi AI</strong>.</p>
-              </div>
-              <div id="pg-meta" class="ai-meta"></div>
-              <div id="pg-notice"></div>
-            </div>
-          </div>
+          <div id="assistant-output" class="ai-output" aria-live="polite" hidden></div>
+          <div id="assistant-meta" class="ai-meta"></div>
         </div>
       </section>
 
-      <section id="locale">
+      <section id="locale" class="dev-section">
         <div class="container">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Binario Separato · Autonomo &amp; Offline-Ready</p>
-              <h2>Usa in Locale — Pacchetti Prescaricati</h2>
-              <p class="lead" style="margin-top: 0.4rem">
-                Preferisci eseguire i playground sul tuo computer senza passare dal portale online?
-                Questo binario è completamente separato dal proxy web e funziona con la tua chiave gratuita o offline.
-              </p>
-            </div>
-          </div>
+          <details class="dev-details">
+            <summary>Per sviluppatori: kit offline, gateway e stato del motore AI</summary>
 
-          <div class="portable-grid">
-            <article class="portable-card">
-              <span class="badge badge-playground" style="align-self: flex-start">Offline / Data-Sovereignty Kit</span>
-              <h3>noobucodonosor-portable.html</h3>
-              <p style="margin: 0; color: var(--ink-soft); font-size: 0.92rem">
-                Deliverable single-file HTML auto-contenuto (script classico IIFE, zero <code>type="module"</code>) con
-                dataset prescaricati, fallback deterministico offline e BYOK diretto su provider CORS-compatibili
-                (OpenRouter, Groq, Anthropic, Ollama locale).
-              </p>
-              <div class="card-actions">
-                <a class="btn btn-primary" href="./bundles/noobucodonosor-portable.html" download="noobucodonosor-portable.html">
-                  Scarica Offline Kit (.html)
-                </a>
-                <a class="btn" href="https://github.com/Noobucodonosor/Noobucodonosor/releases" target="_blank" rel="noopener noreferrer">
-                  GitHub Releases
-                </a>
-              </div>
-            </article>
+            <p class="dev-status">
+              Stato motore:
+              <span id="engine-status" class="status-pill" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="engine-status-text">Verifica…</span>
+              </span>
+            </p>
 
-            <article class="portable-card">
-              <span class="badge badge-live" style="align-self: flex-start">AI Gateway Standalone (packages/ai-gateway)</span>
-              <h3>Avvia il tuo Gateway Free-Tier in 1 comando</h3>
-              <p style="margin: 0; color: var(--ink-soft); font-size: 0.92rem">
-                Modulo zero-brand isolato (Node.js 22, zero dipendenze npm) con CORS allowlist, ALTCHA PoW self-hosted
-                e rate limiting. Pronto per locale o Cloud Run.
-              </p>
-              <pre><code>git clone https://github.com/Noobucodonosor/Noobucodonosor.git
+            <div class="portable-grid">
+              <article class="portable-card">
+                <h3>Kit offline in un solo file</h3>
+                <p>
+                  <code>noobucodonosor-portable.html</code>: dataset prescaricati, fallback deterministico offline e
+                  BYOK diretto su provider CORS-compatibili (OpenRouter, Groq, Anthropic, Ollama locale).
+                </p>
+                <div class="card-actions">
+                  <a class="btn btn-primary btn-sm" href="./bundles/noobucodonosor-portable.html" download="noobucodonosor-portable.html">
+                    Scarica il kit (.html)
+                  </a>
+                  <a class="btn btn-sm" href="https://github.com/Noobucodonosor/Noobucodonosor/releases" target="_blank" rel="noopener noreferrer">
+                    Releases
+                  </a>
+                </div>
+              </article>
+
+              <article class="portable-card">
+                <h3>Gateway AI free-tier in 1 comando</h3>
+                <p>
+                  <code>packages/ai-gateway</code>: Node.js 22, zero dipendenze, CORS allowlist, ALTCHA PoW e rate
+                  limiting. Pronto per locale o Cloud Run.
+                </p>
+                <pre><code>git clone https://github.com/Noobucodonosor/Noobucodonosor.git
 cd Noobucodonosor
 cp .env.example .env
 node server/index.mjs</code></pre>
-            </article>
-          </div>
+              </article>
+            </div>
+
+            <p class="dev-foot">
+              Architettura documentata negli
+              <a href="https://github.com/Noobucodonosor/Noobucodonosor/tree/main/docs/adr" target="_blank" rel="noopener noreferrer">ADR</a>.
+            </p>
+          </details>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span><strong>Noobucodonosor</strong> · Architettura ADR-Driven (ADR-0001..0004)</span>
-        <span>
-          <a href="https://github.com/Noobucodonosor/Noobucodonosor" target="_blank" rel="noopener noreferrer">Repository</a>
+        <span><strong>Noobucodonosor</strong> · Genova &amp; Rapallo</span>
+        <span class="footer-links">
+          <button type="button" id="open-byok-btn" class="link-btn">Usa la tua chiave AI</button>
+          ·
+          <a href="https://github.com/Noobucodonosor" target="_blank" rel="noopener noreferrer">GitHub</a>
           ·
           <a href="#top">Torna su</a>
         </span>
       </div>
     </footer>
 
+    <!-- Drawer progetto: un solo playground alla volta, aperto dalla card -->
+    <dialog id="pg-drawer" class="drawer" closedby="any" aria-labelledby="pg-active-title">
+      <div class="drawer-body">
+        <div class="drawer-head">
+          <div>
+            <h2 id="pg-active-title">Progetto</h2>
+            <p id="pg-intro" class="drawer-intro"></p>
+          </div>
+          <form method="dialog">
+            <button type="submit" value="cancel" class="btn btn-sm" aria-label="Chiudi">Chiudi</button>
+          </form>
+        </div>
+
+        <div id="playground-left"></div>
+
+        <div class="field">
+          <label for="pg-prompt">La tua richiesta</label>
+          <textarea id="pg-prompt" class="textarea" rows="3"></textarea>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" id="pg-run-btn" class="btn btn-primary">Analizza</button>
+          <span id="pg-mode-badge" class="badge badge-live">Esempio pronto</span>
+        </div>
+
+        <div id="pg-output" class="ai-output" aria-live="polite"></div>
+        <div id="pg-notice"></div>
+        <div id="pg-meta" class="ai-meta"></div>
+      </div>
+    </dialog>
+
     <!-- Native Modal Dialog (no redundant role="dialog" or aria-modal) -->
     <dialog id="byok-dialog" closedby="any" aria-labelledby="byok-title">
       <div class="dialog-body">
         <div class="dialog-header">
-          <h2 id="byok-title" style="font-size: 1.2rem">Configura Chiave BYOK (CORS-Safe)</h2>
+          <h2 id="byok-title" style="font-size: 1.2rem">Usa la tua chiave AI (avanzato)</h2>
           <form method="dialog">
             <button type="submit" value="cancel" class="btn btn-sm" aria-label="Chiudi finestra">Chiudi</button>
           </form>
         </div>
 
         <p style="margin: 0 0 1rem; font-size: 0.88rem; color: var(--ink-soft)">
-          La chiave resta <strong>solo nel tuo browser</strong> (<code>sessionStorage</code> o RAM volatile su
-          Safari <code>file://</code>) e chiama direttamente provider con supporto CORS verificato.
+          Serve solo se l'AI gratuita è occupata. La chiave resta <strong>solo nel tuo browser</strong> e viene
+          inviata direttamente al provider scelto.
         </p>
 
         <form id="byok-form">
           <div class="field">
-            <label for="byok-provider">Provider diretto da browser</label>
+            <label for="byok-provider">Provider</label>
             <select id="byok-provider" class="select" autofocus>
-              <option value="openrouter">OpenRouter — Modelli :free (Default CORS-open)</option>
-              <option value="groq">Groq — Free Tier (CORS-open)</option>
-              <option value="anthropic">Anthropic — Claude Direct Browser</option>
-              <option value="ollama">Ollama Locale — http://localhost:11434 (Offline, 0 chiavi)</option>
+              <option value="openrouter">OpenRouter — modelli gratuiti</option>
+              <option value="groq">Groq — piano gratuito</option>
+              <option value="anthropic">Anthropic — Claude</option>
+              <option value="ollama">Ollama sul tuo computer (nessuna chiave)</option>
             </select>
             <small>
-              Ottieni una chiave gratuita o avvia Ollama:
               <a id="byok-provider-link" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">
-                Apri console provider
+                Ottieni una chiave gratuita
               </a>
             </small>
           </div>
 
           <div class="field">
-            <label for="byok-model">Modello</label>
-            <input id="byok-model" class="input" type="text" value="meta-llama/llama-3.3-70b-instruct:free" />
-          </div>
-
-          <div class="field">
-            <label for="byok-key">API Key (non richiesta per Ollama)</label>
+            <label for="byok-key">Chiave (non serve per Ollama)</label>
             <input id="byok-key" class="input" type="password" placeholder="sk-or-v1-..." autocomplete="off" />
           </div>
 
-          <div class="field">
-            <label style="display: flex; align-items: center; gap: 0.45rem; font-weight: 500; cursor: pointer">
-              <input id="byok-ram-only" type="checkbox" />
-              <span>Solo in RAM (non salvare in <code>sessionStorage</code>)</span>
-            </label>
-          </div>
+          <details class="tech-details">
+            <summary>Opzioni avanzate</summary>
+            <div class="field">
+              <label for="byok-model">Modello</label>
+              <input id="byok-model" class="input" type="text" value="meta-llama/llama-3.3-70b-instruct:free" />
+            </div>
+            <div class="field">
+              <label style="display: flex; align-items: center; gap: 0.45rem; font-weight: 500; cursor: pointer">
+                <input id="byok-ram-only" type="checkbox" />
+                <span>Non salvare la chiave nemmeno per questa sessione</span>
+              </label>
+            </div>
+            <div class="dialog-actions" style="justify-content: flex-start; margin-top: 0">
+              <button type="button" id="byok-export-btn" class="btn btn-sm">Esporta JSON</button>
+              <button type="button" id="byok-import-btn" class="btn btn-sm">Importa JSON</button>
+            </div>
+          </details>
 
-          <div class="dialog-actions" style="flex-wrap: wrap">
-            <button type="button" id="byok-export-btn" class="btn btn-sm">Esporta JSON</button>
-            <button type="button" id="byok-import-btn" class="btn btn-sm">Importa JSON</button>
-            <button type="button" id="byok-clear-btn" class="btn btn-sm">Rimuovi Chiave</button>
-            <button type="submit" class="btn btn-primary">Salva in Sessione</button>
+          <div class="dialog-actions">
+            <button type="button" id="byok-clear-btn" class="btn btn-sm">Rimuovi chiave</button>
+            <button type="submit" class="btn btn-primary">Salva</button>
           </div>
         </form>
       </div>

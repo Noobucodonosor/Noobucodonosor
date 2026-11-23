@@ -10,7 +10,7 @@
     <title>Noobucodonosor — Kit Locale Portabile (Offline + BYOK Free-Tier)</title>
     <meta
       name="description"
-      content="Consulenza IT, Sistemi di AI Agentica e Prodotti Digitali. Esplora tutti i 7 progetti e prova subito i playground AI su dati prescaricati con modelli a soglia gratuita."
+      content="8 progetti reali di Noobucodonosor: apri le app online o provale qui gratis, senza registrazione."
     />
     <style>
 :root {
@@ -24,12 +24,11 @@
   --slate: #1c364d;
   --ok: #1b7a46;
   --ok-bg: #e6f5ec;
-  --warn: #8a5600;
-  --warn-bg: #fdf3dc;
   --border: #dcd7cc;
   --radius: 12px;
   --radius-sm: 8px;
   --shadow: 0 2px 12px rgba(21, 24, 30, 0.05);
+  --header-h: 56px;
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -42,6 +41,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 0.5rem);
 }
 
 body {
@@ -51,6 +51,7 @@ body {
   font-family: var(--font-sans);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 a {
@@ -63,12 +64,24 @@ a:hover {
   color: var(--accent);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .container {
   width: min(1140px, 92vw);
   margin-inline: auto;
 }
 
-/* Header */
+/* Header: una sola riga, anche su mobile */
 .site-header {
   position: sticky;
   top: 0;
@@ -83,19 +96,18 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 64px;
-  flex-wrap: wrap;
-  padding-block: 0.5rem;
+  min-height: var(--header-h);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   text-decoration: none;
   color: var(--ink);
   font-weight: 700;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .brand-mark {
@@ -115,7 +127,6 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 1.15rem;
-  flex-wrap: wrap;
   font-size: 0.92rem;
 }
 
@@ -123,48 +134,11 @@ a:hover {
   text-decoration: none;
   color: var(--ink-soft);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .nav-links a:hover {
   color: var(--ink);
-}
-
-.engine-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--ink-soft);
-}
-
-.status-pill.is-live {
-  background: var(--ok-bg);
-  border-color: #b7e2c8;
-  color: var(--ok);
-}
-
-.status-pill.is-byok {
-  background: #e8eff6;
-  border-color: #bfd1e3;
-  color: var(--slate);
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor;
 }
 
 /* Buttons */
@@ -196,6 +170,11 @@ a:hover {
   transform: translateY(1px);
 }
 
+.btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
@@ -208,21 +187,25 @@ a:hover {
   color: #fff;
 }
 
-.btn-slate {
-  background: var(--slate);
-  border-color: var(--slate);
-  color: #fff;
-}
-
-.btn-slate:hover {
-  background: #14283a;
-  border-color: #14283a;
-  color: #fff;
-}
-
 .btn-sm {
   padding: 0.38rem 0.72rem;
   font-size: 0.82rem;
+}
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--slate);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--accent);
 }
 
 /* Sections */
@@ -236,17 +219,7 @@ main section {
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  margin-bottom: 1.5rem;
-}
-
-.eyebrow {
-  margin: 0 0 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  font-weight: 700;
+  margin-bottom: 1.25rem;
 }
 
 h1,
@@ -258,207 +231,47 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  max-width: 18ch;
+  font-size: clamp(2rem, 4vw, 3rem);
 }
 
 h2 {
-  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
 }
 
 .lead {
   color: var(--ink-soft);
-  font-size: 1.05rem;
-  max-width: 62ch;
-  margin: 0.85rem 0 0;
+  font-size: 1.08rem;
+  max-width: 58ch;
+  margin: 0.6rem 0 0;
 }
 
-/* Hero + Assistant */
-.hero {
-  padding-top: 3.5rem;
-  border-bottom: 1px solid var(--border);
+/* Hero: corto, la vetrina è la protagonista */
+main .hero {
+  padding-block: 2.5rem 0.5rem;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 2rem;
-  align-items: start;
-}
-
-.hero-actions {
+.hero-stats {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-
-.pillars {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: 2rem;
-}
-
-.pillar {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 0.9rem;
-}
-
-.pillar strong {
-  display: block;
-  font-size: 0.88rem;
-  margin-bottom: 0.25rem;
-}
-
-.pillar p {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--ink-soft);
-}
-
-/* Assistant Card */
-.assistant-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  box-shadow: var(--shadow);
-}
-
-.assistant-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.85rem;
-}
-
-.assistant-presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-bottom: 0.85rem;
-}
-
-.chip {
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 0.3rem 0.68rem;
-  font: inherit;
-  font-size: 0.78rem;
-  cursor: pointer;
-  text-align: left;
-}
-
-.chip:hover {
-  border-color: var(--accent);
-  color: var(--accent-dark);
-}
-
-.assistant-form {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.input,
-.textarea,
-.select {
-  width: 100%;
-  padding: 0.62rem 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.92rem;
-}
-
-.input:focus,
-.textarea:focus,
-.select:focus {
-  outline: 2px solid rgba(196, 73, 34, 0.28);
-  border-color: var(--accent);
-}
-
-.ai-output {
-  margin-top: 0.9rem;
-  padding: 0.95rem 1rem;
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  font-size: 0.9rem;
-  min-height: 92px;
-}
-
-.ai-output p {
-  margin: 0 0 0.55rem;
-}
-
-.ai-output p:last-child {
-  margin-bottom: 0;
-}
-
-.ai-output ul,
-.ai-output ol {
-  margin: 0.35rem 0 0.65rem;
-  padding-left: 1.25rem;
-}
-
-.ai-output pre {
-  margin: 0.5rem 0;
-  padding: 0.75rem;
-  background: #1b2028;
-  color: #f3f5f8;
-  border-radius: 6px;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-}
-
-.ai-output code {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-  background: rgba(28, 54, 77, 0.08);
-  padding: 0.1rem 0.3rem;
-  border-radius: 4px;
-}
-
-.ai-output pre code {
-  background: transparent;
+  gap: 0.4rem 1.6rem;
+  margin: 1rem 0 0;
   padding: 0;
-}
-
-.ai-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.65rem;
-  font-size: 0.78rem;
   color: var(--ink-soft);
+  font-size: 0.95rem;
 }
 
-.notice-bar {
-  margin-top: 0.6rem;
-  padding: 0.55rem 0.75rem;
-  border-radius: var(--radius-sm);
-  background: var(--warn-bg);
-  color: var(--warn);
-  font-size: 0.8rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  flex-wrap: wrap;
+.hero-stats strong {
+  color: var(--ink);
+  font-size: 1.15rem;
+  margin-right: 0.2rem;
 }
 
-/* Showcase Grid */
+main #vetrina {
+  padding-top: 1.25rem;
+}
+
+/* Filters */
 .filter-bar {
   display: flex;
   gap: 0.45rem;
@@ -466,13 +279,13 @@ h2 {
 }
 
 .filter-btn {
-  padding: 0.4rem 0.8rem;
+  padding: 0.4rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink-soft);
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -483,9 +296,10 @@ h2 {
   color: #fff;
 }
 
+/* Showcase Grid */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.2rem;
 }
 
@@ -497,12 +311,14 @@ h2 {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow);
+  min-width: 0;
 }
 
 .project-thumb {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: contain;
   background: var(--surface-muted);
   border-bottom: 1px solid var(--border);
   display: block;
@@ -512,21 +328,20 @@ h2 {
   padding: 1.05rem;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
   flex: 1;
 }
 
-.project-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.45rem;
+.project-body h3 {
+  font-size: 1.1rem;
 }
 
-.project-cat {
-  font-size: 0.75rem;
+.project-pitch {
+  margin: 0 0 0.35rem;
   color: var(--ink-soft);
-  font-weight: 600;
+  font-size: 0.93rem;
+  flex: 1;
 }
 
 .badge {
@@ -547,18 +362,44 @@ h2 {
   color: var(--accent-dark);
 }
 
-.project-body p {
-  margin: 0.55rem 0 0.9rem;
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Dettagli tecnici: chiusi a riposo */
+.tech-details {
+  width: 100%;
+  font-size: 0.84rem;
   color: var(--ink-soft);
-  font-size: 0.88rem;
-  flex: 1;
+}
+
+.tech-details > summary {
+  cursor: pointer;
+  width: fit-content;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.tech-details > summary:hover {
+  color: var(--ink);
+}
+
+.tech-details[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+.tech-details p {
+  margin: 0 0 0.6rem;
 }
 
 .tag-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin-bottom: 0.95rem;
+  margin-bottom: 0.7rem;
 }
 
 .tag {
@@ -570,101 +411,256 @@ h2 {
   color: var(--ink-soft);
 }
 
-.card-actions {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-/* Playground Workspace */
-.playground-section {
-  background: var(--surface);
+/* Assistant */
+.assistant-section {
   border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
 }
 
-.tabs {
+.assistant-wrap {
+  max-width: 720px;
+}
+
+.assistant-form {
   display: flex;
   gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.assistant-presets {
+  display: flex;
   flex-wrap: wrap;
-  margin-bottom: 1.25rem;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
 }
 
-.tab-btn {
-  padding: 0.55rem 0.95rem;
-  border-radius: var(--radius-sm);
+.chip {
   border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--ink-soft);
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.tab-btn[aria-selected="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.quick-tasks-section {
-  padding-block: 2rem 1rem;
-}
-
-.quick-task-panel {
-  max-width: 920px;
-}
-
-.quick-task-output {
-  margin: 0;
-  padding: 1rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--bg-soft, #f8fafc);
+  background: var(--surface);
   color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.88rem;
-  line-height: 1.55;
-  white-space: pre-wrap;
-  word-break: break-word;
-  min-height: 5.5rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-align: left;
 }
 
-.playground-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 1.5rem;
-  align-items: start;
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
 }
 
-.panel {
-  background: var(--bg);
+/* Inputs */
+.input,
+.textarea,
+.select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.62rem 0.8rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  outline: 2px solid rgba(196, 73, 34, 0.28);
+  border-color: var(--accent);
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.inline-row {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.inline-row .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* AI output */
+.ai-output {
+  margin-top: 0.9rem;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ai-output p {
+  margin: 0 0 0.55rem;
+}
+
+.ai-output p:last-child {
+  margin-bottom: 0;
+}
+
+.ai-output h3 {
+  font-size: 1rem;
+  margin: 0.4rem 0 0.4rem;
+}
+
+.ai-output ul,
+.ai-output ol {
+  margin: 0.35rem 0 0.65rem;
+  padding-left: 1.25rem;
+}
+
+.ai-output details {
+  margin: 0.5rem 0;
+  font-size: 0.84rem;
+}
+
+.ai-output details > summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.ai-output pre {
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  background: #1b2028;
+  color: #f3f5f8;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.ai-output code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(28, 54, 77, 0.08);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
+
+.ai-output pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.ai-meta {
+  margin-top: 0.65rem;
+}
+
+.notice-bar {
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Drawer progetto (pannello laterale su desktop, foglio dal basso su mobile) */
+dialog.drawer:modal {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(580px, 100vw);
+  max-width: 100vw;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: -20px 0 60px rgba(21, 24, 30, 0.18);
+  overscroll-behavior: contain;
+}
+
+.drawer-body {
+  height: 100%;
+  overflow-y: auto;
+  padding: 1.35rem;
+}
+
+.drawer-body > * {
+  min-width: 0;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.drawer-head h2 {
+  font-size: 1.3rem;
+}
+
+.drawer-intro {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+}
+
+.drawer-summary {
+  margin: 0 0 0.6rem;
+  font-size: 0.98rem;
+}
+
+.drawer-note {
+  margin: 0.4rem 0 0.8rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+#playground-left {
+  margin-bottom: 0.4rem;
+}
+
+#playground-left .tech-details {
+  margin-bottom: 0.9rem;
 }
 
 .preset-list {
   display: grid;
-  gap: 0.55rem;
-  margin-block: 0.8rem 1rem;
+  gap: 0.5rem;
+  margin-block: 0 1rem;
 }
 
 .preset-item {
   width: 100%;
   text-align: left;
-  padding: 0.75rem;
+  padding: 0.7rem 0.8rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
   cursor: pointer;
   font: inherit;
+  min-width: 0;
+}
+
+.preset-item.is-static {
+  cursor: default;
 }
 
 .preset-item strong {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--ink);
 }
 
@@ -672,7 +668,7 @@ h2 {
   display: block;
   font-size: 0.8rem;
   color: var(--ink-soft);
-  margin-top: 0.2rem;
+  margin-top: 0.15rem;
 }
 
 .preset-item.is-selected {
@@ -694,7 +690,6 @@ h2 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.55rem;
-  margin-bottom: 0.8rem;
 }
 
 .kpi {
@@ -711,26 +706,90 @@ h2 {
 }
 
 .kpi strong {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-family: var(--font-mono);
+  color: var(--ink);
 }
 
-/* Separate Local / Portable Binary Section */
+/* Sezione sviluppatori: chiusa a riposo */
+main .dev-section {
+  padding-block: 1rem 2rem;
+}
+
+.dev-details > summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.dev-details[open] > summary {
+  margin-bottom: 1rem;
+}
+
+.dev-status {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin: 0 0 1rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+}
+
+.status-pill.is-live {
+  background: var(--ok-bg);
+  border-color: #b7e2c8;
+  color: var(--ok);
+}
+
+.status-pill.is-byok {
+  background: #e8eff6;
+  border-color: #bfd1e3;
+  color: var(--slate);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
 .portable-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .portable-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.4rem;
-  box-shadow: var(--shadow);
+  padding: 1.2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.portable-card h3 {
+  font-size: 1.02rem;
+}
+
+.portable-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
 }
 
 .portable-card pre {
@@ -740,14 +799,20 @@ h2 {
   color: #f3f5f8;
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   overflow-x: auto;
+}
+
+.dev-foot {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin: 1rem 0 0;
 }
 
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
-  padding-block: 2rem;
+  padding-block: 1.6rem;
   color: var(--ink-soft);
   font-size: 0.88rem;
 }
@@ -757,26 +822,24 @@ h2 {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.75rem 1rem;
 }
 
-/* Native Modal Dialog (modern-web-guidance compliant) */
-dialog:modal {
+/* Native Modal Dialog (BYOK) */
+dialog#byok-dialog:modal {
   overscroll-behavior: contain;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0;
-  width: min(520px, 92vw);
+  width: min(480px, 92vw);
   background: var(--surface);
   color: var(--ink);
   box-shadow: 0 20px 60px rgba(21, 24, 30, 0.22);
 }
 
 dialog::backdrop {
-  background: rgba(21, 24, 30, 0.52);
-  backdrop-filter: blur(3px);
-  overflow: hidden;
-  overscroll-behavior: contain;
+  background: rgba(21, 24, 30, 0.45);
+  backdrop-filter: blur(2px);
 }
 
 .dialog-body {
@@ -797,7 +860,7 @@ dialog::backdrop {
 
 .field label {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 600;
   margin-bottom: 0.3rem;
 }
@@ -805,51 +868,69 @@ dialog::backdrop {
 .field small {
   display: block;
   color: var(--ink-soft);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   margin-top: 0.3rem;
 }
 
 .dialog-actions {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 0.6rem;
   margin-top: 1.2rem;
 }
 
-.focus-banner {
-  background: var(--surface-alt, #eef2f6);
-  border-bottom: 1px solid var(--border, #d9e2ec);
-  padding: 0.65rem 0;
-}
-
-.focus-banner-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-body.is-focused-app .hero,
-body.is-focused-app #vetrina,
-body.is-focused-app #locale {
-  display: none;
-}
-
 @media (max-width: 900px) {
-  .hero-grid,
-  .playground-grid,
   .portable-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .pillars {
     grid-template-columns: 1fr;
   }
 
   .kpi-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-secondary {
+    display: none;
+  }
+
+  main .hero {
+    padding-top: 1.75rem;
+  }
+
+  main section {
+    padding-block: 2.25rem;
+  }
+
+  dialog.drawer:modal {
+    margin: auto 0 0 0;
+    width: 100vw;
+    height: auto;
+    max-height: 92dvh;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -20px 60px rgba(21, 24, 30, 0.18);
+  }
+
+  .drawer-body {
+    max-height: 92dvh;
+    padding: 1.1rem;
+  }
+
+  .assistant-form .btn {
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn {
+    transition: none;
   }
 }
 
@@ -864,173 +945,36 @@ body.is-focused-app #locale {
         </a>
 
         <nav class="nav-links" aria-label="Navigazione principale">
-          <a href="#vetrina">Vetrina (7)</a>
-          <a href="#playground">Playground AI (4)</a>
-          <span class="badge badge-playground">Edizione Locale Portabile</span>
+          <a href="#vetrina">Progetti</a>
+          <a href="#assistente" class="nav-secondary">Chiedi</a>
           <a href="https://github.com/Noobucodonosor" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
-
-        <div class="engine-controls">
-          <span id="engine-status" class="status-pill" aria-live="polite">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="engine-status-text">Verifica motore...</span>
-          </span>
-          <button type="button" id="open-byok-btn" class="btn btn-sm">Chiave BYOK</button>
-        </div>
       </div>
     </header>
 
     <main id="top">
-      <div id="focus-banner" class="focus-banner" hidden>
-        <div class="container focus-banner-inner">
-          <span id="focus-banner-label">Modalità Focus</span>
-          <a href="./" id="focus-reset-link" class="btn btn-sm">Esplora tutti i 7 progetti</a>
-        </div>
-      </div>
-
       <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <p class="eyebrow">Consulenza IT · AI Agentica · Prodotti Digitali</p>
-            <h1>Prodotti reali, provabili subito con un clic.</h1>
-            <p class="lead">
-              Ogni progetto in vetrina è già <strong>live online</strong> oppure accessibile qui tramite
-              <strong>servizi prescaricati</strong> collegati a un pool di modelli AI con soglie gratuite
-              (Gemini, Groq, OpenRouter), con paracadute BYOK nel browser e analisi locale deterministica.
-            </p>
-
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#playground">Prova i 4 Playground AI</a>
-              <a class="btn" href="#vetrina">Esplora tutti i 7 Progetti</a>
-              <button type="button" class="btn btn-slate" onclick="document.getElementById('open-byok-btn').click()">Configura BYOK Gratis</button>
-            </div>
-
-            <div class="pillars" aria-label="Aree di consulenza">
-              <div class="pillar">
-                <strong>Automazione &amp; AI</strong>
-                <p>Agenti che leggono documenti, qualificano lead e abbattono il lavoro ripetitivo.</p>
-              </div>
-              <div class="pillar">
-                <strong>Prodotti Su Misura</strong>
-                <p>Web app e PWA offline-first pronte per desktop, smartphone e Cloud Run.</p>
-              </div>
-              <div class="pillar">
-                <strong>Sistemi &amp; IoT</strong>
-                <p>Architetture ADR-Driven, controllo costi API e integrazione sensori sul campo.</p>
-              </div>
-            </div>
-          </div>
-
-          <aside class="assistant-card" aria-labelledby="assistant-title">
-            <div class="assistant-header">
-              <div>
-                <p class="eyebrow" style="margin-bottom: 0.15rem">Guida Interattiva</p>
-                <h2 id="assistant-title" style="font-size: 1.15rem">Assistente Noobucodonosor</h2>
-              </div>
-              <span class="badge badge-playground">Contesto Prescaricato</span>
-            </div>
-
-            <div id="assistant-presets" class="assistant-presets" aria-label="Domande rapide"></div>
-
-            <form id="assistant-form" class="assistant-form">
-              <label for="assistant-input" class="sr-only" style="position: absolute; left: -9999px">
-                Chiedi all'assistente sui progetti e servizi
-              </label>
-              <input
-                id="assistant-input"
-                class="input"
-                type="text"
-                placeholder="Chiedi quale progetto fa per te o come lavoriamo..."
-                autocomplete="off"
-                required
-              />
-              <button type="submit" class="btn btn-primary" id="assistant-submit">Chiedi</button>
-            </form>
-
-            <div id="assistant-output" class="ai-output" aria-live="polite">
-              <p>
-                Chiedimi qualsiasi cosa sui <strong>7 progetti in vetrina</strong>, sullo stack o sul
-                funzionamento dei <strong>servizi prescaricati a costo ~€0</strong>.
-              </p>
-            </div>
-            <div id="assistant-meta" class="ai-meta"></div>
-          </aside>
-        </div>
-      </section>
-
-      <section id="azioni-rapide" class="quick-tasks-section">
         <div class="container">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Flussi Diretti · Risultato Solo Testo</p>
-              <h2>Azioni Rapide (5 Tab)</h2>
-              <p class="lead" style="margin-top: 0.4rem">
-                Scegli un’attività e ottieni direttamente il testo risultante dal processo del progetto
-                (lista spesa, estratto libro, scheda video/reel, bollettino zona o lead B2B).
-              </p>
-            </div>
-          </div>
-
-          <div class="tabs" role="tablist" aria-label="Azioni rapide solo testo">
-            <button type="button" class="tab-btn quick-tab-btn" role="tab" data-task="spesa" aria-selected="true">
-              🛒 Genera lista della spesa
-            </button>
-            <button type="button" class="tab-btn quick-tab-btn" role="tab" data-task="libro" aria-selected="false">
-              📖 Leggi un libro
-            </button>
-            <button type="button" class="tab-btn quick-tab-btn" role="tab" data-task="video" aria-selected="false">
-              🎬 Converti un reel o un video
-            </button>
-            <button type="button" class="tab-btn quick-tab-btn" role="tab" data-task="meteo" aria-selected="false">
-              🌦️ Previsioni per una zona
-            </button>
-            <button type="button" class="tab-btn quick-tab-btn" role="tab" data-task="lead" aria-selected="false">
-              🎯 Trova lead per la mia azienda
-            </button>
-          </div>
-
-          <div class="panel quick-task-panel">
-            <div class="assistant-header" style="margin-bottom: 0.6rem">
-              <div>
-                <p id="qt-project-label" class="eyebrow" style="margin-bottom: 0.1rem">Basilico — Rapallo</p>
-                <h3 id="qt-title" style="font-size: 1.05rem">Genera lista della spesa</h3>
-              </div>
-              <span id="qt-status-badge" class="badge badge-live">Solo Testo</span>
-            </div>
-
-            <form id="qt-form" class="quick-task-form">
-              <div class="field" style="margin-bottom: 0.75rem">
-                <label id="qt-input-label" for="qt-input">Cosa vuoi preparare o comprare?</label>
-                <textarea id="qt-input" class="textarea" rows="2" required></textarea>
-              </div>
-              <div class="card-actions" style="margin-bottom: 0.85rem">
-                <button type="submit" id="qt-run-btn" class="btn btn-primary">Genera Testo</button>
-                <button type="button" id="qt-copy-btn" class="btn btn-sm">Copia Testo</button>
-              </div>
-            </form>
-
-            <pre id="qt-output" class="quick-task-output" aria-live="polite">Inserisci una richiesta e premi Genera Testo.</pre>
-            <div id="qt-meta" class="ai-meta"></div>
-            <div id="qt-notice"></div>
-          </div>
+          <h1>Prodotti reali, provabili subito.</h1>
+          <p class="lead">
+            App che funzionano davvero: aprile online o provale qui, gratis e senza registrazione.
+          </p>
+          <ul class="hero-stats" aria-label="In breve">
+            <li><strong id="stat-total">8</strong> progetti</li>
+            <li><strong id="stat-playground">4</strong> provabili qui</li>
+            <li><strong>€0</strong> per provarli</li>
+          </ul>
         </div>
       </section>
 
       <section id="vetrina">
         <div class="container">
           <div class="section-head">
-            <div>
-              <p class="eyebrow">Binario Web Live · Catalogo Completo</p>
-              <h2>Vetrina Progetti (7)</h2>
-            </div>
+            <h2 class="sr-only">Progetti</h2>
             <div class="filter-bar" role="group" aria-label="Filtra progetti">
-              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tutti (7)</button>
-              <button type="button" class="filter-btn" data-filter="playground" aria-pressed="false">
-                Playground AI (4)
-              </button>
-              <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">
-                App Live (3)
-              </button>
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tutti</button>
+              <button type="button" class="filter-btn" data-filter="playground" aria-pressed="false">Provali qui</button>
+              <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">App online</button>
             </div>
           </div>
 
@@ -1038,63 +982,27 @@ body.is-focused-app #locale {
         </div>
       </section>
 
-      <section id="playground" class="playground-section">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Servizi Prescaricati · Pool Free-Tier + BYOK</p>
-              <h2>Playground AI Interattivo</h2>
-              <p class="lead" style="margin-top: 0.4rem">
-                I 4 progetti che su GitHub Pages sono solo anteprime statiche diventano qui interattivi:
-                scegli un dato prescaricato (zero PII, zero copyright) e lancia l'analisi AI.
-              </p>
-            </div>
-          </div>
+      <section id="assistente" class="assistant-section">
+        <div class="container assistant-wrap">
+          <h2 id="assistant-title">Non sai da dove partire?</h2>
+          <p class="lead">Descrivi cosa ti serve: ti dico quale progetto guardare.</p>
 
-          <div class="tabs" role="tablist" aria-label="Seleziona playground progetto">
-            <button type="button" class="tab-btn" role="tab" data-tab="leslie" aria-selected="true">
-              Leslie — Agency OS
-            </button>
-            <button type="button" class="tab-btn" role="tab" data-tab="kn5" aria-selected="false">
-              kn5 — Knowledge Ingestor
-            </button>
-            <button type="button" class="tab-btn" role="tab" data-tab="resuscipack" aria-selected="false">
-              resuscipack
-            </button>
-            <button type="button" class="tab-btn" role="tab" data-tab="scooterlab" aria-selected="false">
-              ScooterLab — IoT
-            </button>
-          </div>
+          <form id="assistant-form" class="assistant-form">
+            <label for="assistant-input" class="sr-only">Chiedi quale progetto fa per te</label>
+            <input
+              id="assistant-input"
+              class="input"
+              type="text"
+              placeholder="Es. ho un'agenzia, cosa posso provare?"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn btn-primary" id="assistant-submit">Chiedi</button>
+          </form>
+          <div id="assistant-presets" class="assistant-presets" aria-label="Domande suggerite"></div>
 
-          <div class="playground-grid">
-            <div class="panel" id="playground-left"></div>
-
-            <div class="panel">
-              <div class="assistant-header" style="margin-bottom: 0.6rem">
-                <div>
-                  <p class="eyebrow" style="margin-bottom: 0.1rem">Richiesta AI</p>
-                  <h3 id="pg-active-title" style="font-size: 1.05rem">Leslie — Agency OS</h3>
-                </div>
-                <span id="pg-mode-badge" class="badge badge-live">Pronto</span>
-              </div>
-
-              <div class="field">
-                <label for="pg-prompt">Prompt (puoi usare il preset o personalizzarlo)</label>
-                <textarea id="pg-prompt" class="textarea" rows="3"></textarea>
-              </div>
-
-              <div class="card-actions" style="margin-bottom: 0.85rem">
-                <button type="button" id="pg-run-btn" class="btn btn-primary">Esegui Analisi AI</button>
-                <button type="button" id="pg-reset-btn" class="btn btn-sm">Ripristina Preset</button>
-              </div>
-
-              <div id="pg-output" class="ai-output" aria-live="polite">
-                <p>Seleziona un elemento prescaricato a sinistra e premi <strong>Esegui Analisi AI</strong>.</p>
-              </div>
-              <div id="pg-meta" class="ai-meta"></div>
-              <div id="pg-notice"></div>
-            </div>
-          </div>
+          <div id="assistant-output" class="ai-output" aria-live="polite" hidden></div>
+          <div id="assistant-meta" class="ai-meta"></div>
         </div>
       </section>
 
@@ -1103,69 +1011,105 @@ body.is-focused-app #locale {
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span><strong>Noobucodonosor</strong> · Architettura ADR-Driven (ADR-0001..0004)</span>
-        <span>
-          <a href="https://github.com/Noobucodonosor/Noobucodonosor" target="_blank" rel="noopener noreferrer">Repository</a>
+        <span><strong>Noobucodonosor</strong> · Edizione locale portabile</span>
+        <span class="footer-links">
+          <button type="button" id="open-byok-btn" class="link-btn">Usa la tua chiave AI</button>
+          ·
+          <a href="https://github.com/Noobucodonosor" target="_blank" rel="noopener noreferrer">GitHub</a>
           ·
           <a href="#top">Torna su</a>
         </span>
       </div>
     </footer>
 
+    <!-- Drawer progetto: un solo playground alla volta, aperto dalla card -->
+    <dialog id="pg-drawer" class="drawer" closedby="any" aria-labelledby="pg-active-title">
+      <div class="drawer-body">
+        <div class="drawer-head">
+          <div>
+            <h2 id="pg-active-title">Progetto</h2>
+            <p id="pg-intro" class="drawer-intro"></p>
+          </div>
+          <form method="dialog">
+            <button type="submit" value="cancel" class="btn btn-sm" aria-label="Chiudi">Chiudi</button>
+          </form>
+        </div>
+
+        <div id="playground-left"></div>
+
+        <div class="field">
+          <label for="pg-prompt">La tua richiesta</label>
+          <textarea id="pg-prompt" class="textarea" rows="3"></textarea>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" id="pg-run-btn" class="btn btn-primary">Analizza</button>
+          <span id="pg-mode-badge" class="badge badge-live">Esempio pronto</span>
+        </div>
+
+        <div id="pg-output" class="ai-output" aria-live="polite"></div>
+        <div id="pg-notice"></div>
+        <div id="pg-meta" class="ai-meta"></div>
+      </div>
+    </dialog>
+
     <!-- Native Modal Dialog (no redundant role="dialog" or aria-modal) -->
     <dialog id="byok-dialog" closedby="any" aria-labelledby="byok-title">
       <div class="dialog-body">
         <div class="dialog-header">
-          <h2 id="byok-title" style="font-size: 1.2rem">Configura Chiave BYOK (CORS-Safe)</h2>
+          <h2 id="byok-title" style="font-size: 1.2rem">Usa la tua chiave AI (avanzato)</h2>
           <form method="dialog">
             <button type="submit" value="cancel" class="btn btn-sm" aria-label="Chiudi finestra">Chiudi</button>
           </form>
         </div>
 
         <p style="margin: 0 0 1rem; font-size: 0.88rem; color: var(--ink-soft)">
-          La chiave resta <strong>solo nel tuo browser</strong> (<code>sessionStorage</code> o RAM volatile su
-          Safari <code>file://</code>) e chiama direttamente provider con supporto CORS verificato.
+          Serve solo se l'AI gratuita è occupata. La chiave resta <strong>solo nel tuo browser</strong> e viene
+          inviata direttamente al provider scelto.
         </p>
 
         <form id="byok-form">
           <div class="field">
-            <label for="byok-provider">Provider diretto da browser</label>
+            <label for="byok-provider">Provider</label>
             <select id="byok-provider" class="select" autofocus>
-              <option value="openrouter">OpenRouter — Modelli :free (Default CORS-open)</option>
-              <option value="groq">Groq — Free Tier (CORS-open)</option>
-              <option value="anthropic">Anthropic — Claude Direct Browser</option>
-              <option value="ollama">Ollama Locale — http://localhost:11434 (Offline, 0 chiavi)</option>
+              <option value="openrouter">OpenRouter — modelli gratuiti</option>
+              <option value="groq">Groq — piano gratuito</option>
+              <option value="anthropic">Anthropic — Claude</option>
+              <option value="ollama">Ollama sul tuo computer (nessuna chiave)</option>
             </select>
             <small>
-              Ottieni una chiave gratuita o avvia Ollama:
               <a id="byok-provider-link" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">
-                Apri console provider
+                Ottieni una chiave gratuita
               </a>
             </small>
           </div>
 
           <div class="field">
-            <label for="byok-model">Modello</label>
-            <input id="byok-model" class="input" type="text" value="meta-llama/llama-3.3-70b-instruct:free" />
-          </div>
-
-          <div class="field">
-            <label for="byok-key">API Key (non richiesta per Ollama)</label>
+            <label for="byok-key">Chiave (non serve per Ollama)</label>
             <input id="byok-key" class="input" type="password" placeholder="sk-or-v1-..." autocomplete="off" />
           </div>
 
-          <div class="field">
-            <label style="display: flex; align-items: center; gap: 0.45rem; font-weight: 500; cursor: pointer">
-              <input id="byok-ram-only" type="checkbox" />
-              <span>Solo in RAM (non salvare in <code>sessionStorage</code>)</span>
-            </label>
-          </div>
+          <details class="tech-details">
+            <summary>Opzioni avanzate</summary>
+            <div class="field">
+              <label for="byok-model">Modello</label>
+              <input id="byok-model" class="input" type="text" value="meta-llama/llama-3.3-70b-instruct:free" />
+            </div>
+            <div class="field">
+              <label style="display: flex; align-items: center; gap: 0.45rem; font-weight: 500; cursor: pointer">
+                <input id="byok-ram-only" type="checkbox" />
+                <span>Non salvare la chiave nemmeno per questa sessione</span>
+              </label>
+            </div>
+            <div class="dialog-actions" style="justify-content: flex-start; margin-top: 0">
+              <button type="button" id="byok-export-btn" class="btn btn-sm">Esporta JSON</button>
+              <button type="button" id="byok-import-btn" class="btn btn-sm">Importa JSON</button>
+            </div>
+          </details>
 
-          <div class="dialog-actions" style="flex-wrap: wrap">
-            <button type="button" id="byok-export-btn" class="btn btn-sm">Esporta JSON</button>
-            <button type="button" id="byok-import-btn" class="btn btn-sm">Importa JSON</button>
-            <button type="button" id="byok-clear-btn" class="btn btn-sm">Rimuovi Chiave</button>
-            <button type="submit" class="btn btn-primary">Salva in Sessione</button>
+          <div class="dialog-actions">
+            <button type="button" id="byok-clear-btn" class="btn btn-sm">Rimuovi chiave</button>
+            <button type="submit" class="btn btn-primary">Salva</button>
           </div>
         </form>
       </div>
@@ -1174,7 +1118,7 @@ body.is-focused-app #locale {
     <script>
 (function () {
 
-window.__PRELOADED_DATASET__ = {"schemaVersion":"1.0.0","owner":"Noobucodonosor","profile":{"name":"Noobucodonosor","tagline":"Consulenza IT · Sistemi di AI Agentica · Prodotti Digitali","bio":"Progetto, costruisco e mantengo prodotti digitali completi e sistemi di AI agentica — dall'idea iniziale fino alla messa online — unendo metodo analitico, infrastruttura IT, automazione e dispositivi IoT.","githubUrl":"https://github.com/Noobucodonosor","services":[{"id":"automation","title":"Automazione & Assistenti AI","description":"Flussi con agenti AI che leggono documenti, organizzano informazioni, qualificano contatti commerciali e riducono il lavoro manuale ripetitivo."},{"id":"products","title":"Prodotti Digitali Su Misura","description":"Applicazioni web pronte all'uso per desktop e smartphone: portali locali, comparatori, strumenti interni e servizi online offline-first."},{"id":"consulting","title":"Consulenza Pratica & Sistemi","description":"Scelta pragmatica degli strumenti, ordine nei dati, controllo costi API e integrazione tra software, cloud e dispositivi fisici IoT."}]},"projects":[{"id":"basilico","repo":"basilico","title":"C.I.B.O. (ex Basilico) — Rapallo","category":"App Consumer & Lista Spesa","accessType":"live","badge":"Lista Spesa · Cloud Run","liveUrl":"https://basilico-txfxsxuuma-ew.a.run.app/?room=room-6-pianificatore","repoUrl":"https://github.com/Noobucodonosor/basilico","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/basilico/main/docs/preview/social-preview.png","summary":"Confronta in tempo reale offerte e volantini dei 14 supermercati reali di Rapallo, organizza la dispensa e pianifica la spesa settimanale anche offline (PWA).","stack":["React 19","Vite","Express","PWA Offline-First","Cloud Run"]},{"id":"mediometeo","repo":"mediometeo","title":"MedioMeteo Genova","category":"Previsioni & Monitoraggio","accessType":"live","badge":"Live su Cloud Run","liveUrl":"https://mediometeo-664856461640.europe-west1.run.app","repoUrl":"https://github.com/Noobucodonosor/mediometeo","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/mediometeo/main/docs/preview/social-preview.png","summary":"Nowcasting e forecasting terra/mare su 67 comuni della provincia di Genova basati su 199 sensori OMIRL/ARPAL reali, 5 modelli LAM e AI meteo contestuale.","stack":["FastAPI","SQLite","OMIRL/ARPAL","Gemini AI","Cloud Run"]},{"id":"genova-settimana","repo":"genova-settimana","title":"Genova Civica & Cultura","category":"Portale Territoriale","accessType":"live","badge":"Live su GitHub Pages","liveUrl":"https://noobucodonosor.github.io/genova-settimana/","repoUrl":"https://github.com/Noobucodonosor/genova-settimana","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/genova-settimana/main/docs/preview/social-preview.png","summary":"Guida digitale su 67 comuni per scoprire eventi della settimana, quasi 5.000 attività commerciali locali, itinerari e storia delle vie cittadine.","stack":["Python ETL","Static Site","Open Data","GitHub Pages"]},{"id":"leslie","repo":"leslie-agency-os","title":"Leslie — Agency OS","category":"Automazione Commerciale B2B","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/leslie-agency-os/","repoUrl":"https://github.com/Noobucodonosor/leslie-agency-os","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/leslie-agency-os/main/docs/preview/social-preview.png","summary":"Scouting B2B autonomo, qualificazione lead AI con scoring 0–10 e CRM operativo per nautica, ospitalità ed esperienze premium.","stack":["Flask","SQLite WAL","AI Lead Scoring","SSE Streaming"]},{"id":"kn5","repo":"kn5","title":"kn5 — Knowledge Ingestor","category":"AI & Gestione Conoscenza","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/kn5/","repoUrl":"https://github.com/Noobucodonosor/kn5","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/kn5/main/docs/preview/social-preview.png","summary":"Trasforma video YouTube e post Instagram in schede Markdown Obsidian con frontmatter YAML, trascrizione, OCR e sentinella di budget API.","stack":["Python","Gemini / Vertex AI","Obsidian YAML","Telegram Bot"]},{"id":"resuscipack","repo":"resuscipack","title":"resuscipack","category":"Ricerca & Editoria Digitale","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/resuscipack/","repoUrl":"https://github.com/Noobucodonosor/resuscipack","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/resuscipack/main/docs/preview/social-preview.png","summary":"Motore di ricerca full-text (SQLite FTS5) e atlante disciplinare su oltre 1.370 volumi tecnici con tracciabilità delle fonti e ponti concettuali.","stack":["Python","SQLite FTS5","Epistemic Graph","Zero-Hallucination"]},{"id":"scooterlab","repo":"scooterlab","title":"ScooterLab — IoT & Sensori","category":"Dispositivi Connessi (IoT)","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/scooterlab/","repoUrl":"https://github.com/Noobucodonosor/scooterlab","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/scooterlab/main/docs/preview/social-preview.png","summary":"Telemetria veicolare non invasiva (ESP32-S3 + Smart IMU + GNSS u-blox M10) per SYM Symphony ST 200i con formato binario .slab e Smart Garage Web App.","stack":["ESP32-S3","ISM330IS IMU","GNSS M10","Python Analytics"]},{"id":"vino","repo":"v.i.n.o.","title":"v.i.n.o. — Annate Smartphone NOS","category":"Market Tracker & Dati","accessType":"live","badge":"Live su GitHub Pages","liveUrl":"https://noobucodonosor.github.io/v.i.n.o./","repoUrl":"https://github.com/Noobucodonosor/v.i.n.o.","previewUrl":"","summary":"Comparatore e market tracker Git-backed in Astro + TypeScript + Zod per individuare le migliori annate di smartphone New Old Stock.","stack":["Astro 7","TypeScript","Zod","GitHub Pages"]}],"assistantPresets":["Quale progetto dimostra meglio come ridurre i costi delle API AI?","Ho un'agenzia B2B: cosa posso provare subito in questa vetrina?","Come funziona il sutterfugio dei servizi prescaricati con modelli gratuiti?","Puoi aiutarmi a trasformare un'idea in una web app offline-first?"],"playgrounds":{"leslie":{"label":"Leslie — Agency OS","subtitle":"Qualificazione Lead B2B & Outreach su dataset dimostrativo (nautica & hospitality)","defaultAction":"Qualifica questo lead (score 0-10), evidenzia 3 segnali di acquisto e scrivi una bozza di primo contatto breve in italiano.","items":[{"id":"lead-velaligure","name":"Cantiere & Charter Golfo del Tigullio (Demo)","sector":"Nautica & Charter","location":"Santa Margherita Ligure (GE)","website":"charter-tigullio.example","signals":["Flotta di 9 imbarcazioni tra 12m e 22m, stagionalità aprile-ottobre","Sito bilingue IT/EN senza booking diretto né CRM per richieste agenzie","Recensioni alte (4.8/5) ma risposte lente sui preventivi personalizzati"],"notes":"Cerca partner per escursioni private clienti hotel 5 stelle e gestione automatica richieste WhatsApp/email."},{"id":"lead-dimora","name":"Dimora Storica Levante Boutique Hotel (Demo)","sector":"Hospitality Premium","location":"Camogli (GE)","website":"dimora-levante.example","signals":["24 suite con concierge dedicato ed esperienze enogastronomiche su misura","Forte clientela internazionale US/CH/DE in alta stagione","Catalogo esperienze ancora gestito via PDF inviati manualmente"],"notes":"Interessata a un portale partner curato per offrire tour in barca e degustazioni con commissione tracciata."},{"id":"lead-cantina","name":"Tenuta Terrazze delle Cinque Terre (Demo)","sector":"Esperienze & Food","location":"Riomaggiore (SP)","website":"tenuta-terrazze.example","signals":["Degustazioni private in vigna con transfer dedicato","Calendario gestito su foglio condiviso, frequenti overbooking estivi","Collabora già con 3 tour operator ma vuole espandersi sul segmento yacht"],"notes":"Budget marketing contenuto, alta propensione a soluzioni snelle pay-per-result."},{"id":"lead-refit","name":"Officina Nautica & Refit Porto Antico (Demo)","sector":"Servizi Nautici B2B","location":"Genova","website":"refit-portoantico.example","signals":["Specializzata in elettronica di bordo e manutenzione stagionale","Nessuna presenza strutturata su LinkedIn, acquisizione solo via passaparola","Picco di richieste tra febbraio e maggio, capacità libera in autunno"],"notes":"Vuole riempire i mesi invernali con contratti di manutenzione programmata per flotte charter."}]},"kn5":{"label":"kn5 — Knowledge Ingestor","subtitle":"Trasforma trascrizioni video/post in schede Obsidian YAML con stima budget","defaultAction":"Estrai una scheda Obsidian completa con frontmatter YAML, sintesi in 4 punti, concetti chiave e 3 azioni pratiche.","items":[{"id":"kn5-free-llm","title":"Come costruire micro-servizi AI a costo quasi zero con pool di modelli free-tier","source":"YouTube Demo · 14:20","author":"Canale Ingegneria Pratica (Demo)","transcript":"Quando pubblichi un portfolio o un MVP AI, il primo ostacolo è il costo delle API se un post diventa virale. Il pattern più efficace ha quattro livelli: primo, dataset prescaricati così l'utente non deve caricare nulla per capire il valore; secondo, cache deterministica sui prompt ricorrenti; terzo, router multi-provider che ruota su soglie gratuite come Gemini Flash, Groq e OpenRouter free quando arriva un HTTP 429; quarto, fallback BYOK direttamente nel browser così chi vuole uso intensivo mette la propria chiave gratuita senza gravare sul tuo server."},{"id":"kn5-adr","title":"Perché gli ADR salvano i progetti sviluppati con agenti AI","source":"Instagram Reel Demo · 01:45","author":"Architettura & AI (Demo)","transcript":"Molti progetti vibe-coded si rompono alla terza iterazione perché l'agente dimentica i vincoli di sicurezza e riscrive il modello dati. Tenere una cartella docs/adr con decisioni numerate, un AGENTS.md con regola aurea di lettura obbligatoria e task atomici collegati a GitHub Issues riduce drasticamente la deriva architetturale e rende ogni PR verificabile."},{"id":"kn5-pwa","title":"PWA Offline-First per app locali: cache atomica e seed integrato","source":"YouTube Demo · 09:10","author":"Web Locale & Dati (Demo)","transcript":"In un'app consumer come un comparatore di offerte dei supermercati, l'utente la apre dentro il punto vendita dove spesso non c'è campo. Servono tre accorgimenti: Service Worker per shell e asset, cache JSON su disco con stale-while-revalidate lato server, e un dataset seed locale per evitare schermate vuote anche quando una fonte esterna cambia formato."}]},"resuscipack":{"label":"resuscipack","subtitle":"Vista Libro (20 capitoli) & Ponti Epistemici su fonti Open-Access verificate (zero copyright)","bookViewUrl":"https://noobucodonosor.github.io/resuscipack/","defaultAction":"Sintetizza i concetti collegati alla query citando esclusivamente gli ID [OA-..] presenti nelle fonti selezionate e proponi un ponte trasversale ('Libro Sbagliato').","items":[{"id":"OA-01-PRO-GIT","title":"Pro Git (2nd Edition)","authors":"Scott Chacon, Ben Straub","discipline":"Ingegneria del Software & Controllo Versione","license":"CC BY-NC-SA 3.0","url":"https://git-scm.com/book/it/v2","excerpt":"Modello a oggetti immutabili di Git (blob, tree, commit), branching leggero, merge a tre vie, tracciabilità della storia e riproducibilità degli esperimenti software."},{"id":"OA-02-BONEH-SHOUP","title":"A Graduate Course in Applied Cryptography (v0.6)","authors":"Dan Boneh, Victor Shoup","discipline":"Crittografia & Sicurezza","license":"Free Academic PDF (Stanford / NYU)","url":"https://toc.cryptobook.us/","excerpt":"Fondamenti formali di cifratura autenticata (AEAD), funzioni hash SHA-256, MAC, scambio chiavi Diffie-Hellman, RSA e garanzie di integrità nei protocolli TLS."},{"id":"OA-03-SWE-OWASP","title":"Software Engineering at Google + OWASP WSTG v4.2","authors":"T. Winters et al. / OWASP Foundation","discipline":"Testing, Qualità & Web Security","license":"CC BY-NC-ND 4.0 / CC BY-SA 4.0","url":"https://owasp.org/www-project-web-security-testing-guide/","excerpt":"Piramide dei test deterministici, code review sostenibili, mitigazione XSS/CSRF/injection, sanitizzazione dell'output HTML e gestione sicura dei segreti in CI/CD."},{"id":"OA-04-SQLITE-FTS5","title":"SQLite FTS5 & Architettura Storage Append-Only","authors":"SQLite Consortium (Public Domain)","discipline":"Basi di Dati & Information Retrieval","license":"Public Domain","url":"https://www.sqlite.org/fts5.html","excerpt":"Indicizzazione full-text con ranking BM25, tokenizer unicode61 senza diacritici, query booleane e di prossimità, persistenza locale a file singolo con modalità WAL."},{"id":"OA-05-BEN-ARI-LOGIC","title":"Logica Matematica Applicata & Stime Fermi","authors":"Scheda Curricolare Open (Unità P0.8)","discipline":"Logica & Metodo Analitico","license":"Open Educational Resource","url":"https://noobucodonosor.github.io/resuscipack/","excerpt":"Formalizzazione di proposizioni, tavole di verità, dimostrazione per assurdo e stime quantitative rapide per verificare ordini di grandezza prima di scrivere codice."}]},"scooterlab":{"label":"ScooterLab — IoT & Sensori","subtitle":"Analisi Telemetria .slab prescaricata (SYM Symphony ST 200i · Tratta costiera ligure)","defaultAction":"Analizza questa sessione telemetrica: evidenzia i 2 punti di guida più critici (frenata o piega), valuta fluidità e consumi stimati, e proponi 3 consigli pratici di sicurezza.","session":{"sessionId":"SLAB-2026-11-18-TIGULLIO","vehicle":"SYM Symphony ST 200i ABS (Livello 0 non invasivo)","hardware":"ESP32-S3 · IMU ISM330IS (SPI) · GNSS u-blox M10 (10 Hz)","route":"Rapallo Lungomare → San Michele di Pagana → Santa Margherita → Paraggi","distanceKm":7.8,"durationMin":16,"avgSpeedKmh":29.3,"maxSpeedKmh":58.4,"maxLeanDeg":27.6,"maxBrakeG":-0.68,"asphaltTempC":17.5,"points":[{"t":"00:00","zone":"Rapallo Lungomare","speedKmh":22,"leanDeg":4,"accelG":0.14,"note":"Partenza fluida"},{"t":"02:30","zone":"Salita San Michele","speedKmh":44,"leanDeg":16,"accelG":0.21,"note":"Curva destra regolare"},{"t":"05:10","zone":"Tornante Pagana","speedKmh":31,"leanDeg":27.6,"accelG":-0.35,"note":"Picco piega su fondo leggermente umido"},{"t":"08:00","zone":"Rettilineo S. Margherita","speedKmh":58.4,"leanDeg":3,"accelG":0.18,"note":"Velocità massima tratta"},{"t":"10:45","zone":"Rotonda Porto S. Margherita","speedKmh":19,"leanDeg":18,"accelG":-0.68,"note":"Frenata decisa per attraversamento pedonale"},{"t":"13:20","zone":"Litoranea Paraggi","speedKmh":38,"leanDeg":22.1,"accelG":0.08,"note":"Sequenza S-curve fluida"},{"t":"16:00","zone":"Arrivo Paraggi","speedKmh":0,"leanDeg":0,"accelG":-0.22,"note":"Arresto e upload Wi-Fi garage"}]}}}};
+window.__PRELOADED_DATASET__ = {"schemaVersion":"1.0.0","owner":"Noobucodonosor","profile":{"name":"Noobucodonosor","tagline":"Consulenza IT · Sistemi di AI Agentica · Prodotti Digitali","bio":"Progetto, costruisco e mantengo prodotti digitali completi e sistemi di AI agentica — dall'idea iniziale fino alla messa online — unendo metodo analitico, infrastruttura IT, automazione e dispositivi IoT.","githubUrl":"https://github.com/Noobucodonosor","services":[{"id":"automation","title":"Automazione & Assistenti AI","description":"Flussi con agenti AI che leggono documenti, organizzano informazioni, qualificano contatti commerciali e riducono il lavoro manuale ripetitivo."},{"id":"products","title":"Prodotti Digitali Su Misura","description":"Applicazioni web pronte all'uso per desktop e smartphone: portali locali, comparatori, strumenti interni e servizi online offline-first."},{"id":"consulting","title":"Consulenza Pratica & Sistemi","description":"Scelta pragmatica degli strumenti, ordine nei dati, controllo costi API e integrazione tra software, cloud e dispositivi fisici IoT."}]},"projects":[{"id":"basilico","repo":"basilico","title":"C.I.B.O. (ex Basilico) — Rapallo","pitch":"Confronta le offerte dei supermercati di Rapallo e prepara la spesa della settimana, anche offline.","category":"App Consumer & Lista Spesa","accessType":"live","badge":"Lista Spesa · Cloud Run","liveUrl":"https://basilico-txfxsxuuma-ew.a.run.app/?room=room-6-pianificatore","repoUrl":"https://github.com/Noobucodonosor/basilico","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/basilico/main/docs/preview/social-preview.png","summary":"Confronta in tempo reale offerte e volantini dei 14 supermercati reali di Rapallo, organizza la dispensa e pianifica la spesa settimanale anche offline (PWA).","stack":["React 19","Vite","Express","PWA Offline-First","Cloud Run"]},{"id":"mediometeo","repo":"mediometeo","title":"MedioMeteo Genova","pitch":"Meteo di terra e di mare per i 67 comuni genovesi, calcolato dai sensori reali.","category":"Previsioni & Monitoraggio","accessType":"live","badge":"Live su Cloud Run","liveUrl":"https://mediometeo-664856461640.europe-west1.run.app","repoUrl":"https://github.com/Noobucodonosor/mediometeo","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/mediometeo/main/docs/preview/social-preview.png","summary":"Nowcasting e forecasting terra/mare su 67 comuni della provincia di Genova basati su 199 sensori OMIRL/ARPAL reali, 5 modelli LAM e AI meteo contestuale.","stack":["FastAPI","SQLite","OMIRL/ARPAL","Gemini AI","Cloud Run"]},{"id":"genova-settimana","repo":"genova-settimana","title":"Genova Civica & Cultura","pitch":"Cosa fare a Genova questa settimana: eventi, negozi e storia delle strade.","category":"Portale Territoriale","accessType":"live","badge":"Live su GitHub Pages","liveUrl":"https://noobucodonosor.github.io/genova-settimana/","repoUrl":"https://github.com/Noobucodonosor/genova-settimana","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/genova-settimana/main/docs/preview/social-preview.png","summary":"Guida digitale su 67 comuni per scoprire eventi della settimana, quasi 5.000 attività commerciali locali, itinerari e storia delle vie cittadine.","stack":["Python ETL","Static Site","Open Data","GitHub Pages"]},{"id":"leslie","repo":"leslie-agency-os","title":"Leslie — Agency OS","pitch":"Trova e valuta clienti B2B al posto tuo, poi scrive il primo messaggio.","category":"Automazione Commerciale B2B","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/leslie-agency-os/","repoUrl":"https://github.com/Noobucodonosor/leslie-agency-os","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/leslie-agency-os/main/docs/preview/social-preview.png","summary":"Scouting B2B autonomo, qualificazione lead AI con scoring 0–10 e CRM operativo per nautica, ospitalità ed esperienze premium.","stack":["Flask","SQLite WAL","AI Lead Scoring","SSE Streaming"]},{"id":"kn5","repo":"kn5","title":"kn5 — Knowledge Ingestor","pitch":"Trasforma un video o un post in appunti ordinati, pronti da rileggere.","category":"AI & Gestione Conoscenza","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/kn5/","repoUrl":"https://github.com/Noobucodonosor/kn5","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/kn5/main/docs/preview/social-preview.png","summary":"Trasforma video YouTube e post Instagram in schede Markdown Obsidian con frontmatter YAML, trascrizione, OCR e sentinella di budget API.","stack":["Python","Gemini / Vertex AI","Obsidian YAML","Telegram Bot"]},{"id":"resuscipack","repo":"resuscipack","title":"resuscipack","pitch":"Cerca tra oltre 1.370 libri tecnici e collega idee di discipline diverse.","category":"Ricerca & Editoria Digitale","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/resuscipack/","repoUrl":"https://github.com/Noobucodonosor/resuscipack","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/resuscipack/main/docs/preview/social-preview.png","summary":"Motore di ricerca full-text (SQLite FTS5) e atlante disciplinare su oltre 1.370 volumi tecnici con tracciabilità delle fonti e ponti concettuali.","stack":["Python","SQLite FTS5","Epistemic Graph","Zero-Hallucination"]},{"id":"scooterlab","repo":"scooterlab","title":"ScooterLab — IoT & Sensori","pitch":"Un sensore sullo scooter racconta com'è andato il giro: frenate, pieghe, fluidità.","category":"Dispositivi Connessi (IoT)","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/scooterlab/","repoUrl":"https://github.com/Noobucodonosor/scooterlab","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/scooterlab/main/docs/preview/social-preview.png","summary":"Telemetria veicolare non invasiva (ESP32-S3 + Smart IMU + GNSS u-blox M10) per SYM Symphony ST 200i con formato binario .slab e Smart Garage Web App.","stack":["ESP32-S3","ISM330IS IMU","GNSS M10","Python Analytics"]},{"id":"vino","repo":"v.i.n.o.","title":"v.i.n.o. — Annate Smartphone NOS","pitch":"Trova l'annata di smartphone mai usati che vale di più per quello che costa.","category":"Market Tracker & Dati","accessType":"live","badge":"Live su GitHub Pages","liveUrl":"https://noobucodonosor.github.io/v.i.n.o./","repoUrl":"https://github.com/Noobucodonosor/v.i.n.o.","previewUrl":"","summary":"Comparatore e market tracker Git-backed in Astro + TypeScript + Zod per individuare le migliori annate di smartphone New Old Stock.","stack":["Astro 7","TypeScript","Zod","GitHub Pages"]}],"assistantPresets":["Ho un'agenzia B2B: cosa posso provare?","Quale progetto fa risparmiare sulle API AI?","Come fate a offrire l'AI gratis?","Puoi aiutarmi a trasformare un'idea in una web app offline-first?"],"playgrounds":{"leslie":{"label":"Leslie — Agency OS","subtitle":"Qualificazione Lead B2B & Outreach su dataset dimostrativo (nautica & hospitality)","defaultAction":"Qualifica questo lead (score 0-10), evidenzia 3 segnali di acquisto e scrivi una bozza di primo contatto breve in italiano.","items":[{"id":"lead-velaligure","name":"Cantiere & Charter Golfo del Tigullio (Demo)","sector":"Nautica & Charter","location":"Santa Margherita Ligure (GE)","website":"charter-tigullio.example","signals":["Flotta di 9 imbarcazioni tra 12m e 22m, stagionalità aprile-ottobre","Sito bilingue IT/EN senza booking diretto né CRM per richieste agenzie","Recensioni alte (4.8/5) ma risposte lente sui preventivi personalizzati"],"notes":"Cerca partner per escursioni private clienti hotel 5 stelle e gestione automatica richieste WhatsApp/email."},{"id":"lead-dimora","name":"Dimora Storica Levante Boutique Hotel (Demo)","sector":"Hospitality Premium","location":"Camogli (GE)","website":"dimora-levante.example","signals":["24 suite con concierge dedicato ed esperienze enogastronomiche su misura","Forte clientela internazionale US/CH/DE in alta stagione","Catalogo esperienze ancora gestito via PDF inviati manualmente"],"notes":"Interessata a un portale partner curato per offrire tour in barca e degustazioni con commissione tracciata."},{"id":"lead-cantina","name":"Tenuta Terrazze delle Cinque Terre (Demo)","sector":"Esperienze & Food","location":"Riomaggiore (SP)","website":"tenuta-terrazze.example","signals":["Degustazioni private in vigna con transfer dedicato","Calendario gestito su foglio condiviso, frequenti overbooking estivi","Collabora già con 3 tour operator ma vuole espandersi sul segmento yacht"],"notes":"Budget marketing contenuto, alta propensione a soluzioni snelle pay-per-result."},{"id":"lead-refit","name":"Officina Nautica & Refit Porto Antico (Demo)","sector":"Servizi Nautici B2B","location":"Genova","website":"refit-portoantico.example","signals":["Specializzata in elettronica di bordo e manutenzione stagionale","Nessuna presenza strutturata su LinkedIn, acquisizione solo via passaparola","Picco di richieste tra febbraio e maggio, capacità libera in autunno"],"notes":"Vuole riempire i mesi invernali con contratti di manutenzione programmata per flotte charter."}]},"kn5":{"label":"kn5 — Knowledge Ingestor","subtitle":"Trasforma trascrizioni video/post in schede Obsidian YAML con stima budget","defaultAction":"Estrai una scheda Obsidian completa con frontmatter YAML, sintesi in 4 punti, concetti chiave e 3 azioni pratiche.","items":[{"id":"kn5-free-llm","title":"Come costruire micro-servizi AI a costo quasi zero con pool di modelli free-tier","source":"YouTube Demo · 14:20","author":"Canale Ingegneria Pratica (Demo)","transcript":"Quando pubblichi un portfolio o un MVP AI, il primo ostacolo è il costo delle API se un post diventa virale. Il pattern più efficace ha quattro livelli: primo, dataset prescaricati così l'utente non deve caricare nulla per capire il valore; secondo, cache deterministica sui prompt ricorrenti; terzo, router multi-provider che ruota su soglie gratuite come Gemini Flash, Groq e OpenRouter free quando arriva un HTTP 429; quarto, fallback BYOK direttamente nel browser così chi vuole uso intensivo mette la propria chiave gratuita senza gravare sul tuo server."},{"id":"kn5-adr","title":"Perché gli ADR salvano i progetti sviluppati con agenti AI","source":"Instagram Reel Demo · 01:45","author":"Architettura & AI (Demo)","transcript":"Molti progetti vibe-coded si rompono alla terza iterazione perché l'agente dimentica i vincoli di sicurezza e riscrive il modello dati. Tenere una cartella docs/adr con decisioni numerate, un AGENTS.md con regola aurea di lettura obbligatoria e task atomici collegati a GitHub Issues riduce drasticamente la deriva architetturale e rende ogni PR verificabile."},{"id":"kn5-pwa","title":"PWA Offline-First per app locali: cache atomica e seed integrato","source":"YouTube Demo · 09:10","author":"Web Locale & Dati (Demo)","transcript":"In un'app consumer come un comparatore di offerte dei supermercati, l'utente la apre dentro il punto vendita dove spesso non c'è campo. Servono tre accorgimenti: Service Worker per shell e asset, cache JSON su disco con stale-while-revalidate lato server, e un dataset seed locale per evitare schermate vuote anche quando una fonte esterna cambia formato."}]},"resuscipack":{"label":"resuscipack","subtitle":"Vista Libro (20 capitoli) & Ponti Epistemici su fonti Open-Access verificate (zero copyright)","bookViewUrl":"https://noobucodonosor.github.io/resuscipack/","defaultAction":"Sintetizza i concetti collegati alla query citando esclusivamente gli ID [OA-..] presenti nelle fonti selezionate e proponi un ponte trasversale ('Libro Sbagliato').","items":[{"id":"OA-01-PRO-GIT","title":"Pro Git (2nd Edition)","authors":"Scott Chacon, Ben Straub","discipline":"Ingegneria del Software & Controllo Versione","license":"CC BY-NC-SA 3.0","url":"https://git-scm.com/book/it/v2","excerpt":"Modello a oggetti immutabili di Git (blob, tree, commit), branching leggero, merge a tre vie, tracciabilità della storia e riproducibilità degli esperimenti software."},{"id":"OA-02-BONEH-SHOUP","title":"A Graduate Course in Applied Cryptography (v0.6)","authors":"Dan Boneh, Victor Shoup","discipline":"Crittografia & Sicurezza","license":"Free Academic PDF (Stanford / NYU)","url":"https://toc.cryptobook.us/","excerpt":"Fondamenti formali di cifratura autenticata (AEAD), funzioni hash SHA-256, MAC, scambio chiavi Diffie-Hellman, RSA e garanzie di integrità nei protocolli TLS."},{"id":"OA-03-SWE-OWASP","title":"Software Engineering at Google + OWASP WSTG v4.2","authors":"T. Winters et al. / OWASP Foundation","discipline":"Testing, Qualità & Web Security","license":"CC BY-NC-ND 4.0 / CC BY-SA 4.0","url":"https://owasp.org/www-project-web-security-testing-guide/","excerpt":"Piramide dei test deterministici, code review sostenibili, mitigazione XSS/CSRF/injection, sanitizzazione dell'output HTML e gestione sicura dei segreti in CI/CD."},{"id":"OA-04-SQLITE-FTS5","title":"SQLite FTS5 & Architettura Storage Append-Only","authors":"SQLite Consortium (Public Domain)","discipline":"Basi di Dati & Information Retrieval","license":"Public Domain","url":"https://www.sqlite.org/fts5.html","excerpt":"Indicizzazione full-text con ranking BM25, tokenizer unicode61 senza diacritici, query booleane e di prossimità, persistenza locale a file singolo con modalità WAL."},{"id":"OA-05-BEN-ARI-LOGIC","title":"Logica Matematica Applicata & Stime Fermi","authors":"Scheda Curricolare Open (Unità P0.8)","discipline":"Logica & Metodo Analitico","license":"Open Educational Resource","url":"https://noobucodonosor.github.io/resuscipack/","excerpt":"Formalizzazione di proposizioni, tavole di verità, dimostrazione per assurdo e stime quantitative rapide per verificare ordini di grandezza prima di scrivere codice."}]},"scooterlab":{"label":"ScooterLab — IoT & Sensori","subtitle":"Analisi Telemetria .slab prescaricata (SYM Symphony ST 200i · Tratta costiera ligure)","defaultAction":"Analizza questa sessione telemetrica: evidenzia i 2 punti di guida più critici (frenata o piega), valuta fluidità e consumi stimati, e proponi 3 consigli pratici di sicurezza.","session":{"sessionId":"SLAB-2026-11-18-TIGULLIO","vehicle":"SYM Symphony ST 200i ABS (Livello 0 non invasivo)","hardware":"ESP32-S3 · IMU ISM330IS (SPI) · GNSS u-blox M10 (10 Hz)","route":"Rapallo Lungomare → San Michele di Pagana → Santa Margherita → Paraggi","distanceKm":7.8,"durationMin":16,"avgSpeedKmh":29.3,"maxSpeedKmh":58.4,"maxLeanDeg":27.6,"maxBrakeG":-0.68,"asphaltTempC":17.5,"points":[{"t":"00:00","zone":"Rapallo Lungomare","speedKmh":22,"leanDeg":4,"accelG":0.14,"note":"Partenza fluida"},{"t":"02:30","zone":"Salita San Michele","speedKmh":44,"leanDeg":16,"accelG":0.21,"note":"Curva destra regolare"},{"t":"05:10","zone":"Tornante Pagana","speedKmh":31,"leanDeg":27.6,"accelG":-0.35,"note":"Picco piega su fondo leggermente umido"},{"t":"08:00","zone":"Rettilineo S. Margherita","speedKmh":58.4,"leanDeg":3,"accelG":0.18,"note":"Velocità massima tratta"},{"t":"10:45","zone":"Rotonda Porto S. Margherita","speedKmh":19,"leanDeg":18,"accelG":-0.68,"note":"Frenata decisa per attraversamento pedonale"},{"t":"13:20","zone":"Litoranea Paraggi","speedKmh":38,"leanDeg":22.1,"accelG":0.08,"note":"Sequenza S-curve fluida"},{"t":"16:00","zone":"Arrivo Paraggi","speedKmh":0,"leanDeg":0,"accelG":-0.22,"note":"Arresto e upload Wi-Fi garage"}]}}}};
 
 const BYOK_STORAGE_PREFIX = 'noobucodonosor:v1:byok:';
 const BYOK_ACTIVE_KEY = `${BYOK_STORAGE_PREFIX}active`;
@@ -1566,9 +1510,9 @@ function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) {
   const q = String(prompt || '').toLowerCase();
 
   if (serviceId === 'assistant') {
-    if (q.includes('cost') || q.includes('api') || q.includes('gratuit') || q.includes('sutterfugio')) {
+    if (q.includes('cost') || q.includes('api') || q.includes('gratuit') || q.includes('gratis')) {
       return [
-        '**Come funziona il sutterfugio a costo ~€0:**',
+        '**Come funziona il costo ~€0:**',
         '- **Dataset prescaricati:** ogni playground parte già carico di dati dimostrativi reali (zero upload, zero database esposti).',
         '- **Pool Free-Tier + Cache:** il proxy ruota su modelli gratuiti (Gemini Flash, Groq, OpenRouter `:free`) e mette in cache le risposte ricorrenti.',
         '- **Doppio paracadute:** se la soglia gratuita si esaurisce, puoi inserire una tua chiave gratuita (**BYOK** in `sessionStorage`) o usare l’analisi deterministica locale.',
@@ -1602,15 +1546,21 @@ function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) {
   if (serviceId === 'leslie') {
     const lead = meta.item || dataset?.playgrounds?.leslie?.items?.[0];
     const score = lead?.signals?.length >= 3 ? 8.5 : 7.5;
+    const leadName = String(lead?.name || 'Lead B2B').replace(/\s*\(Demo\)\s*$/i, '');
+    const verdict = score >= 8 ? 'Contatto molto promettente' : 'Contatto interessante';
     return [
-      `### Qualificazione Lead (Locale): ${lead?.name || 'Lead B2B'}`,
-      `- **Score stimato:** **${score}/10** — Alta compatibilità con automazione CRM & qualificazione AI.`,
-      `- **Settore / Area:** ${lead?.sector || 'B2B'} · ${lead?.location || 'Liguria'}`,
-      '- **3 Segnali chiave rilevati:**',
-      ...(lead?.signals || []).slice(0, 3).map((s) => `  - ${s}`),
+      `### ${leadName}`,
+      `**${verdict}** per automazione delle richieste e CRM.`,
       '',
-      '**Bozza primo contatto (breve):**',
-      `> Buongiorno team di ${lead?.name || 'riferimento'}, ho visto la vostra attività su ${lead?.location || 'territorio'} e il livello delle recensioni. Abbiamo preparato un prototipo snello per raccogliere e qualificare automaticamente le richieste partner/preventivi senza cambiare i vostri strumenti attuali. Se vi fa piacere, posso mostrarvi una demo di 5 minuti questa settimana.`,
+      '**Perché:**',
+      ...(lead?.signals || []).slice(0, 3).map((s) => `- ${s}`),
+      '',
+      '**Primo messaggio (bozza):**',
+      `> Buongiorno team di ${leadName}, ho visto la vostra attività su ${lead?.location || 'territorio'} e il livello delle recensioni. Abbiamo preparato un prototipo snello per raccogliere e qualificare automaticamente le richieste partner/preventivi senza cambiare i vostri strumenti attuali. Se vi fa piacere, posso mostrarvi una demo di 5 minuti questa settimana.`,
+      '',
+      '```text',
+      `Punteggio interno: ${score}/10 · Settore: ${lead?.sector || 'B2B'} · ${lead?.location || 'Liguria'}`,
+      '```',
     ].join('\n');
   }
 
@@ -1627,12 +1577,21 @@ function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) {
       .slice(0, 3);
     const bullets =
       sentences.length > 0
-        ? sentences.map((s) => `- ${s.slice(0, 220)}`)
+        ? sentences.map((s) => `- ${s.length > 220 ? `${s.slice(0, 220).replace(/\s+\S*$/, '')}…` : s}`)
         : [
             '- Il contenuto evidenzia un pattern pragmatico orientato a resilienza, controllo dei costi e verificabilità.',
             '- Struttura pronta per archiviazione in vault Obsidian con frontmatter standardizzato.',
           ];
     return [
+      `### ${item?.title || 'Nota kn5'}`,
+      '**In sintesi:**',
+      ...bullets,
+      '',
+      '**3 cose da fare:**',
+      '1. Archiviare la scheda nella libreria di progetto con tag tematici.',
+      '2. Collegare la nota a un ADR o a una checklist operativa.',
+      '3. Rileggere i punti chiave tra una settimana per fissarli.',
+      '',
       '```yaml',
       '---',
       `title: "${(item?.title || 'Nota kn5').replace(/"/g, "'")}"`,
@@ -1643,14 +1602,6 @@ function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) {
       'estimated_cost_eur: 0.0000',
       '---',
       '```',
-      '**Sintesi operativa:**',
-      ...bullets,
-      '- **Sentinella Budget kn5:** modalità locale deterministica attiva (€0.00 spesi).',
-      '',
-      '**3 Azioni pratiche:**',
-      '1. Archiviare la scheda nella libreria di progetto con tag tematici.',
-      '2. Collegare la nota a un ADR o a una checklist operativa.',
-      '3. Attivare un modello free-tier (Proxy o BYOK) per estrarre domande di approfondimento.',
     ].join('\n');
   }
 
@@ -1867,6 +1818,8 @@ const state = {
   proxyHealth: { reachable: false, proxyReady: false, providers: [] },
   filter: 'all',
   activeTab: 'leslie',
+  drawerMode: 'playground',
+  runToken: 0,
   selectedLeslieId: null,
   selectedKn5Id: null,
   customKn5Item: null,
@@ -1874,7 +1827,12 @@ const state = {
   resuscipackQuery: '',
 };
 
-const SAFE_MD_ELEMENTS = ['p', 'h3', 'strong', 'em', 'code', 'pre', 'ul', 'ol', 'li', 'blockquote', 'br'];
+const SAFE_MD_ELEMENTS = [
+  'p', 'h3', 'strong', 'em', 'code', 'pre', 'ul', 'ol', 'li', 'blockquote', 'br', 'details', 'summary',
+];
+
+// I blocchi di codice grezzi (YAML, JSON…) restano dietro un clic esplicito.
+const SOURCE_SUMMARY_LABEL = 'Vedi sorgente';
 
 function escapeHtml(text) {
   return String(text || '')
@@ -1910,7 +1868,9 @@ function markdownToHtml(md) {
     if (rawLine.trim().startsWith('```')) {
       closeList();
       if (inCode) {
-        html.push(`<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+        html.push(
+          `<details><summary>${SOURCE_SUMMARY_LABEL}</summary><pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre></details>`,
+        );
         codeLines = [];
         inCode = false;
       } else {
@@ -2025,11 +1985,15 @@ function safeRenderMarkdown(container, md) {
     if (rawLine.trim().startsWith('```')) {
       flushList();
       if (inCode) {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = SOURCE_SUMMARY_LABEL;
         const pre = document.createElement('pre');
         const code = document.createElement('code');
         code.textContent = codeLines.join('\n');
         pre.appendChild(code);
-        container.appendChild(pre);
+        details.append(summary, pre);
+        container.appendChild(details);
         codeLines = [];
         inCode = false;
       } else {
@@ -2095,9 +2059,15 @@ function safeRenderMarkdown(container, md) {
   }
 }
 
+function setText(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
 function updateEngineBadge() {
   const pill = document.getElementById('engine-status');
   const text = document.getElementById('engine-status-text');
+  if (!pill || !text) return;
   const byok = loadByokConfig();
 
   pill.classList.remove('is-live', 'is-byok');
@@ -2111,23 +2081,83 @@ function updateEngineBadge() {
   if (state.proxyHealth.proxyReady) {
     pill.classList.add('is-live');
     const count = state.proxyHealth.providers?.length || 1;
-    text.textContent = `Proxy Free-Tier (${count} provider · ${state.proxyHealth.dailyRemaining ?? '—'} rim.)`;
+    text.textContent = `Proxy free-tier · ${count} provider · ${state.proxyHealth.dailyRemaining ?? '—'} richieste rimaste oggi`;
     return;
   }
 
-  text.textContent = 'Locale Deterministico (€0)';
+  text.textContent = 'Solo locale deterministico (€0)';
 }
+
+// Testi umani per il pannello di ogni progetto (il gergo tecnico resta nel dataset / nei dettagli).
+const PROJECT_PANELS = {
+  leslie: {
+    mode: 'playground',
+    title: 'Leslie — trova clienti B2B',
+    intro: "Scegli un'azienda d'esempio: Leslie la valuta e prepara il primo messaggio.",
+    prompt: 'Questo contatto vale la pena? Dimmi perché in 3 punti e scrivi un primo messaggio breve.',
+  },
+  kn5: {
+    mode: 'playground',
+    title: 'kn5 — da video ad appunti',
+    intro: "Scegli un video d'esempio o incolla un link: kn5 ne ricava appunti ordinati.",
+    prompt: 'Fammi una scheda con riassunto in 4 punti, concetti chiave e 3 azioni pratiche.',
+  },
+  resuscipack: {
+    mode: 'playground',
+    title: 'resuscipack — chiedi alla biblioteca',
+    intro: 'Cerca un argomento: la risposta cita solo fonti aperte e verificabili.',
+    prompt: "Spiegami i concetti collegati e suggerisci un collegamento con un'altra disciplina, citando le fonti.",
+  },
+  scooterlab: {
+    mode: 'playground',
+    title: "ScooterLab — com'è andato il giro",
+    intro: 'Un giro reale sulla costa ligure, registrato dal sensore montato sullo scooter.',
+    prompt: "Com'è andato il giro? Dimmi i 2 momenti più critici e 3 consigli di guida.",
+  },
+  basilico: {
+    mode: 'quick',
+    serviceId: 'basilico',
+    title: 'C.I.B.O. — lista della spesa',
+    intro: 'Scrivi cosa vuoi cucinare e per quante persone: ricevi la lista pronta.',
+    prompt: 'Spesa settimanale per 2 persone con cena di pesto, verdure di stagione e colazioni.',
+  },
+  mediometeo: {
+    mode: 'quick',
+    serviceId: 'mediometeo',
+    title: 'MedioMeteo — previsioni per una zona',
+    intro: 'Scrivi un comune o una zona della provincia di Genova.',
+    prompt: 'Rapallo e Golfo del Tigullio — previsione sintetica terra e mare per oggi.',
+  },
+};
+
+// Vecchi deep-link ?task= → pannello progetto equivalente
+const TASK_TO_PROJECT = {
+  spesa: 'basilico',
+  meteo: 'mediometeo',
+  libro: 'resuscipack',
+  video: 'kn5',
+  lead: 'leslie',
+};
 
 function buildFallbackThumbDataUri(project) {
   const accent = project.accessType === 'live' ? '#1b7a46' : '#c44922';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
-    <rect width="640" height="360" fill="#1c364d"/>
-    <rect x="0" y="348" width="640" height="12" fill="${accent}"/>
-    <text x="40" y="135" fill="#d9e2ec" font-family="system-ui,sans-serif" font-size="20" font-weight="600">${escapeHtml(project.category)}</text>
-    <text x="40" y="195" fill="#ffffff" font-family="system-ui,sans-serif" font-size="38" font-weight="700">${escapeHtml(project.title)}</text>
-    <text x="40" y="250" fill="#b8c7d9" font-family="monospace" font-size="18">${escapeHtml(project.badge)}</text>
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+    <rect width="1200" height="630" fill="#1c364d"/>
+    <rect x="0" y="612" width="1200" height="18" fill="${accent}"/>
+    <text x="600" y="300" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="64" font-weight="700">${escapeHtml(project.title)}</text>
+    <text x="600" y="370" text-anchor="middle" fill="#b8c7d9" font-family="system-ui,sans-serif" font-size="30">${escapeHtml(project.category)}</text>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+function externalLink(href, text, className = 'btn btn-sm') {
+  const a = document.createElement('a');
+  a.className = className;
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.textContent = text;
+  return a;
 }
 
 function renderProjects() {
@@ -2138,15 +2168,17 @@ function renderProjects() {
     state.filter === 'all' ? true : p.accessType === state.filter,
   );
 
-  for (const p of items) {
+  items.forEach((p, index) => {
     const card = document.createElement('article');
     card.className = 'project-card';
 
     const img = document.createElement('img');
     img.className = 'project-thumb';
-    img.src = p.previewUrl;
-    img.alt = p.title;
-    img.loading = 'lazy';
+    img.alt = '';
+    img.width = 1200;
+    img.height = 630;
+    img.loading = index < 3 ? 'eager' : 'lazy';
+    img.decoding = 'async';
     img.referrerPolicy = 'no-referrer';
     img.addEventListener('error', () => {
       if (!img.dataset.fallbackApplied) {
@@ -2154,33 +2186,56 @@ function renderProjects() {
         img.src = buildFallbackThumbDataUri(p);
       }
     });
+    img.src = p.previewUrl || buildFallbackThumbDataUri(p);
     card.appendChild(img);
 
     const body = document.createElement('div');
     body.className = 'project-body';
 
-    const top = document.createElement('div');
-    top.className = 'project-top';
-
-    const cat = document.createElement('span');
-    cat.className = 'project-cat';
-    cat.textContent = p.category;
-
     const badge = document.createElement('span');
     badge.className = `badge ${p.accessType === 'live' ? 'badge-live' : 'badge-playground'}`;
-    badge.textContent = p.badge;
-
-    top.append(cat, badge);
-    body.appendChild(top);
+    badge.textContent = p.accessType === 'live' ? 'App online' : 'Provalo qui';
+    body.appendChild(badge);
 
     const title = document.createElement('h3');
     title.textContent = p.title;
     body.appendChild(title);
 
-    const summary = document.createElement('p');
-    summary.textContent = p.summary;
-    body.appendChild(summary);
+    const pitch = document.createElement('p');
+    pitch.className = 'project-pitch';
+    pitch.textContent = p.pitch || p.summary;
+    body.appendChild(pitch);
 
+    const actions = document.createElement('div');
+    actions.className = 'card-actions';
+
+    if (p.accessType === 'playground') {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-primary';
+      btn.textContent = 'Provalo qui';
+      btn.addEventListener('click', () => openProject(p.id));
+      actions.appendChild(btn);
+    } else {
+      actions.appendChild(externalLink(p.liveUrl, "Apri l'app ↗", 'btn btn-primary'));
+      if (PROJECT_PANELS[p.id]) {
+        const preview = document.createElement('button');
+        preview.type = 'button';
+        preview.className = 'btn';
+        preview.textContent = 'Anteprima qui';
+        preview.addEventListener('click', () => openProject(p.id));
+        actions.appendChild(preview);
+      }
+    }
+    body.appendChild(actions);
+
+    // Dettaglio tecnico: solo su richiesta esplicita
+    const details = document.createElement('details');
+    details.className = 'tech-details';
+    const summaryEl = document.createElement('summary');
+    summaryEl.textContent = 'Come è fatto';
+    const techText = document.createElement('p');
+    techText.textContent = p.summary;
     const tags = document.createElement('div');
     tags.className = 'tag-row';
     for (const s of p.stack) {
@@ -2189,43 +2244,16 @@ function renderProjects() {
       tag.textContent = s;
       tags.appendChild(tag);
     }
-    body.appendChild(tags);
+    const links = document.createElement('div');
+    links.className = 'card-actions';
+    links.appendChild(externalLink(p.repoUrl, 'Codice'));
+    if (p.accessType === 'playground' && p.liveUrl) links.appendChild(externalLink(p.liveUrl, 'Sito del progetto ↗'));
+    details.append(summaryEl, techText, tags, links);
+    body.appendChild(details);
 
-    const actions = document.createElement('div');
-    actions.className = 'card-actions';
-
-    if (p.accessType === 'playground') {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn btn-primary btn-sm';
-      btn.textContent = 'Prova Live qui';
-      btn.addEventListener('click', () => {
-        selectTab(p.id);
-        document.getElementById('playground').scrollIntoView({ behavior: 'smooth' });
-      });
-      actions.appendChild(btn);
-    } else {
-      const liveLink = document.createElement('a');
-      liveLink.className = 'btn btn-primary btn-sm';
-      liveLink.href = p.liveUrl;
-      liveLink.target = '_blank';
-      liveLink.rel = 'noopener noreferrer';
-      liveLink.textContent = 'Apri App Live';
-      actions.appendChild(liveLink);
-    }
-
-    const repoLink = document.createElement('a');
-    repoLink.className = 'btn btn-sm';
-    repoLink.href = p.repoUrl;
-    repoLink.target = '_blank';
-    repoLink.rel = 'noopener noreferrer';
-    repoLink.textContent = 'Codice';
-    actions.appendChild(repoLink);
-
-    body.appendChild(actions);
     card.appendChild(body);
     grid.appendChild(card);
-  }
+  });
 }
 
 function buildTelemetrySvg(points) {
@@ -2312,20 +2340,12 @@ function getActiveContextAndMeta() {
   }
 
   if (state.activeTab === 'resuscipack') {
-    const q = state.resuscipackQuery.trim().toLowerCase();
-    const matched = pg.resuscipack.items.filter(
-      (s) =>
-        !q ||
-        s.title.toLowerCase().includes(q) ||
-        s.discipline.toLowerCase().includes(q) ||
-        s.excerpt.toLowerCase().includes(q) ||
-        s.id.toLowerCase().includes(q),
-    );
-    const activeItems = matched.length ? matched : pg.resuscipack.items;
-    const context = activeItems
+    const activeItems = filterResuscipackItems();
+    const items = activeItems.length ? activeItems : pg.resuscipack.items;
+    const context = items
       .map((s) => `[${s.id}] ${s.title} (${s.discipline}, ${s.license}): ${s.excerpt}`)
       .join('\n');
-    return { context, meta: { items: activeItems } };
+    return { context, meta: { items } };
   }
 
   const s = pg.scooterlab.session;
@@ -2341,23 +2361,32 @@ function getActiveContextAndMeta() {
   return { context, meta: { session: s } };
 }
 
+function filterResuscipackItems() {
+  const q = state.resuscipackQuery.trim().toLowerCase();
+  return state.dataset.playgrounds.resuscipack.items.filter(
+    (s) =>
+      !q ||
+      s.title.toLowerCase().includes(q) ||
+      s.discipline.toLowerCase().includes(q) ||
+      s.excerpt.toLowerCase().includes(q) ||
+      s.id.toLowerCase().includes(q),
+  );
+}
+
+function makeDetails(summaryText, ...children) {
+  const details = document.createElement('details');
+  details.className = 'tech-details';
+  const summary = document.createElement('summary');
+  summary.textContent = summaryText;
+  details.append(summary, ...children);
+  return details;
+}
+
 function renderPlaygroundLeft() {
   const left = document.getElementById('playground-left');
   left.replaceChildren();
+  if (state.drawerMode !== 'playground') return;
   const pg = state.dataset.playgrounds[state.activeTab];
-
-  const eyebrow = document.createElement('p');
-  eyebrow.className = 'eyebrow';
-  eyebrow.textContent = 'Dataset Prescaricato (Zero Upload)';
-
-  const heading = document.createElement('h3');
-  heading.textContent = pg.label;
-
-  const sub = document.createElement('p');
-  sub.style.cssText = 'margin: 0.35rem 0 0.8rem; font-size: 0.86rem; color: var(--ink-soft);';
-  sub.textContent = pg.subtitle;
-
-  left.append(eyebrow, heading, sub);
 
   if (state.activeTab === 'leslie') {
     const list = document.createElement('div');
@@ -2366,10 +2395,11 @@ function renderPlaygroundLeft() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `preset-item ${lead.id === state.selectedLeslieId ? 'is-selected' : ''}`;
+      btn.setAttribute('aria-pressed', String(lead.id === state.selectedLeslieId));
       const strong = document.createElement('strong');
-      strong.textContent = lead.name;
+      strong.textContent = lead.name.replace(/\s*\(Demo\)\s*$/i, '');
       const span = document.createElement('span');
-      span.textContent = `${lead.sector} · ${lead.location} — ${lead.signals[0]}`;
+      span.textContent = `${lead.sector} · ${lead.location}`;
       btn.append(strong, span);
       btn.addEventListener('click', () => {
         state.selectedLeslieId = lead.id;
@@ -2381,18 +2411,17 @@ function renderPlaygroundLeft() {
   } else if (state.activeTab === 'kn5') {
     const urlField = document.createElement('div');
     urlField.className = 'field';
-    urlField.style.marginBottom = '0.85rem';
     const urlLabel = document.createElement('label');
     urlLabel.setAttribute('for', 'kn5-url-input');
-    urlLabel.textContent = 'Incolla un tuo link pubblico (video YouTube o articolo web)';
+    urlLabel.textContent = 'Incolla un link pubblico (YouTube o articolo)';
 
     const urlRow = document.createElement('div');
-    urlRow.style.cssText = 'display: flex; gap: 0.45rem;';
+    urlRow.className = 'inline-row';
     const urlInput = document.createElement('input');
     urlInput.id = 'kn5-url-input';
     urlInput.className = 'input';
     urlInput.type = 'url';
-    urlInput.placeholder = 'https://www.youtube.com/watch?v=... o https://...';
+    urlInput.placeholder = 'https://…';
     urlInput.value = state.kn5UrlInput;
     urlInput.addEventListener('input', (e) => {
       state.kn5UrlInput = e.target.value;
@@ -2401,9 +2430,8 @@ function renderPlaygroundLeft() {
     const urlBtn = document.createElement('button');
     urlBtn.id = 'kn5-url-btn';
     urlBtn.type = 'button';
-    urlBtn.className = 'btn btn-primary btn-sm';
-    urlBtn.style.whiteSpace = 'nowrap';
-    urlBtn.textContent = 'Estrai & Analizza';
+    urlBtn.className = 'btn btn-sm';
+    urlBtn.textContent = 'Usa questo link';
     urlBtn.addEventListener('click', () => handleKn5UrlExtract(urlInput.value));
     urlInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
@@ -2414,108 +2442,86 @@ function renderPlaygroundLeft() {
 
     urlRow.append(urlInput, urlBtn);
     urlField.append(urlLabel, urlRow);
-    left.appendChild(urlField);
 
     const list = document.createElement('div');
     list.className = 'preset-list';
-
-    if (state.customKn5Item) {
-      const cBtn = document.createElement('button');
-      cBtn.type = 'button';
-      cBtn.className = `preset-item ${state.selectedKn5Id === '__custom_url__' ? 'is-selected' : ''}`;
-      const strong = document.createElement('strong');
-      strong.textContent = `🔗 ${state.customKn5Item.title}`;
-      const span = document.createElement('span');
-      span.textContent = `${state.customKn5Item.source} · Estratto dal tuo link`;
-      cBtn.append(strong, span);
-      cBtn.addEventListener('click', () => {
-        state.selectedKn5Id = '__custom_url__';
-        renderPlaygroundLeft();
-      });
-      list.appendChild(cBtn);
-    }
-
-    for (const item of pg.items) {
+    const addItem = (id, titleText, subText) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `preset-item ${item.id === state.selectedKn5Id ? 'is-selected' : ''}`;
+      btn.className = `preset-item ${state.selectedKn5Id === id ? 'is-selected' : ''}`;
+      btn.setAttribute('aria-pressed', String(state.selectedKn5Id === id));
       const strong = document.createElement('strong');
-      strong.textContent = item.title;
+      strong.textContent = titleText;
       const span = document.createElement('span');
-      span.textContent = `${item.source} · ${item.author}`;
+      span.textContent = subText;
       btn.append(strong, span);
       btn.addEventListener('click', () => {
-        state.selectedKn5Id = item.id;
+        state.selectedKn5Id = id;
         renderPlaygroundLeft();
       });
       list.appendChild(btn);
+    };
+    if (state.customKn5Item) {
+      addItem('__custom_url__', `🔗 ${state.customKn5Item.title}`, 'Dal tuo link');
     }
-    left.appendChild(list);
+    for (const item of pg.items) {
+      addItem(item.id, item.title, item.author || item.source);
+    }
+    left.append(list, urlField);
 
     const active =
       state.selectedKn5Id === '__custom_url__' && state.customKn5Item
         ? state.customKn5Item
         : pg.items.find((x) => x.id === state.selectedKn5Id) || pg.items[0];
-    const field = document.createElement('div');
-    field.className = 'field';
-    const label = document.createElement('label');
-    label.setAttribute('for', 'kn5-transcript');
-    label.textContent = 'Testo / Trascrizione attiva (modificabile liberamente)';
     const ta = document.createElement('textarea');
     ta.id = 'kn5-transcript';
     ta.className = 'textarea';
-    ta.rows = 4;
+    ta.rows = 5;
     ta.value = active.transcript;
-    field.append(label, ta);
-    left.appendChild(field);
+    ta.setAttribute('aria-label', 'Testo del video (modificabile)');
+    left.appendChild(makeDetails('Vedi o modifica il testo del video', ta));
   } else if (state.activeTab === 'resuscipack') {
-    if (pg.bookViewUrl) {
-      const bookBanner = document.createElement('div');
-      bookBanner.className = 'notice-bar';
-      bookBanner.style.marginBottom = '0.75rem';
-      const bookText = document.createElement('span');
-      bookText.textContent = 'Prodotto visualizzabile: Vista Libro continua (2 volumi, 20 capitoli, KaTeX e SVG).';
-      const bookLink = document.createElement('a');
-      bookLink.className = 'btn btn-primary btn-sm';
-      bookLink.href = pg.bookViewUrl;
-      bookLink.target = '_blank';
-      bookLink.rel = 'noopener noreferrer';
-      bookLink.textContent = '📖 Apri Vista Libro';
-      bookBanner.append(bookText, bookLink);
-      left.appendChild(bookBanner);
-    }
-
     const field = document.createElement('div');
     field.className = 'field';
     const label = document.createElement('label');
     label.setAttribute('for', 'resuscipack-search');
-    label.textContent = 'Filtra il mini-atlante Open-Access (es. git, crittografia, sqlite, owasp)';
+    label.textContent = 'Cerca tra le fonti (es. git, crittografia, sicurezza)';
     const input = document.createElement('input');
     input.id = 'resuscipack-search';
     input.className = 'input';
     input.type = 'search';
-    input.placeholder = 'Cerca per titolo, disciplina o parola chiave...';
     input.value = state.resuscipackQuery;
+    const sourcesBox = document.createElement('div');
+    sourcesBox.className = 'preset-list';
     input.addEventListener('input', (e) => {
       state.resuscipackQuery = e.target.value;
       renderResuscipackSources(sourcesBox);
     });
     field.append(label, input);
-    left.appendChild(field);
-
-    const sourcesBox = document.createElement('div');
-    sourcesBox.className = 'preset-list';
+    left.append(field, sourcesBox);
     renderResuscipackSources(sourcesBox);
-    left.appendChild(sourcesBox);
+
+    if (pg.bookViewUrl) {
+      const bookLine = document.createElement('p');
+      bookLine.className = 'drawer-note';
+      bookLine.append('Vuoi leggerlo per intero? ');
+      bookLine.appendChild(externalLink(pg.bookViewUrl, 'Apri il libro ↗', ''));
+      left.appendChild(bookLine);
+    }
   } else if (state.activeTab === 'scooterlab') {
     const s = pg.session;
+    const summary = document.createElement('p');
+    summary.className = 'drawer-summary';
+    summary.textContent = `Giro di ${String(s.distanceKm).replace('.', ',')} km in ${s.durationMin} minuti, punta massima ${Math.round(s.maxSpeedKmh)} km/h e piega fino a ${Math.round(s.maxLeanDeg)}°.`;
+    left.appendChild(summary);
+
     const kpis = document.createElement('div');
     kpis.className = 'kpi-row';
     [
       ['Distanza', `${s.distanceKm} km`],
-      ['Vel. Max', `${s.maxSpeedKmh} km/h`],
-      ['Piega Max', `${s.maxLeanDeg}°`],
-      ['Frenata Max', `${s.maxBrakeG} g`],
+      ['Vel. max', `${s.maxSpeedKmh} km/h`],
+      ['Piega max', `${s.maxLeanDeg}°`],
+      ['Frenata max', `${s.maxBrakeG} g`],
     ].forEach(([k, v]) => {
       const box = document.createElement('div');
       box.className = 'kpi';
@@ -2526,83 +2532,139 @@ function renderPlaygroundLeft() {
       box.append(sm, st);
       kpis.appendChild(box);
     });
-    left.appendChild(kpis);
-    left.appendChild(buildTelemetrySvg(s.points));
-
     const legend = document.createElement('p');
-    legend.style.cssText = 'margin: 0 0 0.65rem; font-size: 0.78rem; color: var(--ink-soft);';
-    legend.textContent = `Linea continua: velocità (km/h) · Tratteggiata: piega (°) · ${s.route}`;
-    left.appendChild(legend);
+    legend.className = 'drawer-note';
+    legend.textContent = `Linea continua: velocità · Tratteggiata: piega · ${s.route}`;
+    left.appendChild(makeDetails('Dati e grafico del giro', kpis, buildTelemetrySvg(s.points), legend));
   }
 }
 
 function renderResuscipackSources(container) {
   container.replaceChildren();
-  const q = state.resuscipackQuery.trim().toLowerCase();
-  const items = state.dataset.playgrounds.resuscipack.items.filter(
-    (s) =>
-      !q ||
-      s.title.toLowerCase().includes(q) ||
-      s.discipline.toLowerCase().includes(q) ||
-      s.excerpt.toLowerCase().includes(q) ||
-      s.id.toLowerCase().includes(q),
-  );
+  const items = filterResuscipackItems();
   if (!items.length) {
     const empty = document.createElement('p');
-    empty.style.fontSize = '0.85rem';
-    empty.textContent = 'Nessuna fonte corrisponde al filtro.';
+    empty.className = 'drawer-note';
+    empty.textContent = 'Nessuna fonte trovata: prova un’altra parola.';
     container.appendChild(empty);
     return;
   }
   for (const s of items) {
     const card = document.createElement('div');
-    card.className = 'preset-item';
+    card.className = 'preset-item is-static';
     const strong = document.createElement('strong');
-    strong.textContent = `[${s.id}] ${s.title}`;
+    strong.textContent = s.title;
     const span = document.createElement('span');
-    span.textContent = `${s.discipline} · ${s.license} — ${s.excerpt}`;
+    span.textContent = s.discipline;
     card.append(strong, span);
     container.appendChild(card);
   }
 }
 
-function selectTab(tabId) {
-  if (!state.dataset.playgrounds[tabId]) return;
-  state.activeTab = tabId;
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.setAttribute('aria-selected', String(btn.dataset.tab === tabId));
+function renderMeta(el, label) {
+  el.replaceChildren();
+  if (!label) return;
+  const p = document.createElement('p');
+  p.textContent = label;
+  el.appendChild(makeDetails('Come è stata generata', p));
+}
+
+function resetRunButton() {
+  const runBtn = document.getElementById('pg-run-btn');
+  runBtn.disabled = false;
+  runBtn.textContent = 'Analizza';
+}
+
+function enableLightDismiss(dialog) {
+  // Fallback per browser senza <dialog closedby="any"> (es. Safari)
+  if ('closedBy' in HTMLDialogElement.prototype) return;
+  const outside = (e) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let pressedOutside = false;
+  dialog.addEventListener('pointerdown', (e) => {
+    pressedOutside = outside(e);
   });
-  const pg = state.dataset.playgrounds[tabId];
-  document.getElementById('pg-active-title').textContent = pg.label;
-  document.getElementById('pg-prompt').value = pg.defaultAction;
-  const { meta } = getActiveContextAndMeta();
-  const snapshot = runDeterministicFallback(tabId, pg.defaultAction, state.dataset, meta);
-  safeRenderMarkdown(document.getElementById('pg-output'), snapshot);
-  document.getElementById('pg-mode-badge').textContent = 'Snapshot Zero-Click (€0)';
-  document.getElementById('pg-meta').textContent =
-    'Motore: Snapshot Prescaricato (€0 · 0 chiamate API). Premi "Esegui Analisi AI" per interrogare il modello live.';
+  dialog.addEventListener('pointerup', (e) => {
+    if (pressedOutside && outside(e)) dialog.close();
+  });
+}
+
+function openProject(projectId) {
+  const panel = PROJECT_PANELS[projectId];
+  if (!panel) return;
+  if (panel.mode === 'playground' && !state.dataset.playgrounds[projectId]) return;
+
+  // Invalida eventuali richieste in volo del progetto precedente
+  state.runToken += 1;
+  state.activeTab = projectId;
+  state.drawerMode = panel.mode;
+  resetRunButton();
+
+  setText('pg-active-title', panel.title);
+  setText('pg-intro', panel.intro);
+  document.getElementById('pg-prompt').value = panel.prompt;
   document.getElementById('pg-notice').replaceChildren();
   renderPlaygroundLeft();
+
+  const output = document.getElementById('pg-output');
+  const badge = document.getElementById('pg-mode-badge');
+  const metaEl = document.getElementById('pg-meta');
+
+  if (panel.mode === 'playground') {
+    const pg = state.dataset.playgrounds[projectId];
+    const { meta } = getActiveContextAndMeta();
+    const snapshot = runDeterministicFallback(projectId, pg.defaultAction, state.dataset, meta);
+    safeRenderMarkdown(output, snapshot);
+    output.hidden = false;
+    badge.hidden = false;
+    badge.textContent = 'Esempio pronto';
+    renderMeta(metaEl, 'Esempio prescaricato: nessuna chiamata AI, costo €0. Premi "Analizza" per una risposta nuova.');
+  } else {
+    output.replaceChildren();
+    output.hidden = true;
+    badge.hidden = true;
+    renderMeta(metaEl, '');
+  }
+
+  const drawer = document.getElementById('pg-drawer');
+  if (!drawer.open) drawer.showModal();
+  drawer.querySelector('.drawer-body')?.scrollTo?.(0, 0);
 }
+
+const FALLBACK_NOTICE = "L'AI online è occupata: questa è la risposta preparata in locale.";
 
 function renderNotice(container, result) {
   container.replaceChildren();
-  if (!result.notice) return;
+  const isFallback = result.mode === 'local-fallback';
+  if (!result.notice && !isFallback) return;
   const bar = document.createElement('div');
   bar.className = 'notice-bar';
   const span = document.createElement('span');
-  span.textContent = result.notice;
+  span.textContent = isFallback && result.suggestByok ? FALLBACK_NOTICE : result.notice;
   bar.appendChild(span);
 
   if (result.suggestByok) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'btn btn-sm';
-    btn.textContent = 'Configura BYOK gratis';
+    btn.className = 'link-btn';
+    btn.textContent = 'Usa la tua chiave AI';
     btn.addEventListener('click', openByokDialog);
     bar.appendChild(btn);
   }
   container.appendChild(bar);
+}
+
+function engineLabel(result) {
+  const cacheLabel = result.cached ? ' · dalla cache, €0' : '';
+  return `Motore: ${result.providerLabel || result.provider} (${result.model || 'locale'})${cacheLabel}`;
+}
+
+function resultBadge(result) {
+  if (result.mode === 'local-fallback') return 'Risposta rapida';
+  if (result.cached) return 'Risposta pronta';
+  return 'AI';
 }
 
 async function handleKn5UrlExtract(rawUrl, autoRun = true) {
@@ -2610,24 +2672,27 @@ async function handleKn5UrlExtract(rawUrl, autoRun = true) {
   if (!cleanUrl) return false;
 
   state.kn5UrlInput = cleanUrl;
+  const token = state.runToken;
   const urlBtn = document.getElementById('kn5-url-btn');
   const noticeEl = document.getElementById('pg-notice');
   const badge = document.getElementById('pg-mode-badge');
 
   if (urlBtn) {
     urlBtn.disabled = true;
-    urlBtn.textContent = 'Estrazione...';
+    urlBtn.textContent = 'Lettura…';
   }
-  badge.textContent = 'Lettura URL...';
+  badge.hidden = false;
+  badge.textContent = 'Lettura link…';
 
   const res = await extractKn5Url(cleanUrl);
+  if (token !== state.runToken) return false;
   if (urlBtn) {
     urlBtn.disabled = false;
-    urlBtn.textContent = 'Estrai & Analizza';
+    urlBtn.textContent = 'Usa questo link';
   }
 
   if (!res.ok) {
-    badge.textContent = 'URL non estratto';
+    badge.textContent = 'Link non letto';
     renderNotice(noticeEl, { notice: res.message, suggestByok: false });
     return false;
   }
@@ -2647,13 +2712,32 @@ async function handleKn5UrlExtract(rawUrl, autoRun = true) {
 
   const promptEl = document.getElementById('pg-prompt');
   if (!promptEl.value.trim() || /^https?:\/\/\S+$/i.test(promptEl.value.trim())) {
-    promptEl.value = state.dataset.playgrounds.kn5.defaultAction;
+    promptEl.value = PROJECT_PANELS.kn5.prompt;
   }
 
   if (autoRun) {
     await runPlayground(ex.warning);
   }
   return true;
+}
+
+async function buildQuickTaskContext(serviceId, prompt) {
+  let context = '';
+  let urlAlreadyExtracted = false;
+  let finalPrompt = prompt;
+  if (serviceId === 'kn5') {
+    const urlMatch = prompt.match(/https?:\/\/[^\s<>"')]+/i);
+    if (urlMatch) {
+      const exRes = await extractKn5Url(urlMatch[0]);
+      if (exRes.ok && exRes.extracted) {
+        const ex = exRes.extracted;
+        context = `Titolo: ${ex.title}\nFonte: ${ex.source}\nURL: ${ex.url}\n${ex.content}`;
+        urlAlreadyExtracted = true;
+        finalPrompt = prompt.replace(urlMatch[0], '').trim() || 'Genera una scheda testuale sintetica.';
+      }
+    }
+  }
+  return { context, finalPrompt, meta: { urlAlreadyExtracted } };
 }
 
 async function runPlayground(extraNotice = null) {
@@ -2666,43 +2750,52 @@ async function runPlayground(extraNotice = null) {
 
   if (!prompt) return;
 
-  // Se l'utente ha incollato un URL direttamente nel box prompt di kn5, estrailo prima
-  if (state.activeTab === 'kn5') {
+  const token = ++state.runToken;
+  const isQuick = state.drawerMode === 'quick';
+
+  // Se l'utente ha incollato un URL direttamente nel box richiesta di kn5, estrailo prima
+  if (!isQuick && state.activeTab === 'kn5') {
     const urlMatch = prompt.match(/https?:\/\/[^\s<>"')]+/i);
     if (urlMatch && (!state.customKn5Item || state.customKn5Item.url !== urlMatch[0])) {
       const ok = await handleKn5UrlExtract(urlMatch[0], false);
-      if (!ok) return;
+      if (!ok || token !== state.runToken) return;
       const stripped = prompt.replace(urlMatch[0], '').trim();
-      prompt = stripped || state.dataset.playgrounds.kn5.defaultAction;
+      prompt = stripped || PROJECT_PANELS.kn5.prompt;
       document.getElementById('pg-prompt').value = prompt;
     }
   }
 
   runBtn.disabled = true;
-  runBtn.textContent = 'Elaborazione...';
+  runBtn.textContent = 'Sto pensando…';
+  badge.hidden = false;
   badge.textContent = 'In corso';
+  noticeEl.replaceChildren();
 
-  const { context, meta } = getActiveContextAndMeta();
-  const result = await runServiceAI({
-    serviceId: state.activeTab,
-    prompt,
-    context,
-    dataset: state.dataset,
-    meta,
-  });
+  let request;
+  if (isQuick) {
+    const serviceId = PROJECT_PANELS[state.activeTab].serviceId;
+    const { context, finalPrompt, meta } = await buildQuickTaskContext(serviceId, prompt);
+    request = { serviceId, prompt: finalPrompt, context, dataset: state.dataset, meta };
+  } else {
+    const { context, meta } = getActiveContextAndMeta();
+    request = { serviceId: state.activeTab, prompt, context, dataset: state.dataset, meta };
+  }
+
+  const result = await runServiceAI(request);
+
+  // Il pannello è stato chiuso o è cambiato progetto: scarta la risposta tardiva
+  if (token !== state.runToken) return;
 
   if (extraNotice && !result.notice) {
     result.notice = extraNotice;
   }
 
   safeRenderMarkdown(output, result.text);
-  const cacheLabel = result.cached ? ' · Cache €0' : '';
-  metaEl.textContent = `Motore: ${result.providerLabel || result.provider} (${result.model || 'locale'})${cacheLabel}`;
-  badge.textContent = result.mode === 'local-fallback' ? 'Locale (€0)' : result.cached ? 'Cache (€0)' : 'AI Live';
+  output.hidden = false;
+  renderMeta(metaEl, engineLabel(result));
+  badge.textContent = resultBadge(result);
   renderNotice(noticeEl, result);
-
-  runBtn.disabled = false;
-  runBtn.textContent = 'Esegui Analisi AI';
+  resetRunButton();
 }
 
 async function runAssistant(question) {
@@ -2713,7 +2806,7 @@ async function runAssistant(question) {
   if (!q) return;
 
   submitBtn.disabled = true;
-  submitBtn.textContent = '...';
+  submitBtn.textContent = '…';
 
   const context = [
     `Profilo: ${state.dataset.profile.tagline}. ${state.dataset.profile.bio}`,
@@ -2731,7 +2824,8 @@ async function runAssistant(question) {
   });
 
   safeRenderMarkdown(output, result.text);
-  metaEl.textContent = `Motore: ${result.providerLabel || result.provider}${result.cached ? ' · Cache €0' : ''}`;
+  output.hidden = false;
+  renderMeta(metaEl, `Motore: ${result.providerLabel || result.provider}${result.cached ? ' · dalla cache, €0' : ''}`);
 
   submitBtn.disabled = false;
   submitBtn.textContent = 'Chiedi';
@@ -2748,20 +2842,7 @@ function setupByokDialog() {
   const clearBtn = document.getElementById('byok-clear-btn');
   const ramOnlyChk = document.getElementById('byok-ram-only');
 
-  // Fallback for browsers without native <dialog closedby="any"> support (e.g. Safari)
-  if (!('closedBy' in HTMLDialogElement.prototype)) {
-    const outside = (e) => {
-      const r = dialog.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    };
-    let pressedOutside = false;
-    dialog.addEventListener('pointerdown', (e) => {
-      pressedOutside = outside(e);
-    });
-    dialog.addEventListener('pointerup', (e) => {
-      if (pressedOutside && outside(e)) dialog.close();
-    });
-  }
+  enableLightDismiss(dialog);
 
   dialog.addEventListener('close', () => {
     dialog.returnValue = '';
@@ -2773,12 +2854,12 @@ function setupByokDialog() {
     modelInput.value = p.defaultModel;
     keyInput.placeholder = p.placeholder;
     link.href = p.keyUrl;
-    link.textContent = `Ottieni chiave su ${p.label}`;
+    link.textContent = `Ottieni una chiave su ${p.label}`;
   };
 
   providerSel.addEventListener('change', syncProviderFields);
 
-  openBtn.addEventListener('click', openByokDialog);
+  openBtn?.addEventListener('click', openByokDialog);
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -2841,155 +2922,51 @@ function openByokDialog() {
   dialog.showModal();
 }
 
-const QUICK_TASKS = {
-  spesa: {
-    serviceId: 'basilico',
-    projectLabel: 'Basilico — Rapallo',
-    title: 'Genera lista della spesa',
-    inputLabel: 'Pasti, numero di persone o budget settimanale',
-    defaultPrompt: 'Spesa settimanale per 2 persone con cena di pesto, verdure di stagione e colazioni.',
-  },
-  libro: {
-    serviceId: 'resuscipack',
-    projectLabel: 'resuscipack — Editoria & Ricerca',
-    title: 'Leggi un libro / Chiedi al corpus',
-    inputLabel: 'Argomento o domanda dai 2 volumi Open-Access',
-    defaultPrompt: 'Spiegami il concetto chiave di immutabilità verificabile e collegalo a un altro tema del corpus.',
-  },
-  video: {
-    serviceId: 'kn5',
-    projectLabel: 'kn5 — Knowledge Ingestor',
-    title: 'Converti un reel o un video in testo',
-    inputLabel: 'Incolla URL YouTube / Instagram Reel oppure testo da sintetizzare',
-    defaultPrompt: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ Riassumi i concetti chiave in punti.',
-  },
-  meteo: {
-    serviceId: 'mediometeo',
-    projectLabel: 'MedioMeteo Genova — 67 Comuni',
-    title: 'Previsioni per una zona',
-    inputLabel: 'Comune o zona (es. Rapallo, Genova Ponente, Val Trebbia)',
-    defaultPrompt: 'Rapallo e Golfo del Tigullio — previsione sintetica terra e mare per oggi.',
-  },
-  lead: {
-    serviceId: 'leslie',
-    projectLabel: 'Leslie — Agency OS',
-    title: 'Trova lead per la mia azienda',
-    inputLabel: 'Settore target, zona o descrizione azienda cliente ideale',
-    defaultPrompt: 'Agenzie immobiliari o studi tecnici in Liguria interessati ad automazione AI e portali web.',
-  },
-};
-
-function selectQuickTask(taskId) {
-  const cfg = QUICK_TASKS[taskId];
-  if (!cfg) return;
-  state.activeQuickTask = taskId;
-  document.querySelectorAll('.quick-tab-btn').forEach((btn) => {
-    btn.setAttribute('aria-selected', String(btn.dataset.task === taskId));
-  });
-  document.getElementById('qt-project-label').textContent = cfg.projectLabel;
-  document.getElementById('qt-title').textContent = cfg.title;
-  document.getElementById('qt-input-label').textContent = cfg.inputLabel;
-  document.getElementById('qt-input').value = cfg.defaultPrompt;
-  document.getElementById('qt-output').textContent = 'Premi "Genera Testo" per avviare il flusso.';
-  document.getElementById('qt-meta').textContent = '';
-  document.getElementById('qt-notice').innerHTML = '';
-}
-
-async function runQuickTask(e) {
-  if (e) e.preventDefault();
-  const cfg = QUICK_TASKS[state.activeQuickTask || 'spesa'];
-  const inputEl = document.getElementById('qt-input');
-  const runBtn = document.getElementById('qt-run-btn');
-  const outputEl = document.getElementById('qt-output');
-  const metaEl = document.getElementById('qt-meta');
-  const noticeEl = document.getElementById('qt-notice');
-  const badgeEl = document.getElementById('qt-status-badge');
-
-  const prompt = inputEl.value.trim();
-  if (!prompt) return;
-
-  runBtn.disabled = true;
-  runBtn.textContent = 'Attesa / Elaborazione...';
-  badgeEl.textContent = 'In corso';
-  outputEl.textContent = 'Elaborazione in corso (se attiva l’approvazione su smartphone, conferma dal telefono)...';
-  noticeEl.innerHTML = '';
-
-  let context = '';
-  let urlAlreadyExtracted = false;
-  let finalPrompt = prompt;
-
-  if (cfg.serviceId === 'kn5') {
-    const urlMatch = prompt.match(/https?:\/\/[^\s<>"')]+/i);
-    if (urlMatch) {
-      const exRes = await extractKn5Url(urlMatch[0]);
-      if (exRes.ok && exRes.extracted) {
-        const ex = exRes.extracted;
-        context = `Titolo: ${ex.title}\nFonte: ${ex.source}\nURL: ${ex.url}\n${ex.content}`;
-        urlAlreadyExtracted = true;
-        finalPrompt = prompt.replace(urlMatch[0], '').trim() || 'Genera una scheda testuale sintetica.';
-      }
+function setupDrawer() {
+  const drawer = document.getElementById('pg-drawer');
+  enableLightDismiss(drawer);
+  drawer.addEventListener('close', () => {
+    drawer.returnValue = '';
+    state.runToken += 1; // scarta risposte in volo
+    resetRunButton();
+    // Chiudendo un deep-link ?app= si torna alla vetrina pulita
+    if (globalThis.location?.search && globalThis.location.protocol !== 'file:') {
+      globalThis.history?.replaceState({}, '', globalThis.location.pathname);
+      document.title = DEFAULT_TITLE;
     }
-  } else if (cfg.serviceId === 'resuscipack') {
-    const items = state.dataset?.playgrounds?.resuscipack?.items || [];
-    context = items.slice(0, 3).map((i) => `[${i.id}] ${i.title}: ${i.excerpt}`).join('\n');
-  } else if (cfg.serviceId === 'leslie') {
-    const items = state.dataset?.playgrounds?.leslie?.items || [];
-    context = items.slice(0, 2).map((i) => `${i.company} (${i.sector}, ${i.city}): ${i.notes}`).join('\n');
-  }
-
-  const result = await runServiceAI({
-    serviceId: cfg.serviceId,
-    prompt: finalPrompt,
-    context,
-    dataset: state.dataset,
-    meta: { urlAlreadyExtracted },
   });
-
-  outputEl.textContent = result.text || '';
-  const cacheLabel = result.cached ? ' · Cache €0' : '';
-  metaEl.textContent = `Motore: ${result.providerLabel || result.provider} (${result.model || 'locale'})${cacheLabel}`;
-  badgeEl.textContent = result.mode === 'local-fallback' ? 'Locale (€0)' : result.cached ? 'Cache (€0)' : 'Solo Testo';
-  renderNotice(noticeEl, result);
-
-  runBtn.disabled = false;
-  runBtn.textContent = 'Genera Testo';
+  document.getElementById('pg-run-btn').addEventListener('click', () => runPlayground());
 }
 
-function applyDeepLinkFocus() {
+const DEFAULT_TITLE = document.title;
+
+function applyDeepLink() {
   const params = new URLSearchParams(globalThis.location?.search || '');
   const appParam = (params.get('app') || '').trim().toLowerCase();
-  const focusBanner = document.getElementById('focus-banner');
-  const focusLabel = document.getElementById('focus-banner-label');
+  const taskParam = (params.get('task') || '').trim().toLowerCase();
+  const target = PROJECT_PANELS[appParam] ? appParam : TASK_TO_PROJECT[taskParam];
 
-  const validPlaygrounds = ['leslie', 'kn5', 'resuscipack', 'scooterlab'];
-  if (validPlaygrounds.includes(appParam)) {
-    document.body.classList.add('is-focused-app');
-    if (focusBanner) focusBanner.hidden = false;
-    const pgLabel = state.dataset?.playgrounds?.[appParam]?.label || appParam;
-    if (focusLabel) focusLabel.textContent = `Playground Focus: ${pgLabel} (dati prescaricati)`;
-    document.title = `${pgLabel} — Noobucodonosor Live`;
-    selectTab(appParam);
+  if (target) {
+    openProject(target);
+    const project = state.dataset.projects.find((p) => p.id === target);
+    if (project) document.title = `${project.title} — Noobucodonosor`;
     const urlParam = (params.get('url') || '').trim();
-    if (appParam === 'kn5' && urlParam) {
+    if (target === 'kn5' && urlParam) {
       handleKn5UrlExtract(urlParam, true);
     }
     return;
   }
 
-  const taskParam = (params.get('task') || '').trim().toLowerCase();
-  if (QUICK_TASKS[taskParam]) {
-    selectQuickTask(taskParam);
-    document.getElementById('azioni-rapide')?.scrollIntoView({ behavior: 'smooth' });
-  } else {
-    selectQuickTask('spesa');
-  }
-
-  document.body.classList.remove('is-focused-app');
-  if (focusBanner) focusBanner.hidden = true;
-  selectTab('leslie');
   if (appParam === 'assistant') {
+    document.getElementById('assistente')?.scrollIntoView();
     document.getElementById('assistant-input')?.focus();
   }
+}
+
+function renderStats() {
+  const projects = state.dataset.projects;
+  setText('stat-total', String(projects.length));
+  setText('stat-playground', String(projects.filter((p) => p.accessType === 'playground').length));
 }
 
 async function init() {
@@ -2997,9 +2974,11 @@ async function init() {
   state.selectedLeslieId = state.dataset.playgrounds.leslie.items[0].id;
   state.selectedKn5Id = state.dataset.playgrounds.kn5.items[0].id;
 
-  // Assistant presets
+  renderStats();
+
+  // Al massimo 2 domande suggerite, corte
   const presetsBox = document.getElementById('assistant-presets');
-  for (const q of state.dataset.assistantPresets) {
+  for (const q of state.dataset.assistantPresets.slice(0, 2)) {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'chip';
@@ -3015,6 +2994,9 @@ async function init() {
     e.preventDefault();
     runAssistant(document.getElementById('assistant-input').value);
   });
+  document.getElementById('assistant-input')?.addEventListener('focus', () => {
+    prewarmGateway();
+  });
 
   // Project filters
   document.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -3027,57 +3009,13 @@ async function init() {
     });
   });
 
-  document.getElementById('assistant-input')?.addEventListener('focus', () => {
-    prewarmGateway();
-  });
-
-  // Quick-task text tabs
-  document.querySelectorAll('.quick-tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      prewarmGateway();
-      selectQuickTask(btn.dataset.task);
-    });
-  });
-  document.getElementById('qt-form')?.addEventListener('submit', runQuickTask);
-  document.getElementById('qt-copy-btn')?.addEventListener('click', async () => {
-    const text = document.getElementById('qt-output')?.textContent || '';
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      const copyBtn = document.getElementById('qt-copy-btn');
-      copyBtn.textContent = 'Copiato!';
-      setTimeout(() => {
-        copyBtn.textContent = 'Copia Testo';
-      }, 1500);
-    } catch {
-      // Clipboard API non disponibile
-    }
-  });
-
-  // Playground tabs & actions
-  document.querySelectorAll('.tab-btn:not(.quick-tab-btn)').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      prewarmGateway();
-      selectTab(btn.dataset.tab);
-    });
-  });
-  document.getElementById('pg-run-btn').addEventListener('click', runPlayground);
-  document.getElementById('pg-reset-btn').addEventListener('click', () => {
-    document.getElementById('pg-prompt').value = state.dataset.playgrounds[state.activeTab].defaultAction;
-  });
+  // Riscalda il gateway quando l'utente mostra interesse per una prova
+  document.getElementById('projects-grid').addEventListener('pointerover', () => prewarmGateway(), { once: true });
 
   setupByokDialog();
+  setupDrawer();
   renderProjects();
-  applyDeepLinkFocus();
-
-  const resetLink = document.getElementById('focus-reset-link');
-  resetLink?.addEventListener('click', (e) => {
-    if (globalThis.location?.protocol !== 'file:') {
-      e.preventDefault();
-      globalThis.history?.replaceState({}, '', globalThis.location.pathname);
-      applyDeepLinkFocus();
-    }
-  });
+  applyDeepLink();
 
   state.proxyHealth = await checkProxyHealth();
   updateEngineBadge();

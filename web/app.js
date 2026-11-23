@@ -16,6 +16,8 @@ const state = {
   proxyHealth: { reachable: false, proxyReady: false, providers: [] },
   filter: 'all',
   activeTab: 'leslie',
+  drawerMode: 'playground',
+  runToken: 0,
   selectedLeslieId: null,
   selectedKn5Id: null,
   customKn5Item: null,
@@ -23,7 +25,12 @@ const state = {
   resuscipackQuery: '',
 };
 
-const SAFE_MD_ELEMENTS = ['p', 'h3', 'strong', 'em', 'code', 'pre', 'ul', 'ol', 'li', 'blockquote', 'br'];
+const SAFE_MD_ELEMENTS = [
+  'p', 'h3', 'strong', 'em', 'code', 'pre', 'ul', 'ol', 'li', 'blockquote', 'br', 'details', 'summary',
+];
+
+// I blocchi di codice grezzi (YAML, JSON…) restano dietro un clic esplicito.
+const SOURCE_SUMMARY_LABEL = 'Vedi sorgente';
 
 function escapeHtml(text) {
   return String(text || '')
@@ -59,7 +66,9 @@ function markdownToHtml(md) {
     if (rawLine.trim().startsWith('```')) {
       closeList();
       if (inCode) {
-        html.push(`<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+        html.push(
+          `<details><summary>${SOURCE_SUMMARY_LABEL}</summary><pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre></details>`,
+        );
         codeLines = [];
         inCode = false;
       } else {
@@ -174,11 +183,15 @@ export function safeRenderMarkdown(container, md) {
     if (rawLine.trim().startsWith('```')) {
       flushList();
       if (inCode) {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = SOURCE_SUMMARY_LABEL;
         const pre = document.createElement('pre');
         const code = document.createElement('code');
         code.textContent = codeLines.join('\n');
         pre.appendChild(code);
-        container.appendChild(pre);
+        details.append(summary, pre);
+        container.appendChild(details);
         codeLines = [];
         inCode = false;
       } else {
@@ -244,9 +257,15 @@ export function safeRenderMarkdown(container, md) {
   }
 }
 
+function setText(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
 function updateEngineBadge() {
   const pill = document.getElementById('engine-status');
   const text = document.getElementById('engine-status-text');
+  if (!pill || !text) return;
   const byok = loadByokConfig();
 
   pill.classList.remove('is-live', 'is-byok');
@@ -260,23 +279,83 @@ function updateEngineBadge() {
   if (state.proxyHealth.proxyReady) {
     pill.classList.add('is-live');
     const count = state.proxyHealth.providers?.length || 1;
-    text.textContent = `Proxy Free-Tier (${count} provider · ${state.proxyHealth.dailyRemaining ?? '—'} rim.)`;
+    text.textContent = `Proxy free-tier · ${count} provider · ${state.proxyHealth.dailyRemaining ?? '—'} richieste rimaste oggi`;
     return;
   }
 
-  text.textContent = 'Locale Deterministico (€0)';
+  text.textContent = 'Solo locale deterministico (€0)';
 }
+
+// Testi umani per il pannello di ogni progetto (il gergo tecnico resta nel dataset / nei dettagli).
+const PROJECT_PANELS = {
+  leslie: {
+    mode: 'playground',
+    title: 'Leslie — trova clienti B2B',
+    intro: "Scegli un'azienda d'esempio: Leslie la valuta e prepara il primo messaggio.",
+    prompt: 'Questo contatto vale la pena? Dimmi perché in 3 punti e scrivi un primo messaggio breve.',
+  },
+  kn5: {
+    mode: 'playground',
+    title: 'kn5 — da video ad appunti',
+    intro: "Scegli un video d'esempio o incolla un link: kn5 ne ricava appunti ordinati.",
+    prompt: 'Fammi una scheda con riassunto in 4 punti, concetti chiave e 3 azioni pratiche.',
+  },
+  resuscipack: {
+    mode: 'playground',
+    title: 'resuscipack — chiedi alla biblioteca',
+    intro: 'Cerca un argomento: la risposta cita solo fonti aperte e verificabili.',
+    prompt: "Spiegami i concetti collegati e suggerisci un collegamento con un'altra disciplina, citando le fonti.",
+  },
+  scooterlab: {
+    mode: 'playground',
+    title: "ScooterLab — com'è andato il giro",
+    intro: 'Un giro reale sulla costa ligure, registrato dal sensore montato sullo scooter.',
+    prompt: "Com'è andato il giro? Dimmi i 2 momenti più critici e 3 consigli di guida.",
+  },
+  basilico: {
+    mode: 'quick',
+    serviceId: 'basilico',
+    title: 'C.I.B.O. — lista della spesa',
+    intro: 'Scrivi cosa vuoi cucinare e per quante persone: ricevi la lista pronta.',
+    prompt: 'Spesa settimanale per 2 persone con cena di pesto, verdure di stagione e colazioni.',
+  },
+  mediometeo: {
+    mode: 'quick',
+    serviceId: 'mediometeo',
+    title: 'MedioMeteo — previsioni per una zona',
+    intro: 'Scrivi un comune o una zona della provincia di Genova.',
+    prompt: 'Rapallo e Golfo del Tigullio — previsione sintetica terra e mare per oggi.',
+  },
+};
+
+// Vecchi deep-link ?task= → pannello progetto equivalente
+const TASK_TO_PROJECT = {
+  spesa: 'basilico',
+  meteo: 'mediometeo',
+  libro: 'resuscipack',
+  video: 'kn5',
+  lead: 'leslie',
+};
 
 function buildFallbackThumbDataUri(project) {
   const accent = project.accessType === 'live' ? '#1b7a46' : '#c44922';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
-    <rect width="640" height="360" fill="#1c364d"/>
-    <rect x="0" y="348" width="640" height="12" fill="${accent}"/>
-    <text x="40" y="135" fill="#d9e2ec" font-family="system-ui,sans-serif" font-size="20" font-weight="600">${escapeHtml(project.category)}</text>
-    <text x="40" y="195" fill="#ffffff" font-family="system-ui,sans-serif" font-size="38" font-weight="700">${escapeHtml(project.title)}</text>
-    <text x="40" y="250" fill="#b8c7d9" font-family="monospace" font-size="18">${escapeHtml(project.badge)}</text>
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+    <rect width="1200" height="630" fill="#1c364d"/>
+    <rect x="0" y="612" width="1200" height="18" fill="${accent}"/>
+    <text x="600" y="300" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="64" font-weight="700">${escapeHtml(project.title)}</text>
+    <text x="600" y="370" text-anchor="middle" fill="#b8c7d9" font-family="system-ui,sans-serif" font-size="30">${escapeHtml(project.category)}</text>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+function externalLink(href, text, className = 'btn btn-sm') {
+  const a = document.createElement('a');
+  a.className = className;
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.textContent = text;
+  return a;
 }
 
 function renderProjects() {
@@ -287,15 +366,17 @@ function renderProjects() {
     state.filter === 'all' ? true : p.accessType === state.filter,
   );
 
-  for (const p of items) {
+  items.forEach((p, index) => {
     const card = document.createElement('article');
     card.className = 'project-card';
 
     const img = document.createElement('img');
     img.className = 'project-thumb';
-    img.src = p.previewUrl;
-    img.alt = p.title;
-    img.loading = 'lazy';
+    img.alt = '';
+    img.width = 1200;
+    img.height = 630;
+    img.loading = index < 3 ? 'eager' : 'lazy';
+    img.decoding = 'async';
     img.referrerPolicy = 'no-referrer';
     img.addEventListener('error', () => {
       if (!img.dataset.fallbackApplied) {
@@ -303,33 +384,56 @@ function renderProjects() {
         img.src = buildFallbackThumbDataUri(p);
       }
     });
+    img.src = p.previewUrl || buildFallbackThumbDataUri(p);
     card.appendChild(img);
 
     const body = document.createElement('div');
     body.className = 'project-body';
 
-    const top = document.createElement('div');
-    top.className = 'project-top';
-
-    const cat = document.createElement('span');
-    cat.className = 'project-cat';
-    cat.textContent = p.category;
-
     const badge = document.createElement('span');
     badge.className = `badge ${p.accessType === 'live' ? 'badge-live' : 'badge-playground'}`;
-    badge.textContent = p.badge;
-
-    top.append(cat, badge);
-    body.appendChild(top);
+    badge.textContent = p.accessType === 'live' ? 'App online' : 'Provalo qui';
+    body.appendChild(badge);
 
     const title = document.createElement('h3');
     title.textContent = p.title;
     body.appendChild(title);
 
-    const summary = document.createElement('p');
-    summary.textContent = p.summary;
-    body.appendChild(summary);
+    const pitch = document.createElement('p');
+    pitch.className = 'project-pitch';
+    pitch.textContent = p.pitch || p.summary;
+    body.appendChild(pitch);
 
+    const actions = document.createElement('div');
+    actions.className = 'card-actions';
+
+    if (p.accessType === 'playground') {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-primary';
+      btn.textContent = 'Provalo qui';
+      btn.addEventListener('click', () => openProject(p.id));
+      actions.appendChild(btn);
+    } else {
+      actions.appendChild(externalLink(p.liveUrl, "Apri l'app ↗", 'btn btn-primary'));
+      if (PROJECT_PANELS[p.id]) {
+        const preview = document.createElement('button');
+        preview.type = 'button';
+        preview.className = 'btn';
+        preview.textContent = 'Anteprima qui';
+        preview.addEventListener('click', () => openProject(p.id));
+        actions.appendChild(preview);
+      }
+    }
+    body.appendChild(actions);
+
+    // Dettaglio tecnico: solo su richiesta esplicita
+    const details = document.createElement('details');
+    details.className = 'tech-details';
+    const summaryEl = document.createElement('summary');
+    summaryEl.textContent = 'Come è fatto';
+    const techText = document.createElement('p');
+    techText.textContent = p.summary;
     const tags = document.createElement('div');
     tags.className = 'tag-row';
     for (const s of p.stack) {
@@ -338,43 +442,16 @@ function renderProjects() {
       tag.textContent = s;
       tags.appendChild(tag);
     }
-    body.appendChild(tags);
+    const links = document.createElement('div');
+    links.className = 'card-actions';
+    links.appendChild(externalLink(p.repoUrl, 'Codice'));
+    if (p.accessType === 'playground' && p.liveUrl) links.appendChild(externalLink(p.liveUrl, 'Sito del progetto ↗'));
+    details.append(summaryEl, techText, tags, links);
+    body.appendChild(details);
 
-    const actions = document.createElement('div');
-    actions.className = 'card-actions';
-
-    if (p.accessType === 'playground') {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn btn-primary btn-sm';
-      btn.textContent = 'Prova Live qui';
-      btn.addEventListener('click', () => {
-        selectTab(p.id);
-        document.getElementById('playground').scrollIntoView({ behavior: 'smooth' });
-      });
-      actions.appendChild(btn);
-    } else {
-      const liveLink = document.createElement('a');
-      liveLink.className = 'btn btn-primary btn-sm';
-      liveLink.href = p.liveUrl;
-      liveLink.target = '_blank';
-      liveLink.rel = 'noopener noreferrer';
-      liveLink.textContent = 'Apri App Live';
-      actions.appendChild(liveLink);
-    }
-
-    const repoLink = document.createElement('a');
-    repoLink.className = 'btn btn-sm';
-    repoLink.href = p.repoUrl;
-    repoLink.target = '_blank';
-    repoLink.rel = 'noopener noreferrer';
-    repoLink.textContent = 'Codice';
-    actions.appendChild(repoLink);
-
-    body.appendChild(actions);
     card.appendChild(body);
     grid.appendChild(card);
-  }
+  });
 }
 
 function buildTelemetrySvg(points) {
@@ -461,20 +538,12 @@ function getActiveContextAndMeta() {
   }
 
   if (state.activeTab === 'resuscipack') {
-    const q = state.resuscipackQuery.trim().toLowerCase();
-    const matched = pg.resuscipack.items.filter(
-      (s) =>
-        !q ||
-        s.title.toLowerCase().includes(q) ||
-        s.discipline.toLowerCase().includes(q) ||
-        s.excerpt.toLowerCase().includes(q) ||
-        s.id.toLowerCase().includes(q),
-    );
-    const activeItems = matched.length ? matched : pg.resuscipack.items;
-    const context = activeItems
+    const activeItems = filterResuscipackItems();
+    const items = activeItems.length ? activeItems : pg.resuscipack.items;
+    const context = items
       .map((s) => `[${s.id}] ${s.title} (${s.discipline}, ${s.license}): ${s.excerpt}`)
       .join('\n');
-    return { context, meta: { items: activeItems } };
+    return { context, meta: { items } };
   }
 
   const s = pg.scooterlab.session;
@@ -490,23 +559,32 @@ function getActiveContextAndMeta() {
   return { context, meta: { session: s } };
 }
 
+function filterResuscipackItems() {
+  const q = state.resuscipackQuery.trim().toLowerCase();
+  return state.dataset.playgrounds.resuscipack.items.filter(
+    (s) =>
+      !q ||
+      s.title.toLowerCase().includes(q) ||
+      s.discipline.toLowerCase().includes(q) ||
+      s.excerpt.toLowerCase().includes(q) ||
+      s.id.toLowerCase().includes(q),
+  );
+}
+
+function makeDetails(summaryText, ...children) {
+  const details = document.createElement('details');
+  details.className = 'tech-details';
+  const summary = document.createElement('summary');
+  summary.textContent = summaryText;
+  details.append(summary, ...children);
+  return details;
+}
+
 function renderPlaygroundLeft() {
   const left = document.getElementById('playground-left');
   left.replaceChildren();
+  if (state.drawerMode !== 'playground') return;
   const pg = state.dataset.playgrounds[state.activeTab];
-
-  const eyebrow = document.createElement('p');
-  eyebrow.className = 'eyebrow';
-  eyebrow.textContent = 'Dataset Prescaricato (Zero Upload)';
-
-  const heading = document.createElement('h3');
-  heading.textContent = pg.label;
-
-  const sub = document.createElement('p');
-  sub.style.cssText = 'margin: 0.35rem 0 0.8rem; font-size: 0.86rem; color: var(--ink-soft);';
-  sub.textContent = pg.subtitle;
-
-  left.append(eyebrow, heading, sub);
 
   if (state.activeTab === 'leslie') {
     const list = document.createElement('div');
@@ -515,10 +593,11 @@ function renderPlaygroundLeft() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `preset-item ${lead.id === state.selectedLeslieId ? 'is-selected' : ''}`;
+      btn.setAttribute('aria-pressed', String(lead.id === state.selectedLeslieId));
       const strong = document.createElement('strong');
-      strong.textContent = lead.name;
+      strong.textContent = lead.name.replace(/\s*\(Demo\)\s*$/i, '');
       const span = document.createElement('span');
-      span.textContent = `${lead.sector} · ${lead.location} — ${lead.signals[0]}`;
+      span.textContent = `${lead.sector} · ${lead.location}`;
       btn.append(strong, span);
       btn.addEventListener('click', () => {
         state.selectedLeslieId = lead.id;
@@ -530,18 +609,17 @@ function renderPlaygroundLeft() {
   } else if (state.activeTab === 'kn5') {
     const urlField = document.createElement('div');
     urlField.className = 'field';
-    urlField.style.marginBottom = '0.85rem';
     const urlLabel = document.createElement('label');
     urlLabel.setAttribute('for', 'kn5-url-input');
-    urlLabel.textContent = 'Incolla un tuo link pubblico (video YouTube o articolo web)';
+    urlLabel.textContent = 'Incolla un link pubblico (YouTube o articolo)';
 
     const urlRow = document.createElement('div');
-    urlRow.style.cssText = 'display: flex; gap: 0.45rem;';
+    urlRow.className = 'inline-row';
     const urlInput = document.createElement('input');
     urlInput.id = 'kn5-url-input';
     urlInput.className = 'input';
     urlInput.type = 'url';
-    urlInput.placeholder = 'https://www.youtube.com/watch?v=... o https://...';
+    urlInput.placeholder = 'https://…';
     urlInput.value = state.kn5UrlInput;
     urlInput.addEventListener('input', (e) => {
       state.kn5UrlInput = e.target.value;
@@ -550,9 +628,8 @@ function renderPlaygroundLeft() {
     const urlBtn = document.createElement('button');
     urlBtn.id = 'kn5-url-btn';
     urlBtn.type = 'button';
-    urlBtn.className = 'btn btn-primary btn-sm';
-    urlBtn.style.whiteSpace = 'nowrap';
-    urlBtn.textContent = 'Estrai & Analizza';
+    urlBtn.className = 'btn btn-sm';
+    urlBtn.textContent = 'Usa questo link';
     urlBtn.addEventListener('click', () => handleKn5UrlExtract(urlInput.value));
     urlInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
@@ -563,108 +640,86 @@ function renderPlaygroundLeft() {
 
     urlRow.append(urlInput, urlBtn);
     urlField.append(urlLabel, urlRow);
-    left.appendChild(urlField);
 
     const list = document.createElement('div');
     list.className = 'preset-list';
-
-    if (state.customKn5Item) {
-      const cBtn = document.createElement('button');
-      cBtn.type = 'button';
-      cBtn.className = `preset-item ${state.selectedKn5Id === '__custom_url__' ? 'is-selected' : ''}`;
-      const strong = document.createElement('strong');
-      strong.textContent = `🔗 ${state.customKn5Item.title}`;
-      const span = document.createElement('span');
-      span.textContent = `${state.customKn5Item.source} · Estratto dal tuo link`;
-      cBtn.append(strong, span);
-      cBtn.addEventListener('click', () => {
-        state.selectedKn5Id = '__custom_url__';
-        renderPlaygroundLeft();
-      });
-      list.appendChild(cBtn);
-    }
-
-    for (const item of pg.items) {
+    const addItem = (id, titleText, subText) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `preset-item ${item.id === state.selectedKn5Id ? 'is-selected' : ''}`;
+      btn.className = `preset-item ${state.selectedKn5Id === id ? 'is-selected' : ''}`;
+      btn.setAttribute('aria-pressed', String(state.selectedKn5Id === id));
       const strong = document.createElement('strong');
-      strong.textContent = item.title;
+      strong.textContent = titleText;
       const span = document.createElement('span');
-      span.textContent = `${item.source} · ${item.author}`;
+      span.textContent = subText;
       btn.append(strong, span);
       btn.addEventListener('click', () => {
-        state.selectedKn5Id = item.id;
+        state.selectedKn5Id = id;
         renderPlaygroundLeft();
       });
       list.appendChild(btn);
+    };
+    if (state.customKn5Item) {
+      addItem('__custom_url__', `🔗 ${state.customKn5Item.title}`, 'Dal tuo link');
     }
-    left.appendChild(list);
+    for (const item of pg.items) {
+      addItem(item.id, item.title, item.author || item.source);
+    }
+    left.append(list, urlField);
 
     const active =
       state.selectedKn5Id === '__custom_url__' && state.customKn5Item
         ? state.customKn5Item
         : pg.items.find((x) => x.id === state.selectedKn5Id) || pg.items[0];
-    const field = document.createElement('div');
-    field.className = 'field';
-    const label = document.createElement('label');
-    label.setAttribute('for', 'kn5-transcript');
-    label.textContent = 'Testo / Trascrizione attiva (modificabile liberamente)';
     const ta = document.createElement('textarea');
     ta.id = 'kn5-transcript';
     ta.className = 'textarea';
-    ta.rows = 4;
+    ta.rows = 5;
     ta.value = active.transcript;
-    field.append(label, ta);
-    left.appendChild(field);
+    ta.setAttribute('aria-label', 'Testo del video (modificabile)');
+    left.appendChild(makeDetails('Vedi o modifica il testo del video', ta));
   } else if (state.activeTab === 'resuscipack') {
-    if (pg.bookViewUrl) {
-      const bookBanner = document.createElement('div');
-      bookBanner.className = 'notice-bar';
-      bookBanner.style.marginBottom = '0.75rem';
-      const bookText = document.createElement('span');
-      bookText.textContent = 'Prodotto visualizzabile: Vista Libro continua (2 volumi, 20 capitoli, KaTeX e SVG).';
-      const bookLink = document.createElement('a');
-      bookLink.className = 'btn btn-primary btn-sm';
-      bookLink.href = pg.bookViewUrl;
-      bookLink.target = '_blank';
-      bookLink.rel = 'noopener noreferrer';
-      bookLink.textContent = '📖 Apri Vista Libro';
-      bookBanner.append(bookText, bookLink);
-      left.appendChild(bookBanner);
-    }
-
     const field = document.createElement('div');
     field.className = 'field';
     const label = document.createElement('label');
     label.setAttribute('for', 'resuscipack-search');
-    label.textContent = 'Filtra il mini-atlante Open-Access (es. git, crittografia, sqlite, owasp)';
+    label.textContent = 'Cerca tra le fonti (es. git, crittografia, sicurezza)';
     const input = document.createElement('input');
     input.id = 'resuscipack-search';
     input.className = 'input';
     input.type = 'search';
-    input.placeholder = 'Cerca per titolo, disciplina o parola chiave...';
     input.value = state.resuscipackQuery;
+    const sourcesBox = document.createElement('div');
+    sourcesBox.className = 'preset-list';
     input.addEventListener('input', (e) => {
       state.resuscipackQuery = e.target.value;
       renderResuscipackSources(sourcesBox);
     });
     field.append(label, input);
-    left.appendChild(field);
-
-    const sourcesBox = document.createElement('div');
-    sourcesBox.className = 'preset-list';
+    left.append(field, sourcesBox);
     renderResuscipackSources(sourcesBox);
-    left.appendChild(sourcesBox);
+
+    if (pg.bookViewUrl) {
+      const bookLine = document.createElement('p');
+      bookLine.className = 'drawer-note';
+      bookLine.append('Vuoi leggerlo per intero? ');
+      bookLine.appendChild(externalLink(pg.bookViewUrl, 'Apri il libro ↗', ''));
+      left.appendChild(bookLine);
+    }
   } else if (state.activeTab === 'scooterlab') {
     const s = pg.session;
+    const summary = document.createElement('p');
+    summary.className = 'drawer-summary';
+    summary.textContent = `Giro di ${String(s.distanceKm).replace('.', ',')} km in ${s.durationMin} minuti, punta massima ${Math.round(s.maxSpeedKmh)} km/h e piega fino a ${Math.round(s.maxLeanDeg)}°.`;
+    left.appendChild(summary);
+
     const kpis = document.createElement('div');
     kpis.className = 'kpi-row';
     [
       ['Distanza', `${s.distanceKm} km`],
-      ['Vel. Max', `${s.maxSpeedKmh} km/h`],
-      ['Piega Max', `${s.maxLeanDeg}°`],
-      ['Frenata Max', `${s.maxBrakeG} g`],
+      ['Vel. max', `${s.maxSpeedKmh} km/h`],
+      ['Piega max', `${s.maxLeanDeg}°`],
+      ['Frenata max', `${s.maxBrakeG} g`],
     ].forEach(([k, v]) => {
       const box = document.createElement('div');
       box.className = 'kpi';
@@ -675,83 +730,139 @@ function renderPlaygroundLeft() {
       box.append(sm, st);
       kpis.appendChild(box);
     });
-    left.appendChild(kpis);
-    left.appendChild(buildTelemetrySvg(s.points));
-
     const legend = document.createElement('p');
-    legend.style.cssText = 'margin: 0 0 0.65rem; font-size: 0.78rem; color: var(--ink-soft);';
-    legend.textContent = `Linea continua: velocità (km/h) · Tratteggiata: piega (°) · ${s.route}`;
-    left.appendChild(legend);
+    legend.className = 'drawer-note';
+    legend.textContent = `Linea continua: velocità · Tratteggiata: piega · ${s.route}`;
+    left.appendChild(makeDetails('Dati e grafico del giro', kpis, buildTelemetrySvg(s.points), legend));
   }
 }
 
 function renderResuscipackSources(container) {
   container.replaceChildren();
-  const q = state.resuscipackQuery.trim().toLowerCase();
-  const items = state.dataset.playgrounds.resuscipack.items.filter(
-    (s) =>
-      !q ||
-      s.title.toLowerCase().includes(q) ||
-      s.discipline.toLowerCase().includes(q) ||
-      s.excerpt.toLowerCase().includes(q) ||
-      s.id.toLowerCase().includes(q),
-  );
+  const items = filterResuscipackItems();
   if (!items.length) {
     const empty = document.createElement('p');
-    empty.style.fontSize = '0.85rem';
-    empty.textContent = 'Nessuna fonte corrisponde al filtro.';
+    empty.className = 'drawer-note';
+    empty.textContent = 'Nessuna fonte trovata: prova un’altra parola.';
     container.appendChild(empty);
     return;
   }
   for (const s of items) {
     const card = document.createElement('div');
-    card.className = 'preset-item';
+    card.className = 'preset-item is-static';
     const strong = document.createElement('strong');
-    strong.textContent = `[${s.id}] ${s.title}`;
+    strong.textContent = s.title;
     const span = document.createElement('span');
-    span.textContent = `${s.discipline} · ${s.license} — ${s.excerpt}`;
+    span.textContent = s.discipline;
     card.append(strong, span);
     container.appendChild(card);
   }
 }
 
-function selectTab(tabId) {
-  if (!state.dataset.playgrounds[tabId]) return;
-  state.activeTab = tabId;
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.setAttribute('aria-selected', String(btn.dataset.tab === tabId));
+function renderMeta(el, label) {
+  el.replaceChildren();
+  if (!label) return;
+  const p = document.createElement('p');
+  p.textContent = label;
+  el.appendChild(makeDetails('Come è stata generata', p));
+}
+
+function resetRunButton() {
+  const runBtn = document.getElementById('pg-run-btn');
+  runBtn.disabled = false;
+  runBtn.textContent = 'Analizza';
+}
+
+function enableLightDismiss(dialog) {
+  // Fallback per browser senza <dialog closedby="any"> (es. Safari)
+  if ('closedBy' in HTMLDialogElement.prototype) return;
+  const outside = (e) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let pressedOutside = false;
+  dialog.addEventListener('pointerdown', (e) => {
+    pressedOutside = outside(e);
   });
-  const pg = state.dataset.playgrounds[tabId];
-  document.getElementById('pg-active-title').textContent = pg.label;
-  document.getElementById('pg-prompt').value = pg.defaultAction;
-  const { meta } = getActiveContextAndMeta();
-  const snapshot = runDeterministicFallback(tabId, pg.defaultAction, state.dataset, meta);
-  safeRenderMarkdown(document.getElementById('pg-output'), snapshot);
-  document.getElementById('pg-mode-badge').textContent = 'Snapshot Zero-Click (€0)';
-  document.getElementById('pg-meta').textContent =
-    'Motore: Snapshot Prescaricato (€0 · 0 chiamate API). Premi "Esegui Analisi AI" per interrogare il modello live.';
+  dialog.addEventListener('pointerup', (e) => {
+    if (pressedOutside && outside(e)) dialog.close();
+  });
+}
+
+function openProject(projectId) {
+  const panel = PROJECT_PANELS[projectId];
+  if (!panel) return;
+  if (panel.mode === 'playground' && !state.dataset.playgrounds[projectId]) return;
+
+  // Invalida eventuali richieste in volo del progetto precedente
+  state.runToken += 1;
+  state.activeTab = projectId;
+  state.drawerMode = panel.mode;
+  resetRunButton();
+
+  setText('pg-active-title', panel.title);
+  setText('pg-intro', panel.intro);
+  document.getElementById('pg-prompt').value = panel.prompt;
   document.getElementById('pg-notice').replaceChildren();
   renderPlaygroundLeft();
+
+  const output = document.getElementById('pg-output');
+  const badge = document.getElementById('pg-mode-badge');
+  const metaEl = document.getElementById('pg-meta');
+
+  if (panel.mode === 'playground') {
+    const pg = state.dataset.playgrounds[projectId];
+    const { meta } = getActiveContextAndMeta();
+    const snapshot = runDeterministicFallback(projectId, pg.defaultAction, state.dataset, meta);
+    safeRenderMarkdown(output, snapshot);
+    output.hidden = false;
+    badge.hidden = false;
+    badge.textContent = 'Esempio pronto';
+    renderMeta(metaEl, 'Esempio prescaricato: nessuna chiamata AI, costo €0. Premi "Analizza" per una risposta nuova.');
+  } else {
+    output.replaceChildren();
+    output.hidden = true;
+    badge.hidden = true;
+    renderMeta(metaEl, '');
+  }
+
+  const drawer = document.getElementById('pg-drawer');
+  if (!drawer.open) drawer.showModal();
+  drawer.querySelector('.drawer-body')?.scrollTo?.(0, 0);
 }
+
+const FALLBACK_NOTICE = "L'AI online è occupata: questa è la risposta preparata in locale.";
 
 function renderNotice(container, result) {
   container.replaceChildren();
-  if (!result.notice) return;
+  const isFallback = result.mode === 'local-fallback';
+  if (!result.notice && !isFallback) return;
   const bar = document.createElement('div');
   bar.className = 'notice-bar';
   const span = document.createElement('span');
-  span.textContent = result.notice;
+  span.textContent = isFallback && result.suggestByok ? FALLBACK_NOTICE : result.notice;
   bar.appendChild(span);
 
   if (result.suggestByok) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'btn btn-sm';
-    btn.textContent = 'Configura BYOK gratis';
+    btn.className = 'link-btn';
+    btn.textContent = 'Usa la tua chiave AI';
     btn.addEventListener('click', openByokDialog);
     bar.appendChild(btn);
   }
   container.appendChild(bar);
+}
+
+function engineLabel(result) {
+  const cacheLabel = result.cached ? ' · dalla cache, €0' : '';
+  return `Motore: ${result.providerLabel || result.provider} (${result.model || 'locale'})${cacheLabel}`;
+}
+
+function resultBadge(result) {
+  if (result.mode === 'local-fallback') return 'Risposta rapida';
+  if (result.cached) return 'Risposta pronta';
+  return 'AI';
 }
 
 async function handleKn5UrlExtract(rawUrl, autoRun = true) {
@@ -759,24 +870,27 @@ async function handleKn5UrlExtract(rawUrl, autoRun = true) {
   if (!cleanUrl) return false;
 
   state.kn5UrlInput = cleanUrl;
+  const token = state.runToken;
   const urlBtn = document.getElementById('kn5-url-btn');
   const noticeEl = document.getElementById('pg-notice');
   const badge = document.getElementById('pg-mode-badge');
 
   if (urlBtn) {
     urlBtn.disabled = true;
-    urlBtn.textContent = 'Estrazione...';
+    urlBtn.textContent = 'Lettura…';
   }
-  badge.textContent = 'Lettura URL...';
+  badge.hidden = false;
+  badge.textContent = 'Lettura link…';
 
   const res = await extractKn5Url(cleanUrl);
+  if (token !== state.runToken) return false;
   if (urlBtn) {
     urlBtn.disabled = false;
-    urlBtn.textContent = 'Estrai & Analizza';
+    urlBtn.textContent = 'Usa questo link';
   }
 
   if (!res.ok) {
-    badge.textContent = 'URL non estratto';
+    badge.textContent = 'Link non letto';
     renderNotice(noticeEl, { notice: res.message, suggestByok: false });
     return false;
   }
@@ -796,13 +910,32 @@ async function handleKn5UrlExtract(rawUrl, autoRun = true) {
 
   const promptEl = document.getElementById('pg-prompt');
   if (!promptEl.value.trim() || /^https?:\/\/\S+$/i.test(promptEl.value.trim())) {
-    promptEl.value = state.dataset.playgrounds.kn5.defaultAction;
+    promptEl.value = PROJECT_PANELS.kn5.prompt;
   }
 
   if (autoRun) {
     await runPlayground(ex.warning);
   }
   return true;
+}
+
+async function buildQuickTaskContext(serviceId, prompt) {
+  let context = '';
+  let urlAlreadyExtracted = false;
+  let finalPrompt = prompt;
+  if (serviceId === 'kn5') {
+    const urlMatch = prompt.match(/https?:\/\/[^\s<>"')]+/i);
+    if (urlMatch) {
+      const exRes = await extractKn5Url(urlMatch[0]);
+      if (exRes.ok && exRes.extracted) {
+        const ex = exRes.extracted;
+        context = `Titolo: ${ex.title}\nFonte: ${ex.source}\nURL: ${ex.url}\n${ex.content}`;
+        urlAlreadyExtracted = true;
+        finalPrompt = prompt.replace(urlMatch[0], '').trim() || 'Genera una scheda testuale sintetica.';
+      }
+    }
+  }
+  return { context, finalPrompt, meta: { urlAlreadyExtracted } };
 }
 
 async function runPlayground(extraNotice = null) {
@@ -815,43 +948,52 @@ async function runPlayground(extraNotice = null) {
 
   if (!prompt) return;
 
-  // Se l'utente ha incollato un URL direttamente nel box prompt di kn5, estrailo prima
-  if (state.activeTab === 'kn5') {
+  const token = ++state.runToken;
+  const isQuick = state.drawerMode === 'quick';
+
+  // Se l'utente ha incollato un URL direttamente nel box richiesta di kn5, estrailo prima
+  if (!isQuick && state.activeTab === 'kn5') {
     const urlMatch = prompt.match(/https?:\/\/[^\s<>"')]+/i);
     if (urlMatch && (!state.customKn5Item || state.customKn5Item.url !== urlMatch[0])) {
       const ok = await handleKn5UrlExtract(urlMatch[0], false);
-      if (!ok) return;
+      if (!ok || token !== state.runToken) return;
       const stripped = prompt.replace(urlMatch[0], '').trim();
-      prompt = stripped || state.dataset.playgrounds.kn5.defaultAction;
+      prompt = stripped || PROJECT_PANELS.kn5.prompt;
       document.getElementById('pg-prompt').value = prompt;
     }
   }
 
   runBtn.disabled = true;
-  runBtn.textContent = 'Elaborazione...';
+  runBtn.textContent = 'Sto pensando…';
+  badge.hidden = false;
   badge.textContent = 'In corso';
+  noticeEl.replaceChildren();
 
-  const { context, meta } = getActiveContextAndMeta();
-  const result = await runServiceAI({
-    serviceId: state.activeTab,
-    prompt,
-    context,
-    dataset: state.dataset,
-    meta,
-  });
+  let request;
+  if (isQuick) {
+    const serviceId = PROJECT_PANELS[state.activeTab].serviceId;
+    const { context, finalPrompt, meta } = await buildQuickTaskContext(serviceId, prompt);
+    request = { serviceId, prompt: finalPrompt, context, dataset: state.dataset, meta };
+  } else {
+    const { context, meta } = getActiveContextAndMeta();
+    request = { serviceId: state.activeTab, prompt, context, dataset: state.dataset, meta };
+  }
+
+  const result = await runServiceAI(request);
+
+  // Il pannello è stato chiuso o è cambiato progetto: scarta la risposta tardiva
+  if (token !== state.runToken) return;
 
   if (extraNotice && !result.notice) {
     result.notice = extraNotice;
   }
 
   safeRenderMarkdown(output, result.text);
-  const cacheLabel = result.cached ? ' · Cache €0' : '';
-  metaEl.textContent = `Motore: ${result.providerLabel || result.provider} (${result.model || 'locale'})${cacheLabel}`;
-  badge.textContent = result.mode === 'local-fallback' ? 'Locale (€0)' : result.cached ? 'Cache (€0)' : 'AI Live';
+  output.hidden = false;
+  renderMeta(metaEl, engineLabel(result));
+  badge.textContent = resultBadge(result);
   renderNotice(noticeEl, result);
-
-  runBtn.disabled = false;
-  runBtn.textContent = 'Esegui Analisi AI';
+  resetRunButton();
 }
 
 async function runAssistant(question) {
@@ -862,7 +1004,7 @@ async function runAssistant(question) {
   if (!q) return;
 
   submitBtn.disabled = true;
-  submitBtn.textContent = '...';
+  submitBtn.textContent = '…';
 
   const context = [
     `Profilo: ${state.dataset.profile.tagline}. ${state.dataset.profile.bio}`,
@@ -880,7 +1022,8 @@ async function runAssistant(question) {
   });
 
   safeRenderMarkdown(output, result.text);
-  metaEl.textContent = `Motore: ${result.providerLabel || result.provider}${result.cached ? ' · Cache €0' : ''}`;
+  output.hidden = false;
+  renderMeta(metaEl, `Motore: ${result.providerLabel || result.provider}${result.cached ? ' · dalla cache, €0' : ''}`);
 
   submitBtn.disabled = false;
   submitBtn.textContent = 'Chiedi';
@@ -897,20 +1040,7 @@ function setupByokDialog() {
   const clearBtn = document.getElementById('byok-clear-btn');
   const ramOnlyChk = document.getElementById('byok-ram-only');
 
-  // Fallback for browsers without native <dialog closedby="any"> support (e.g. Safari)
-  if (!('closedBy' in HTMLDialogElement.prototype)) {
-    const outside = (e) => {
-      const r = dialog.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    };
-    let pressedOutside = false;
-    dialog.addEventListener('pointerdown', (e) => {
-      pressedOutside = outside(e);
-    });
-    dialog.addEventListener('pointerup', (e) => {
-      if (pressedOutside && outside(e)) dialog.close();
-    });
-  }
+  enableLightDismiss(dialog);
 
   dialog.addEventListener('close', () => {
     dialog.returnValue = '';
@@ -922,12 +1052,12 @@ function setupByokDialog() {
     modelInput.value = p.defaultModel;
     keyInput.placeholder = p.placeholder;
     link.href = p.keyUrl;
-    link.textContent = `Ottieni chiave su ${p.label}`;
+    link.textContent = `Ottieni una chiave su ${p.label}`;
   };
 
   providerSel.addEventListener('change', syncProviderFields);
 
-  openBtn.addEventListener('click', openByokDialog);
+  openBtn?.addEventListener('click', openByokDialog);
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -990,155 +1120,51 @@ function openByokDialog() {
   dialog.showModal();
 }
 
-const QUICK_TASKS = {
-  spesa: {
-    serviceId: 'basilico',
-    projectLabel: 'Basilico — Rapallo',
-    title: 'Genera lista della spesa',
-    inputLabel: 'Pasti, numero di persone o budget settimanale',
-    defaultPrompt: 'Spesa settimanale per 2 persone con cena di pesto, verdure di stagione e colazioni.',
-  },
-  libro: {
-    serviceId: 'resuscipack',
-    projectLabel: 'resuscipack — Editoria & Ricerca',
-    title: 'Leggi un libro / Chiedi al corpus',
-    inputLabel: 'Argomento o domanda dai 2 volumi Open-Access',
-    defaultPrompt: 'Spiegami il concetto chiave di immutabilità verificabile e collegalo a un altro tema del corpus.',
-  },
-  video: {
-    serviceId: 'kn5',
-    projectLabel: 'kn5 — Knowledge Ingestor',
-    title: 'Converti un reel o un video in testo',
-    inputLabel: 'Incolla URL YouTube / Instagram Reel oppure testo da sintetizzare',
-    defaultPrompt: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ Riassumi i concetti chiave in punti.',
-  },
-  meteo: {
-    serviceId: 'mediometeo',
-    projectLabel: 'MedioMeteo Genova — 67 Comuni',
-    title: 'Previsioni per una zona',
-    inputLabel: 'Comune o zona (es. Rapallo, Genova Ponente, Val Trebbia)',
-    defaultPrompt: 'Rapallo e Golfo del Tigullio — previsione sintetica terra e mare per oggi.',
-  },
-  lead: {
-    serviceId: 'leslie',
-    projectLabel: 'Leslie — Agency OS',
-    title: 'Trova lead per la mia azienda',
-    inputLabel: 'Settore target, zona o descrizione azienda cliente ideale',
-    defaultPrompt: 'Agenzie immobiliari o studi tecnici in Liguria interessati ad automazione AI e portali web.',
-  },
-};
-
-function selectQuickTask(taskId) {
-  const cfg = QUICK_TASKS[taskId];
-  if (!cfg) return;
-  state.activeQuickTask = taskId;
-  document.querySelectorAll('.quick-tab-btn').forEach((btn) => {
-    btn.setAttribute('aria-selected', String(btn.dataset.task === taskId));
-  });
-  document.getElementById('qt-project-label').textContent = cfg.projectLabel;
-  document.getElementById('qt-title').textContent = cfg.title;
-  document.getElementById('qt-input-label').textContent = cfg.inputLabel;
-  document.getElementById('qt-input').value = cfg.defaultPrompt;
-  document.getElementById('qt-output').textContent = 'Premi "Genera Testo" per avviare il flusso.';
-  document.getElementById('qt-meta').textContent = '';
-  document.getElementById('qt-notice').innerHTML = '';
-}
-
-async function runQuickTask(e) {
-  if (e) e.preventDefault();
-  const cfg = QUICK_TASKS[state.activeQuickTask || 'spesa'];
-  const inputEl = document.getElementById('qt-input');
-  const runBtn = document.getElementById('qt-run-btn');
-  const outputEl = document.getElementById('qt-output');
-  const metaEl = document.getElementById('qt-meta');
-  const noticeEl = document.getElementById('qt-notice');
-  const badgeEl = document.getElementById('qt-status-badge');
-
-  const prompt = inputEl.value.trim();
-  if (!prompt) return;
-
-  runBtn.disabled = true;
-  runBtn.textContent = 'Attesa / Elaborazione...';
-  badgeEl.textContent = 'In corso';
-  outputEl.textContent = 'Elaborazione in corso (se attiva l’approvazione su smartphone, conferma dal telefono)...';
-  noticeEl.innerHTML = '';
-
-  let context = '';
-  let urlAlreadyExtracted = false;
-  let finalPrompt = prompt;
-
-  if (cfg.serviceId === 'kn5') {
-    const urlMatch = prompt.match(/https?:\/\/[^\s<>"')]+/i);
-    if (urlMatch) {
-      const exRes = await extractKn5Url(urlMatch[0]);
-      if (exRes.ok && exRes.extracted) {
-        const ex = exRes.extracted;
-        context = `Titolo: ${ex.title}\nFonte: ${ex.source}\nURL: ${ex.url}\n${ex.content}`;
-        urlAlreadyExtracted = true;
-        finalPrompt = prompt.replace(urlMatch[0], '').trim() || 'Genera una scheda testuale sintetica.';
-      }
+function setupDrawer() {
+  const drawer = document.getElementById('pg-drawer');
+  enableLightDismiss(drawer);
+  drawer.addEventListener('close', () => {
+    drawer.returnValue = '';
+    state.runToken += 1; // scarta risposte in volo
+    resetRunButton();
+    // Chiudendo un deep-link ?app= si torna alla vetrina pulita
+    if (globalThis.location?.search && globalThis.location.protocol !== 'file:') {
+      globalThis.history?.replaceState({}, '', globalThis.location.pathname);
+      document.title = DEFAULT_TITLE;
     }
-  } else if (cfg.serviceId === 'resuscipack') {
-    const items = state.dataset?.playgrounds?.resuscipack?.items || [];
-    context = items.slice(0, 3).map((i) => `[${i.id}] ${i.title}: ${i.excerpt}`).join('\n');
-  } else if (cfg.serviceId === 'leslie') {
-    const items = state.dataset?.playgrounds?.leslie?.items || [];
-    context = items.slice(0, 2).map((i) => `${i.company} (${i.sector}, ${i.city}): ${i.notes}`).join('\n');
-  }
-
-  const result = await runServiceAI({
-    serviceId: cfg.serviceId,
-    prompt: finalPrompt,
-    context,
-    dataset: state.dataset,
-    meta: { urlAlreadyExtracted },
   });
-
-  outputEl.textContent = result.text || '';
-  const cacheLabel = result.cached ? ' · Cache €0' : '';
-  metaEl.textContent = `Motore: ${result.providerLabel || result.provider} (${result.model || 'locale'})${cacheLabel}`;
-  badgeEl.textContent = result.mode === 'local-fallback' ? 'Locale (€0)' : result.cached ? 'Cache (€0)' : 'Solo Testo';
-  renderNotice(noticeEl, result);
-
-  runBtn.disabled = false;
-  runBtn.textContent = 'Genera Testo';
+  document.getElementById('pg-run-btn').addEventListener('click', () => runPlayground());
 }
 
-function applyDeepLinkFocus() {
+const DEFAULT_TITLE = document.title;
+
+function applyDeepLink() {
   const params = new URLSearchParams(globalThis.location?.search || '');
   const appParam = (params.get('app') || '').trim().toLowerCase();
-  const focusBanner = document.getElementById('focus-banner');
-  const focusLabel = document.getElementById('focus-banner-label');
+  const taskParam = (params.get('task') || '').trim().toLowerCase();
+  const target = PROJECT_PANELS[appParam] ? appParam : TASK_TO_PROJECT[taskParam];
 
-  const validPlaygrounds = ['leslie', 'kn5', 'resuscipack', 'scooterlab'];
-  if (validPlaygrounds.includes(appParam)) {
-    document.body.classList.add('is-focused-app');
-    if (focusBanner) focusBanner.hidden = false;
-    const pgLabel = state.dataset?.playgrounds?.[appParam]?.label || appParam;
-    if (focusLabel) focusLabel.textContent = `Playground Focus: ${pgLabel} (dati prescaricati)`;
-    document.title = `${pgLabel} — Noobucodonosor Live`;
-    selectTab(appParam);
+  if (target) {
+    openProject(target);
+    const project = state.dataset.projects.find((p) => p.id === target);
+    if (project) document.title = `${project.title} — Noobucodonosor`;
     const urlParam = (params.get('url') || '').trim();
-    if (appParam === 'kn5' && urlParam) {
+    if (target === 'kn5' && urlParam) {
       handleKn5UrlExtract(urlParam, true);
     }
     return;
   }
 
-  const taskParam = (params.get('task') || '').trim().toLowerCase();
-  if (QUICK_TASKS[taskParam]) {
-    selectQuickTask(taskParam);
-    document.getElementById('azioni-rapide')?.scrollIntoView({ behavior: 'smooth' });
-  } else {
-    selectQuickTask('spesa');
-  }
-
-  document.body.classList.remove('is-focused-app');
-  if (focusBanner) focusBanner.hidden = true;
-  selectTab('leslie');
   if (appParam === 'assistant') {
+    document.getElementById('assistente')?.scrollIntoView();
     document.getElementById('assistant-input')?.focus();
   }
+}
+
+function renderStats() {
+  const projects = state.dataset.projects;
+  setText('stat-total', String(projects.length));
+  setText('stat-playground', String(projects.filter((p) => p.accessType === 'playground').length));
 }
 
 async function init() {
@@ -1147,9 +1173,11 @@ async function init() {
   state.selectedLeslieId = state.dataset.playgrounds.leslie.items[0].id;
   state.selectedKn5Id = state.dataset.playgrounds.kn5.items[0].id;
 
-  // Assistant presets
+  renderStats();
+
+  // Al massimo 2 domande suggerite, corte
   const presetsBox = document.getElementById('assistant-presets');
-  for (const q of state.dataset.assistantPresets) {
+  for (const q of state.dataset.assistantPresets.slice(0, 2)) {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'chip';
@@ -1165,6 +1193,9 @@ async function init() {
     e.preventDefault();
     runAssistant(document.getElementById('assistant-input').value);
   });
+  document.getElementById('assistant-input')?.addEventListener('focus', () => {
+    prewarmGateway();
+  });
 
   // Project filters
   document.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -1177,57 +1208,13 @@ async function init() {
     });
   });
 
-  document.getElementById('assistant-input')?.addEventListener('focus', () => {
-    prewarmGateway();
-  });
-
-  // Quick-task text tabs
-  document.querySelectorAll('.quick-tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      prewarmGateway();
-      selectQuickTask(btn.dataset.task);
-    });
-  });
-  document.getElementById('qt-form')?.addEventListener('submit', runQuickTask);
-  document.getElementById('qt-copy-btn')?.addEventListener('click', async () => {
-    const text = document.getElementById('qt-output')?.textContent || '';
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      const copyBtn = document.getElementById('qt-copy-btn');
-      copyBtn.textContent = 'Copiato!';
-      setTimeout(() => {
-        copyBtn.textContent = 'Copia Testo';
-      }, 1500);
-    } catch {
-      // Clipboard API non disponibile
-    }
-  });
-
-  // Playground tabs & actions
-  document.querySelectorAll('.tab-btn:not(.quick-tab-btn)').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      prewarmGateway();
-      selectTab(btn.dataset.tab);
-    });
-  });
-  document.getElementById('pg-run-btn').addEventListener('click', runPlayground);
-  document.getElementById('pg-reset-btn').addEventListener('click', () => {
-    document.getElementById('pg-prompt').value = state.dataset.playgrounds[state.activeTab].defaultAction;
-  });
+  // Riscalda il gateway quando l'utente mostra interesse per una prova
+  document.getElementById('projects-grid').addEventListener('pointerover', () => prewarmGateway(), { once: true });
 
   setupByokDialog();
+  setupDrawer();
   renderProjects();
-  applyDeepLinkFocus();
-
-  const resetLink = document.getElementById('focus-reset-link');
-  resetLink?.addEventListener('click', (e) => {
-    if (globalThis.location?.protocol !== 'file:') {
-      e.preventDefault();
-      globalThis.history?.replaceState({}, '', globalThis.location.pathname);
-      applyDeepLinkFocus();
-    }
-  });
+  applyDeepLink();
 
   state.proxyHealth = await checkProxyHealth();
   updateEngineBadge();

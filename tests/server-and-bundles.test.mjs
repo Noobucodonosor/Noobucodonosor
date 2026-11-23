@@ -31,7 +31,7 @@ test('HTTP server serves portal, dataset, health without secret leaks, AI proxy 
   const homeRes = await fetch(`${base}/`);
   assert.equal(homeRes.status, 200);
   const homeHtml = await homeRes.text();
-  assert.match(homeHtml, /Assistente Noobucodonosor/);
+  assert.match(homeHtml, /Non sai da dove partire/);
 
   // 2) Preloaded dataset
   const dataRes = await fetch(`${base}/data/preloaded-services.json`);

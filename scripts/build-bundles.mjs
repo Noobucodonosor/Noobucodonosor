@@ -45,14 +45,10 @@ export function buildPortableBundle() {
     .replace('<link rel="stylesheet" href="./styles.css" />', `<style>\n${cssRaw}\n</style>`)
     .replace('<script type="module" src="./app.js"></script>', `<script>\n${inlineScript}\n</script>`)
     .replace(
-      '<a href="#locale">Usa in Locale</a>',
-      '<span class="badge badge-playground">Edizione Locale Portabile</span>',
+      '<span><strong>Noobucodonosor</strong> · Genova &amp; Rapallo</span>',
+      '<span><strong>Noobucodonosor</strong> · Edizione locale portabile</span>',
     )
-    .replace(
-      '<a class="btn btn-slate" href="#locale">Scarica Kit Locale</a>',
-      '<button type="button" class="btn btn-slate" onclick="document.getElementById(\'open-byok-btn\').click()">Configura BYOK Gratis</button>',
-    )
-    .replace(/<section id="locale">[\s\S]*?<\/section>/, '');
+    .replace(/<section id="locale"[\s\S]*?<\/section>/, '');
 
   fs.mkdirSync(BUNDLES_DIR, { recursive: true });
   const outPath = path.join(BUNDLES_DIR, 'noobucodonosor-portable.html');

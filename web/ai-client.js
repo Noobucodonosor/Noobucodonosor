@@ -388,9 +388,9 @@ export function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) 
   const q = String(prompt || '').toLowerCase();
 
   if (serviceId === 'assistant') {
-    if (q.includes('cost') || q.includes('api') || q.includes('gratuit') || q.includes('sutterfugio')) {
+    if (q.includes('cost') || q.includes('api') || q.includes('gratuit') || q.includes('gratis')) {
       return [
-        '**Come funziona il sutterfugio a costo ~€0:**',
+        '**Come funziona il costo ~€0:**',
         '- **Dataset prescaricati:** ogni playground parte già carico di dati dimostrativi reali (zero upload, zero database esposti).',
         '- **Pool Free-Tier + Cache:** il proxy ruota su modelli gratuiti (Gemini Flash, Groq, OpenRouter `:free`) e mette in cache le risposte ricorrenti.',
         '- **Doppio paracadute:** se la soglia gratuita si esaurisce, puoi inserire una tua chiave gratuita (**BYOK** in `sessionStorage`) o usare l’analisi deterministica locale.',
@@ -424,15 +424,21 @@ export function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) 
   if (serviceId === 'leslie') {
     const lead = meta.item || dataset?.playgrounds?.leslie?.items?.[0];
     const score = lead?.signals?.length >= 3 ? 8.5 : 7.5;
+    const leadName = String(lead?.name || 'Lead B2B').replace(/\s*\(Demo\)\s*$/i, '');
+    const verdict = score >= 8 ? 'Contatto molto promettente' : 'Contatto interessante';
     return [
-      `### Qualificazione Lead (Locale): ${lead?.name || 'Lead B2B'}`,
-      `- **Score stimato:** **${score}/10** — Alta compatibilità con automazione CRM & qualificazione AI.`,
-      `- **Settore / Area:** ${lead?.sector || 'B2B'} · ${lead?.location || 'Liguria'}`,
-      '- **3 Segnali chiave rilevati:**',
-      ...(lead?.signals || []).slice(0, 3).map((s) => `  - ${s}`),
+      `### ${leadName}`,
+      `**${verdict}** per automazione delle richieste e CRM.`,
       '',
-      '**Bozza primo contatto (breve):**',
-      `> Buongiorno team di ${lead?.name || 'riferimento'}, ho visto la vostra attività su ${lead?.location || 'territorio'} e il livello delle recensioni. Abbiamo preparato un prototipo snello per raccogliere e qualificare automaticamente le richieste partner/preventivi senza cambiare i vostri strumenti attuali. Se vi fa piacere, posso mostrarvi una demo di 5 minuti questa settimana.`,
+      '**Perché:**',
+      ...(lead?.signals || []).slice(0, 3).map((s) => `- ${s}`),
+      '',
+      '**Primo messaggio (bozza):**',
+      `> Buongiorno team di ${leadName}, ho visto la vostra attività su ${lead?.location || 'territorio'} e il livello delle recensioni. Abbiamo preparato un prototipo snello per raccogliere e qualificare automaticamente le richieste partner/preventivi senza cambiare i vostri strumenti attuali. Se vi fa piacere, posso mostrarvi una demo di 5 minuti questa settimana.`,
+      '',
+      '```text',
+      `Punteggio interno: ${score}/10 · Settore: ${lead?.sector || 'B2B'} · ${lead?.location || 'Liguria'}`,
+      '```',
     ].join('\n');
   }
 
@@ -449,12 +455,21 @@ export function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) 
       .slice(0, 3);
     const bullets =
       sentences.length > 0
-        ? sentences.map((s) => `- ${s.slice(0, 220)}`)
+        ? sentences.map((s) => `- ${s.length > 220 ? `${s.slice(0, 220).replace(/\s+\S*$/, '')}…` : s}`)
         : [
             '- Il contenuto evidenzia un pattern pragmatico orientato a resilienza, controllo dei costi e verificabilità.',
             '- Struttura pronta per archiviazione in vault Obsidian con frontmatter standardizzato.',
           ];
     return [
+      `### ${item?.title || 'Nota kn5'}`,
+      '**In sintesi:**',
+      ...bullets,
+      '',
+      '**3 cose da fare:**',
+      '1. Archiviare la scheda nella libreria di progetto con tag tematici.',
+      '2. Collegare la nota a un ADR o a una checklist operativa.',
+      '3. Rileggere i punti chiave tra una settimana per fissarli.',
+      '',
       '```yaml',
       '---',
       `title: "${(item?.title || 'Nota kn5').replace(/"/g, "'")}"`,
@@ -465,14 +480,6 @@ export function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) 
       'estimated_cost_eur: 0.0000',
       '---',
       '```',
-      '**Sintesi operativa:**',
-      ...bullets,
-      '- **Sentinella Budget kn5:** modalità locale deterministica attiva (€0.00 spesi).',
-      '',
-      '**3 Azioni pratiche:**',
-      '1. Archiviare la scheda nella libreria di progetto con tag tematici.',
-      '2. Collegare la nota a un ADR o a una checklist operativa.',
-      '3. Attivare un modello free-tier (Proxy o BYOK) per estrarre domande di approfondimento.',
     ].join('\n');
   }
 
