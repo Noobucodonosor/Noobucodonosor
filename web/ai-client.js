@@ -390,34 +390,34 @@ export function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) 
   if (serviceId === 'assistant') {
     if (q.includes('cost') || q.includes('api') || q.includes('gratuit') || q.includes('gratis')) {
       return [
-        '**Come funziona il costo ~€0:**',
-        '- **Dataset prescaricati:** ogni playground parte già carico di dati dimostrativi reali (zero upload, zero database esposti).',
-        '- **Pool Free-Tier + Cache:** il proxy ruota su modelli gratuiti (Gemini Flash, Groq, OpenRouter `:free`) e mette in cache le risposte ricorrenti.',
-        '- **Doppio paracadute:** se la soglia gratuita si esaurisce, puoi inserire una tua chiave gratuita (**BYOK** in `sessionStorage`) o usare l’analisi deterministica locale.',
-        '- Progetti consigliati da guardare subito: **kn5** (sentinella di budget API) e **Leslie — Agency OS**.',
+        '**Come fa a costare €0:**',
+        '- Ogni prova parte da esempi già pronti: non carichi nulla e vedi subito il risultato.',
+        "- Quando chiedi una risposta nuova, la pagina usa servizi AI con quota gratuita e riusa le risposte già date.",
+        "- Se la quota gratuita è finita, ricevi comunque una risposta preparata in locale; volendo puoi usare la tua chiave AI (link in fondo alla pagina).",
+        '- Da guardare: **kn5** (tiene sotto controllo la spesa AI) e **Leslie — Agency OS**.',
       ].join('\n');
     }
     if (q.includes('b2b') || q.includes('agenzia') || q.includes('lead') || q.includes('client')) {
       return [
-        '**Consigliato per agenzie e team commerciali B2B:**',
-        '- **Leslie — Agency OS** (provalo subito nel Playground AI qui sotto): scouting autonomo, qualificazione lead con score 0–10 e bozza outreach su misura.',
-        '- **kn5 — Knowledge Ingestor**: trasforma video e post di settore in schede interne consultabili dal team.',
-        '- Se vuoi valutare un flusso su misura per la tua azienda, guarda anche i repository completi su GitHub.',
+        '**Per agenzie e team commerciali:**',
+        '- **Leslie — Agency OS**: premi "Provalo qui" sulla sua card. Valuta un\'azienda d\'esempio e scrive il primo messaggio.',
+        '- **kn5 — Knowledge Ingestor**: trasforma video e post del tuo settore in appunti condivisibili col team.',
+        '- Vuoi un flusso su misura per la tua azienda? Il codice di ogni progetto è aperto su GitHub.',
       ].join('\n');
     }
     if (q.includes('offline') || q.includes('pwa') || q.includes('spesa') || q.includes('meteo')) {
       return [
-        '**Prodotti digitali già online e pronti all’uso:**',
-        '- **Basilico — Rapallo** (PWA offline-first su Cloud Run): offerte e volantini di 14 supermercati con cache locale e seed integrato.',
-        '- **MedioMeteo Genova** (Cloud Run): 199 sensori reali OMIRL/ARPAL su 67 comuni + AI meteo contestuale.',
-        '- **Genova Civica & Cultura**: guida territoriale statica su 67 comuni e quasi 5.000 attività.',
+        '**App già online, pronte da usare:**',
+        '- **C.I.B.O. — Rapallo**: offerte di 14 supermercati e lista della spesa, funziona anche senza connessione.',
+        '- **MedioMeteo Genova**: meteo di terra e di mare da 199 sensori reali su 67 comuni.',
+        '- **Genova Civica & Cultura**: eventi della settimana e quasi 5.000 attività in 67 comuni.',
       ].join('\n');
     }
     return [
-      '**Benvenuto nella vetrina Noobucodonosor!** Ecco come orientarti subito:',
-      '- **3 App già Live:** *Basilico* (PWA spesa), *MedioMeteo Genova* (199 sensori), *Genova Civica & Cultura*.',
-      '- **4 Playground AI Prescaricati qui in pagina:** *Leslie* (lead B2B), *kn5* (schede Obsidian), *resuscipack* (ricerca open-access), *ScooterLab* (telemetria IoT).',
-      '- **Binario Locale Separato:** in fondo alla pagina puoi scaricare il file portabile `noobucodonosor-portable.html` da usare sul tuo PC.',
+      '**Da dove partire:**',
+      '- **4 app online** (premi "Apri l\'app"): C.I.B.O., MedioMeteo Genova, Genova Civica & Cultura, v.i.n.o.',
+      '- **4 progetti da provare qui** (premi "Provalo qui"): Leslie (clienti B2B), kn5 (da video ad appunti), resuscipack (biblioteca tecnica), ScooterLab (dati di guida).',
+      '- Dimmi cosa ti serve e ti indico il progetto più adatto.',
     ].join('\n');
   }
 
@@ -428,7 +428,7 @@ export function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) 
     const verdict = score >= 8 ? 'Contatto molto promettente' : 'Contatto interessante';
     return [
       `### ${leadName}`,
-      `**${verdict}** per automazione delle richieste e CRM.`,
+      `**${verdict}**: riceve molte richieste e le gestisce ancora a mano.`,
       '',
       '**Perché:**',
       ...(lead?.signals || []).slice(0, 3).map((s) => `- ${s}`),
@@ -487,19 +487,24 @@ export function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) 
     const sources = meta.items?.length ? meta.items : dataset?.playgrounds?.resuscipack?.items || [];
     const primary = sources.slice(0, 2);
     const lines = [
-      '### Sintesi Epistemica Verificata (Modalità Locale)',
-      `- **Fonti attive consultate (${primary.length}/${sources.length}):**`,
-      ...primary.map((s) => `  - **[${s.id}]** *${s.title}* (${s.discipline}): ${s.excerpt}`),
+      '### Cosa dicono le fonti',
+      ...primary.map((s, i) => `${i + 1}. **${s.title}** (${s.discipline}): ${s.excerpt}`),
       '',
-      '**Ponte Trasversale ("Libro Sbagliato"):**',
+      '**Un collegamento inatteso:**',
     ];
     if (primary.length >= 2) {
       lines.push(
-        `Collegando **[${primary[0].id}]** con **[${primary[1].id}]**, lo stesso principio di *immutabilità verificabile* unisce la tracciabilità dei contenuti alla sicurezza applicativa: ogni asserzione o modifica resta auditabile nel tempo.`,
+        `*${primary[0].title}* e *${primary[1].title}* condividono la stessa idea di fondo: ogni modifica resta tracciabile e verificabile nel tempo, sia nei contenuti sia nella sicurezza del software.`,
       );
     } else {
-      lines.push('Seleziona o filtra almeno due fonti Open-Access per generare un ponte trasversale.');
+      lines.push('Cerca un argomento più ampio: servono almeno due fonti per trovare un collegamento.');
     }
+    lines.push(
+      '',
+      '```text',
+      `Codici fonte: ${primary.map((s) => `[${s.id}] ${s.license}`).join(' · ')} — ${primary.length} di ${sources.length} consultate`,
+      '```',
+    );
     return lines.join('\n');
   }
 
@@ -509,15 +514,19 @@ export function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) 
     const maxLeanPt = points.reduce((best, p) => (p.leanDeg > (best?.leanDeg ?? -1) ? p : best), points[0]);
     const maxBrakePt = points.reduce((best, p) => (p.accelG < (best?.accelG ?? 99) ? p : best), points[0]);
     return [
-      `### Analisi Telemetrica .slab — ${s?.sessionId || 'Sessione Demo'}`,
-      `- **Tratta:** ${s?.route || 'Costiera Ligure'} (${s?.distanceKm} km in ${s?.durationMin} min, media ${s?.avgSpeedKmh} km/h).`,
-      `- **Criticità #1 (Piega massima):** **${maxLeanPt?.leanDeg}°** a *${maxLeanPt?.zone}* (${maxLeanPt?.t}) — ${maxLeanPt?.note}.`,
-      `- **Criticità #2 (Decelerazione massima):** **${maxBrakePt?.accelG} g** a *${maxBrakePt?.zone}* (${maxBrakePt?.t}) — ${maxBrakePt?.note}.`,
+      `### Giro di ${String(s?.distanceKm ?? '').replace('.', ',')} km — ${s?.route || 'costa ligure'}`,
+      `${s?.durationMin} minuti a ${s?.avgSpeedKmh} km/h di media. Due momenti da guardare:`,
+      `- **Piega più forte: ${maxLeanPt?.leanDeg}°** a ${maxLeanPt?.zone} — ${maxLeanPt?.note}.`,
+      `- **Frenata più decisa: ${maxBrakePt?.accelG} g** a ${maxBrakePt?.zone} — ${maxBrakePt?.note}.`,
       '',
-      '**3 Consigli pratici di sicurezza:**',
-      '1. Sui tornanti costieri in ombra (asfalto ~17°C), anticipa l’impostazione di traiettoria per ridurre la piega di 3–4°.',
-      '2. In ingresso rotonda/attraversamenti urbani, modula la decelerazione progressiva per evitare picchi oltre -0.60 g.',
-      '3. Sincronizza il file `.slab` su Wi-Fi garage per confrontare il trend frenate settimana su settimana.',
+      '**3 consigli di guida:**',
+      '1. Sui tornanti in ombra (asfalto più freddo, ~17 °C) imposta la traiettoria prima: pieghi 3–4° in meno.',
+      '2. Prima di rotonde e attraversamenti, frena in modo graduale per restare sotto -0,60 g.',
+      '3. Confronta le frenate di questa settimana con la prossima per vedere se migliori.',
+      '',
+      '```text',
+      `Sessione: ${s?.sessionId || 'demo'} · formato .slab`,
+      '```',
     ].join('\n');
   }
 

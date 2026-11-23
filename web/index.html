@@ -12,6 +12,7 @@
       name="description"
       content="8 progetti reali di Noobucodonosor: apri le app online o provale qui gratis, senza registrazione."
     />
+    <link rel="preload" href="./data/preloaded-services.json" as="fetch" crossorigin="anonymous" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -24,8 +25,7 @@
 
         <nav class="nav-links" aria-label="Navigazione principale">
           <a href="#vetrina">Progetti</a>
-          <a href="#assistente" class="nav-secondary">Chiedi</a>
-          <a href="https://github.com/Noobucodonosor" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#assistente">Chiedi</a>
         </nav>
       </div>
     </header>
@@ -35,26 +35,15 @@
         <div class="container">
           <h1>Prodotti reali, provabili subito.</h1>
           <p class="lead">
-            App che funzionano davvero: aprile online o provale qui, gratis e senza registrazione.
+            <strong id="stat-total">8</strong> app che funzionano davvero: <strong id="stat-playground">4</strong> le provi
+            qui sotto, <strong id="stat-live">4</strong> si aprono online. Gratis, senza registrazione.
           </p>
-          <ul class="hero-stats" aria-label="In breve">
-            <li><strong id="stat-total">8</strong> progetti</li>
-            <li><strong id="stat-playground">4</strong> provabili qui</li>
-            <li><strong>€0</strong> per provarli</li>
-          </ul>
         </div>
       </section>
 
       <section id="vetrina">
         <div class="container">
-          <div class="section-head">
-            <h2 class="sr-only">Progetti</h2>
-            <div class="filter-bar" role="group" aria-label="Filtra progetti">
-              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tutti</button>
-              <button type="button" class="filter-btn" data-filter="playground" aria-pressed="false">Provali qui</button>
-              <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">App online</button>
-            </div>
-          </div>
+          <h2 class="sr-only">Progetti</h2>
 
           <div id="projects-grid" class="projects-grid"></div>
         </div>
@@ -65,7 +54,7 @@
           <h2 id="assistant-title">Non sai da dove partire?</h2>
           <p class="lead">Descrivi cosa ti serve: ti dico quale progetto guardare.</p>
 
-          <form id="assistant-form" class="assistant-form">
+          <form id="assistant-form" class="assistant-form" novalidate>
             <label for="assistant-input" class="sr-only">Chiedi quale progetto fa per te</label>
             <input
               id="assistant-input"
@@ -73,7 +62,7 @@
               type="text"
               placeholder="Es. ho un'agenzia, cosa posso provare?"
               autocomplete="off"
-              required
+              aria-describedby="assistant-output"
             />
             <button type="submit" class="btn btn-primary" id="assistant-submit">Chiedi</button>
           </form>
@@ -120,7 +109,7 @@
                   <code>packages/ai-gateway</code>: Node.js 22, zero dipendenze, CORS allowlist, ALTCHA PoW e rate
                   limiting. Pronto per locale o Cloud Run.
                 </p>
-                <pre><code>git clone https://github.com/Noobucodonosor/Noobucodonosor.git
+                <pre tabindex="0" aria-label="Comandi per avviare il gateway"><code>git clone https://github.com/Noobucodonosor/Noobucodonosor.git
 cd Noobucodonosor
 cp .env.example .env
 node server/index.mjs</code></pre>
@@ -171,11 +160,11 @@ node server/index.mjs</code></pre>
 
         <div class="card-actions">
           <button type="button" id="pg-run-btn" class="btn btn-primary">Analizza</button>
-          <span id="pg-mode-badge" class="badge badge-live">Esempio pronto</span>
+          <span id="pg-mode-badge" class="badge badge-live" hidden></span>
         </div>
 
-        <div id="pg-output" class="ai-output" aria-live="polite"></div>
         <div id="pg-notice"></div>
+        <div id="pg-output" class="ai-output" aria-live="polite"></div>
         <div id="pg-meta" class="ai-meta"></div>
       </div>
     </dialog>

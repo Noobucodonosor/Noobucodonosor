@@ -135,6 +135,9 @@ a:hover {
   color: var(--ink-soft);
   font-weight: 500;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .nav-links a:hover {
@@ -187,6 +190,21 @@ a:hover {
   color: #fff;
 }
 
+.btn-outline {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.lead strong {
+  color: var(--ink);
+}
+
 .btn-sm {
   padding: 0.38rem 0.72rem;
   font-size: 0.82rem;
@@ -206,6 +224,12 @@ a:hover {
 
 .link-btn:hover {
   color: var(--accent);
+}
+
+.notice-bar .link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
 }
 
 /* Sections */
@@ -250,50 +274,8 @@ main .hero {
   padding-block: 2.5rem 0.5rem;
 }
 
-.hero-stats {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.6rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-
-.hero-stats strong {
-  color: var(--ink);
-  font-size: 1.15rem;
-  margin-right: 0.2rem;
-}
-
 main #vetrina {
   padding-top: 1.25rem;
-}
-
-/* Filters */
-.filter-bar {
-  display: flex;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-}
-
-.filter-btn {
-  padding: 0.4rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink-soft);
-  font: inherit;
-  font-size: 0.86rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.filter-btn[aria-pressed="true"] {
-  background: var(--slate);
-  border-color: var(--slate);
-  color: #fff;
 }
 
 /* Showcase Grid */
@@ -381,6 +363,28 @@ main #vetrina {
   width: fit-content;
   font-weight: 600;
   color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  list-style: none;
+}
+
+.tech-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tech-details > summary::before,
+.ai-output details > summary::before,
+.dev-details > summary::before {
+  content: "▸";
+  transition: transform 120ms ease;
+}
+
+.tech-details[open] > summary::before,
+.ai-output details[open] > summary::before,
+.dev-details[open] > summary::before {
+  transform: rotate(90deg);
 }
 
 .tech-details > summary:hover {
@@ -526,6 +530,17 @@ main #vetrina {
   cursor: pointer;
   color: var(--ink-soft);
   font-weight: 600;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  list-style: none;
+}
+
+.ai-output details > summary::-webkit-details-marker,
+.dev-details > summary::-webkit-details-marker {
+  display: none;
 }
 
 .ai-output pre {
@@ -721,6 +736,12 @@ main .dev-section {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--ink-soft);
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  list-style: none;
 }
 
 .dev-details[open] > summary {
@@ -825,6 +846,29 @@ main .dev-section {
   gap: 0.75rem 1rem;
 }
 
+.footer-links a,
+.footer-links .link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Riserva lo spazio della griglia prima del render: evita layout shift (CLS) */
+.projects-grid:empty {
+  min-height: 120vh;
+}
+
+/* Target touch ≥44px su puntatori grossolani */
+@media (pointer: coarse) {
+  .btn,
+  .chip,
+  .tech-details > summary,
+  .ai-output details > summary,
+  .brand {
+    min-height: 44px;
+  }
+}
+
 /* Native Modal Dialog (BYOK) */
 dialog#byok-dialog:modal {
   overscroll-behavior: contain;
@@ -891,10 +935,6 @@ dialog::backdrop {
 }
 
 @media (max-width: 640px) {
-  .nav-secondary {
-    display: none;
-  }
-
   main .hero {
     padding-top: 1.75rem;
   }
@@ -946,8 +986,7 @@ dialog::backdrop {
 
         <nav class="nav-links" aria-label="Navigazione principale">
           <a href="#vetrina">Progetti</a>
-          <a href="#assistente" class="nav-secondary">Chiedi</a>
-          <a href="https://github.com/Noobucodonosor" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#assistente">Chiedi</a>
         </nav>
       </div>
     </header>
@@ -957,26 +996,15 @@ dialog::backdrop {
         <div class="container">
           <h1>Prodotti reali, provabili subito.</h1>
           <p class="lead">
-            App che funzionano davvero: aprile online o provale qui, gratis e senza registrazione.
+            <strong id="stat-total">8</strong> app che funzionano davvero: <strong id="stat-playground">4</strong> le provi
+            qui sotto, <strong id="stat-live">4</strong> si aprono online. Gratis, senza registrazione.
           </p>
-          <ul class="hero-stats" aria-label="In breve">
-            <li><strong id="stat-total">8</strong> progetti</li>
-            <li><strong id="stat-playground">4</strong> provabili qui</li>
-            <li><strong>€0</strong> per provarli</li>
-          </ul>
         </div>
       </section>
 
       <section id="vetrina">
         <div class="container">
-          <div class="section-head">
-            <h2 class="sr-only">Progetti</h2>
-            <div class="filter-bar" role="group" aria-label="Filtra progetti">
-              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tutti</button>
-              <button type="button" class="filter-btn" data-filter="playground" aria-pressed="false">Provali qui</button>
-              <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">App online</button>
-            </div>
-          </div>
+          <h2 class="sr-only">Progetti</h2>
 
           <div id="projects-grid" class="projects-grid"></div>
         </div>
@@ -987,7 +1015,7 @@ dialog::backdrop {
           <h2 id="assistant-title">Non sai da dove partire?</h2>
           <p class="lead">Descrivi cosa ti serve: ti dico quale progetto guardare.</p>
 
-          <form id="assistant-form" class="assistant-form">
+          <form id="assistant-form" class="assistant-form" novalidate>
             <label for="assistant-input" class="sr-only">Chiedi quale progetto fa per te</label>
             <input
               id="assistant-input"
@@ -995,7 +1023,7 @@ dialog::backdrop {
               type="text"
               placeholder="Es. ho un'agenzia, cosa posso provare?"
               autocomplete="off"
-              required
+              aria-describedby="assistant-output"
             />
             <button type="submit" class="btn btn-primary" id="assistant-submit">Chiedi</button>
           </form>
@@ -1044,11 +1072,11 @@ dialog::backdrop {
 
         <div class="card-actions">
           <button type="button" id="pg-run-btn" class="btn btn-primary">Analizza</button>
-          <span id="pg-mode-badge" class="badge badge-live">Esempio pronto</span>
+          <span id="pg-mode-badge" class="badge badge-live" hidden></span>
         </div>
 
-        <div id="pg-output" class="ai-output" aria-live="polite"></div>
         <div id="pg-notice"></div>
+        <div id="pg-output" class="ai-output" aria-live="polite"></div>
         <div id="pg-meta" class="ai-meta"></div>
       </div>
     </dialog>
@@ -1118,7 +1146,7 @@ dialog::backdrop {
     <script>
 (function () {
 
-window.__PRELOADED_DATASET__ = {"schemaVersion":"1.0.0","owner":"Noobucodonosor","profile":{"name":"Noobucodonosor","tagline":"Consulenza IT · Sistemi di AI Agentica · Prodotti Digitali","bio":"Progetto, costruisco e mantengo prodotti digitali completi e sistemi di AI agentica — dall'idea iniziale fino alla messa online — unendo metodo analitico, infrastruttura IT, automazione e dispositivi IoT.","githubUrl":"https://github.com/Noobucodonosor","services":[{"id":"automation","title":"Automazione & Assistenti AI","description":"Flussi con agenti AI che leggono documenti, organizzano informazioni, qualificano contatti commerciali e riducono il lavoro manuale ripetitivo."},{"id":"products","title":"Prodotti Digitali Su Misura","description":"Applicazioni web pronte all'uso per desktop e smartphone: portali locali, comparatori, strumenti interni e servizi online offline-first."},{"id":"consulting","title":"Consulenza Pratica & Sistemi","description":"Scelta pragmatica degli strumenti, ordine nei dati, controllo costi API e integrazione tra software, cloud e dispositivi fisici IoT."}]},"projects":[{"id":"basilico","repo":"basilico","title":"C.I.B.O. (ex Basilico) — Rapallo","pitch":"Confronta le offerte dei supermercati di Rapallo e prepara la spesa della settimana, anche offline.","category":"App Consumer & Lista Spesa","accessType":"live","badge":"Lista Spesa · Cloud Run","liveUrl":"https://basilico-txfxsxuuma-ew.a.run.app/?room=room-6-pianificatore","repoUrl":"https://github.com/Noobucodonosor/basilico","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/basilico/main/docs/preview/social-preview.png","summary":"Confronta in tempo reale offerte e volantini dei 14 supermercati reali di Rapallo, organizza la dispensa e pianifica la spesa settimanale anche offline (PWA).","stack":["React 19","Vite","Express","PWA Offline-First","Cloud Run"]},{"id":"mediometeo","repo":"mediometeo","title":"MedioMeteo Genova","pitch":"Meteo di terra e di mare per i 67 comuni genovesi, calcolato dai sensori reali.","category":"Previsioni & Monitoraggio","accessType":"live","badge":"Live su Cloud Run","liveUrl":"https://mediometeo-664856461640.europe-west1.run.app","repoUrl":"https://github.com/Noobucodonosor/mediometeo","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/mediometeo/main/docs/preview/social-preview.png","summary":"Nowcasting e forecasting terra/mare su 67 comuni della provincia di Genova basati su 199 sensori OMIRL/ARPAL reali, 5 modelli LAM e AI meteo contestuale.","stack":["FastAPI","SQLite","OMIRL/ARPAL","Gemini AI","Cloud Run"]},{"id":"genova-settimana","repo":"genova-settimana","title":"Genova Civica & Cultura","pitch":"Cosa fare a Genova questa settimana: eventi, negozi e storia delle strade.","category":"Portale Territoriale","accessType":"live","badge":"Live su GitHub Pages","liveUrl":"https://noobucodonosor.github.io/genova-settimana/","repoUrl":"https://github.com/Noobucodonosor/genova-settimana","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/genova-settimana/main/docs/preview/social-preview.png","summary":"Guida digitale su 67 comuni per scoprire eventi della settimana, quasi 5.000 attività commerciali locali, itinerari e storia delle vie cittadine.","stack":["Python ETL","Static Site","Open Data","GitHub Pages"]},{"id":"leslie","repo":"leslie-agency-os","title":"Leslie — Agency OS","pitch":"Trova e valuta clienti B2B al posto tuo, poi scrive il primo messaggio.","category":"Automazione Commerciale B2B","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/leslie-agency-os/","repoUrl":"https://github.com/Noobucodonosor/leslie-agency-os","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/leslie-agency-os/main/docs/preview/social-preview.png","summary":"Scouting B2B autonomo, qualificazione lead AI con scoring 0–10 e CRM operativo per nautica, ospitalità ed esperienze premium.","stack":["Flask","SQLite WAL","AI Lead Scoring","SSE Streaming"]},{"id":"kn5","repo":"kn5","title":"kn5 — Knowledge Ingestor","pitch":"Trasforma un video o un post in appunti ordinati, pronti da rileggere.","category":"AI & Gestione Conoscenza","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/kn5/","repoUrl":"https://github.com/Noobucodonosor/kn5","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/kn5/main/docs/preview/social-preview.png","summary":"Trasforma video YouTube e post Instagram in schede Markdown Obsidian con frontmatter YAML, trascrizione, OCR e sentinella di budget API.","stack":["Python","Gemini / Vertex AI","Obsidian YAML","Telegram Bot"]},{"id":"resuscipack","repo":"resuscipack","title":"resuscipack","pitch":"Cerca tra oltre 1.370 libri tecnici e collega idee di discipline diverse.","category":"Ricerca & Editoria Digitale","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/resuscipack/","repoUrl":"https://github.com/Noobucodonosor/resuscipack","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/resuscipack/main/docs/preview/social-preview.png","summary":"Motore di ricerca full-text (SQLite FTS5) e atlante disciplinare su oltre 1.370 volumi tecnici con tracciabilità delle fonti e ponti concettuali.","stack":["Python","SQLite FTS5","Epistemic Graph","Zero-Hallucination"]},{"id":"scooterlab","repo":"scooterlab","title":"ScooterLab — IoT & Sensori","pitch":"Un sensore sullo scooter racconta com'è andato il giro: frenate, pieghe, fluidità.","category":"Dispositivi Connessi (IoT)","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/scooterlab/","repoUrl":"https://github.com/Noobucodonosor/scooterlab","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/scooterlab/main/docs/preview/social-preview.png","summary":"Telemetria veicolare non invasiva (ESP32-S3 + Smart IMU + GNSS u-blox M10) per SYM Symphony ST 200i con formato binario .slab e Smart Garage Web App.","stack":["ESP32-S3","ISM330IS IMU","GNSS M10","Python Analytics"]},{"id":"vino","repo":"v.i.n.o.","title":"v.i.n.o. — Annate Smartphone NOS","pitch":"Trova l'annata di smartphone mai usati che vale di più per quello che costa.","category":"Market Tracker & Dati","accessType":"live","badge":"Live su GitHub Pages","liveUrl":"https://noobucodonosor.github.io/v.i.n.o./","repoUrl":"https://github.com/Noobucodonosor/v.i.n.o.","previewUrl":"","summary":"Comparatore e market tracker Git-backed in Astro + TypeScript + Zod per individuare le migliori annate di smartphone New Old Stock.","stack":["Astro 7","TypeScript","Zod","GitHub Pages"]}],"assistantPresets":["Ho un'agenzia B2B: cosa posso provare?","Quale progetto fa risparmiare sulle API AI?","Come fate a offrire l'AI gratis?","Puoi aiutarmi a trasformare un'idea in una web app offline-first?"],"playgrounds":{"leslie":{"label":"Leslie — Agency OS","subtitle":"Qualificazione Lead B2B & Outreach su dataset dimostrativo (nautica & hospitality)","defaultAction":"Qualifica questo lead (score 0-10), evidenzia 3 segnali di acquisto e scrivi una bozza di primo contatto breve in italiano.","items":[{"id":"lead-velaligure","name":"Cantiere & Charter Golfo del Tigullio (Demo)","sector":"Nautica & Charter","location":"Santa Margherita Ligure (GE)","website":"charter-tigullio.example","signals":["Flotta di 9 imbarcazioni tra 12m e 22m, stagionalità aprile-ottobre","Sito bilingue IT/EN senza booking diretto né CRM per richieste agenzie","Recensioni alte (4.8/5) ma risposte lente sui preventivi personalizzati"],"notes":"Cerca partner per escursioni private clienti hotel 5 stelle e gestione automatica richieste WhatsApp/email."},{"id":"lead-dimora","name":"Dimora Storica Levante Boutique Hotel (Demo)","sector":"Hospitality Premium","location":"Camogli (GE)","website":"dimora-levante.example","signals":["24 suite con concierge dedicato ed esperienze enogastronomiche su misura","Forte clientela internazionale US/CH/DE in alta stagione","Catalogo esperienze ancora gestito via PDF inviati manualmente"],"notes":"Interessata a un portale partner curato per offrire tour in barca e degustazioni con commissione tracciata."},{"id":"lead-cantina","name":"Tenuta Terrazze delle Cinque Terre (Demo)","sector":"Esperienze & Food","location":"Riomaggiore (SP)","website":"tenuta-terrazze.example","signals":["Degustazioni private in vigna con transfer dedicato","Calendario gestito su foglio condiviso, frequenti overbooking estivi","Collabora già con 3 tour operator ma vuole espandersi sul segmento yacht"],"notes":"Budget marketing contenuto, alta propensione a soluzioni snelle pay-per-result."},{"id":"lead-refit","name":"Officina Nautica & Refit Porto Antico (Demo)","sector":"Servizi Nautici B2B","location":"Genova","website":"refit-portoantico.example","signals":["Specializzata in elettronica di bordo e manutenzione stagionale","Nessuna presenza strutturata su LinkedIn, acquisizione solo via passaparola","Picco di richieste tra febbraio e maggio, capacità libera in autunno"],"notes":"Vuole riempire i mesi invernali con contratti di manutenzione programmata per flotte charter."}]},"kn5":{"label":"kn5 — Knowledge Ingestor","subtitle":"Trasforma trascrizioni video/post in schede Obsidian YAML con stima budget","defaultAction":"Estrai una scheda Obsidian completa con frontmatter YAML, sintesi in 4 punti, concetti chiave e 3 azioni pratiche.","items":[{"id":"kn5-free-llm","title":"Come costruire micro-servizi AI a costo quasi zero con pool di modelli free-tier","source":"YouTube Demo · 14:20","author":"Canale Ingegneria Pratica (Demo)","transcript":"Quando pubblichi un portfolio o un MVP AI, il primo ostacolo è il costo delle API se un post diventa virale. Il pattern più efficace ha quattro livelli: primo, dataset prescaricati così l'utente non deve caricare nulla per capire il valore; secondo, cache deterministica sui prompt ricorrenti; terzo, router multi-provider che ruota su soglie gratuite come Gemini Flash, Groq e OpenRouter free quando arriva un HTTP 429; quarto, fallback BYOK direttamente nel browser così chi vuole uso intensivo mette la propria chiave gratuita senza gravare sul tuo server."},{"id":"kn5-adr","title":"Perché gli ADR salvano i progetti sviluppati con agenti AI","source":"Instagram Reel Demo · 01:45","author":"Architettura & AI (Demo)","transcript":"Molti progetti vibe-coded si rompono alla terza iterazione perché l'agente dimentica i vincoli di sicurezza e riscrive il modello dati. Tenere una cartella docs/adr con decisioni numerate, un AGENTS.md con regola aurea di lettura obbligatoria e task atomici collegati a GitHub Issues riduce drasticamente la deriva architetturale e rende ogni PR verificabile."},{"id":"kn5-pwa","title":"PWA Offline-First per app locali: cache atomica e seed integrato","source":"YouTube Demo · 09:10","author":"Web Locale & Dati (Demo)","transcript":"In un'app consumer come un comparatore di offerte dei supermercati, l'utente la apre dentro il punto vendita dove spesso non c'è campo. Servono tre accorgimenti: Service Worker per shell e asset, cache JSON su disco con stale-while-revalidate lato server, e un dataset seed locale per evitare schermate vuote anche quando una fonte esterna cambia formato."}]},"resuscipack":{"label":"resuscipack","subtitle":"Vista Libro (20 capitoli) & Ponti Epistemici su fonti Open-Access verificate (zero copyright)","bookViewUrl":"https://noobucodonosor.github.io/resuscipack/","defaultAction":"Sintetizza i concetti collegati alla query citando esclusivamente gli ID [OA-..] presenti nelle fonti selezionate e proponi un ponte trasversale ('Libro Sbagliato').","items":[{"id":"OA-01-PRO-GIT","title":"Pro Git (2nd Edition)","authors":"Scott Chacon, Ben Straub","discipline":"Ingegneria del Software & Controllo Versione","license":"CC BY-NC-SA 3.0","url":"https://git-scm.com/book/it/v2","excerpt":"Modello a oggetti immutabili di Git (blob, tree, commit), branching leggero, merge a tre vie, tracciabilità della storia e riproducibilità degli esperimenti software."},{"id":"OA-02-BONEH-SHOUP","title":"A Graduate Course in Applied Cryptography (v0.6)","authors":"Dan Boneh, Victor Shoup","discipline":"Crittografia & Sicurezza","license":"Free Academic PDF (Stanford / NYU)","url":"https://toc.cryptobook.us/","excerpt":"Fondamenti formali di cifratura autenticata (AEAD), funzioni hash SHA-256, MAC, scambio chiavi Diffie-Hellman, RSA e garanzie di integrità nei protocolli TLS."},{"id":"OA-03-SWE-OWASP","title":"Software Engineering at Google + OWASP WSTG v4.2","authors":"T. Winters et al. / OWASP Foundation","discipline":"Testing, Qualità & Web Security","license":"CC BY-NC-ND 4.0 / CC BY-SA 4.0","url":"https://owasp.org/www-project-web-security-testing-guide/","excerpt":"Piramide dei test deterministici, code review sostenibili, mitigazione XSS/CSRF/injection, sanitizzazione dell'output HTML e gestione sicura dei segreti in CI/CD."},{"id":"OA-04-SQLITE-FTS5","title":"SQLite FTS5 & Architettura Storage Append-Only","authors":"SQLite Consortium (Public Domain)","discipline":"Basi di Dati & Information Retrieval","license":"Public Domain","url":"https://www.sqlite.org/fts5.html","excerpt":"Indicizzazione full-text con ranking BM25, tokenizer unicode61 senza diacritici, query booleane e di prossimità, persistenza locale a file singolo con modalità WAL."},{"id":"OA-05-BEN-ARI-LOGIC","title":"Logica Matematica Applicata & Stime Fermi","authors":"Scheda Curricolare Open (Unità P0.8)","discipline":"Logica & Metodo Analitico","license":"Open Educational Resource","url":"https://noobucodonosor.github.io/resuscipack/","excerpt":"Formalizzazione di proposizioni, tavole di verità, dimostrazione per assurdo e stime quantitative rapide per verificare ordini di grandezza prima di scrivere codice."}]},"scooterlab":{"label":"ScooterLab — IoT & Sensori","subtitle":"Analisi Telemetria .slab prescaricata (SYM Symphony ST 200i · Tratta costiera ligure)","defaultAction":"Analizza questa sessione telemetrica: evidenzia i 2 punti di guida più critici (frenata o piega), valuta fluidità e consumi stimati, e proponi 3 consigli pratici di sicurezza.","session":{"sessionId":"SLAB-2026-11-18-TIGULLIO","vehicle":"SYM Symphony ST 200i ABS (Livello 0 non invasivo)","hardware":"ESP32-S3 · IMU ISM330IS (SPI) · GNSS u-blox M10 (10 Hz)","route":"Rapallo Lungomare → San Michele di Pagana → Santa Margherita → Paraggi","distanceKm":7.8,"durationMin":16,"avgSpeedKmh":29.3,"maxSpeedKmh":58.4,"maxLeanDeg":27.6,"maxBrakeG":-0.68,"asphaltTempC":17.5,"points":[{"t":"00:00","zone":"Rapallo Lungomare","speedKmh":22,"leanDeg":4,"accelG":0.14,"note":"Partenza fluida"},{"t":"02:30","zone":"Salita San Michele","speedKmh":44,"leanDeg":16,"accelG":0.21,"note":"Curva destra regolare"},{"t":"05:10","zone":"Tornante Pagana","speedKmh":31,"leanDeg":27.6,"accelG":-0.35,"note":"Picco piega su fondo leggermente umido"},{"t":"08:00","zone":"Rettilineo S. Margherita","speedKmh":58.4,"leanDeg":3,"accelG":0.18,"note":"Velocità massima tratta"},{"t":"10:45","zone":"Rotonda Porto S. Margherita","speedKmh":19,"leanDeg":18,"accelG":-0.68,"note":"Frenata decisa per attraversamento pedonale"},{"t":"13:20","zone":"Litoranea Paraggi","speedKmh":38,"leanDeg":22.1,"accelG":0.08,"note":"Sequenza S-curve fluida"},{"t":"16:00","zone":"Arrivo Paraggi","speedKmh":0,"leanDeg":0,"accelG":-0.22,"note":"Arresto e upload Wi-Fi garage"}]}}}};
+window.__PRELOADED_DATASET__ = {"schemaVersion":"1.0.0","owner":"Noobucodonosor","profile":{"name":"Noobucodonosor","tagline":"Consulenza IT · Sistemi di AI Agentica · Prodotti Digitali","bio":"Progetto, costruisco e mantengo prodotti digitali completi e sistemi di AI agentica — dall'idea iniziale fino alla messa online — unendo metodo analitico, infrastruttura IT, automazione e dispositivi IoT.","githubUrl":"https://github.com/Noobucodonosor","services":[{"id":"automation","title":"Automazione & Assistenti AI","description":"Flussi con agenti AI che leggono documenti, organizzano informazioni, qualificano contatti commerciali e riducono il lavoro manuale ripetitivo."},{"id":"products","title":"Prodotti Digitali Su Misura","description":"Applicazioni web pronte all'uso per desktop e smartphone: portali locali, comparatori, strumenti interni e servizi online offline-first."},{"id":"consulting","title":"Consulenza Pratica & Sistemi","description":"Scelta pragmatica degli strumenti, ordine nei dati, controllo costi API e integrazione tra software, cloud e dispositivi fisici IoT."}]},"projects":[{"id":"basilico","repo":"basilico","title":"C.I.B.O. (ex Basilico) — Rapallo","pitch":"Confronta le offerte dei supermercati di Rapallo e prepara la spesa della settimana, anche offline.","category":"App Consumer & Lista Spesa","accessType":"live","badge":"Lista Spesa · Cloud Run","liveUrl":"https://basilico-txfxsxuuma-ew.a.run.app/?room=room-6-pianificatore","repoUrl":"https://github.com/Noobucodonosor/basilico","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/basilico/main/docs/preview/social-preview.png","summary":"Confronta in tempo reale offerte e volantini dei 14 supermercati reali di Rapallo, organizza la dispensa e pianifica la spesa settimanale anche offline (PWA).","stack":["React 19","Vite","Express","PWA Offline-First","Cloud Run"]},{"id":"mediometeo","repo":"mediometeo","title":"MedioMeteo Genova","pitch":"Meteo di terra e di mare per i 67 comuni genovesi, calcolato dai sensori reali.","category":"Previsioni & Monitoraggio","accessType":"live","badge":"Live su Cloud Run","liveUrl":"https://mediometeo-664856461640.europe-west1.run.app","repoUrl":"https://github.com/Noobucodonosor/mediometeo","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/mediometeo/main/docs/preview/social-preview.png","summary":"Nowcasting e forecasting terra/mare su 67 comuni della provincia di Genova basati su 199 sensori OMIRL/ARPAL reali, 5 modelli LAM e AI meteo contestuale.","stack":["FastAPI","SQLite","OMIRL/ARPAL","Gemini AI","Cloud Run"]},{"id":"genova-settimana","repo":"genova-settimana","title":"Genova Civica & Cultura","pitch":"Cosa fare a Genova questa settimana: eventi, negozi e storia delle strade.","category":"Portale Territoriale","accessType":"live","badge":"Live su GitHub Pages","liveUrl":"https://noobucodonosor.github.io/genova-settimana/","repoUrl":"https://github.com/Noobucodonosor/genova-settimana","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/genova-settimana/main/docs/preview/social-preview.png","summary":"Guida digitale su 67 comuni per scoprire eventi della settimana, quasi 5.000 attività commerciali locali, itinerari e storia delle vie cittadine.","stack":["Python ETL","Static Site","Open Data","GitHub Pages"]},{"id":"leslie","repo":"leslie-agency-os","title":"Leslie — Agency OS","pitch":"Trova e valuta clienti B2B al posto tuo, poi scrive il primo messaggio.","category":"Automazione Commerciale B2B","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/leslie-agency-os/","repoUrl":"https://github.com/Noobucodonosor/leslie-agency-os","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/leslie-agency-os/main/docs/preview/social-preview.png","summary":"Scouting B2B autonomo, qualificazione lead AI con scoring 0–10 e CRM operativo per nautica, ospitalità ed esperienze premium.","stack":["Flask","SQLite WAL","AI Lead Scoring","SSE Streaming"]},{"id":"kn5","repo":"kn5","title":"kn5 — Knowledge Ingestor","pitch":"Trasforma un video o un post in appunti ordinati, pronti da rileggere.","category":"AI & Gestione Conoscenza","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/kn5/","repoUrl":"https://github.com/Noobucodonosor/kn5","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/kn5/main/docs/preview/social-preview.png","summary":"Trasforma video YouTube e post Instagram in schede Markdown Obsidian con frontmatter YAML, trascrizione, OCR e sentinella di budget API.","stack":["Python","Gemini / Vertex AI","Obsidian YAML","Telegram Bot"]},{"id":"resuscipack","repo":"resuscipack","title":"resuscipack","pitch":"Cerca tra oltre 1.370 libri tecnici e collega idee di discipline diverse.","category":"Ricerca & Editoria Digitale","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/resuscipack/","repoUrl":"https://github.com/Noobucodonosor/resuscipack","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/resuscipack/main/docs/preview/social-preview.png","summary":"Motore di ricerca full-text (SQLite FTS5) e atlante disciplinare su oltre 1.370 volumi tecnici con tracciabilità delle fonti e ponti concettuali.","stack":["Python","SQLite FTS5","Epistemic Graph","Zero-Hallucination"]},{"id":"scooterlab","repo":"scooterlab","title":"ScooterLab — IoT & Sensori","pitch":"Un sensore sullo scooter racconta com'è andato il giro: frenate, pieghe, fluidità.","category":"Dispositivi Connessi (IoT)","accessType":"playground","badge":"Playground AI Prescaricato","liveUrl":"https://noobucodonosor.github.io/scooterlab/","repoUrl":"https://github.com/Noobucodonosor/scooterlab","previewUrl":"https://raw.githubusercontent.com/Noobucodonosor/scooterlab/main/docs/preview/social-preview.png","summary":"Telemetria veicolare non invasiva (ESP32-S3 + Smart IMU + GNSS u-blox M10) per SYM Symphony ST 200i con formato binario .slab e Smart Garage Web App.","stack":["ESP32-S3","ISM330IS IMU","GNSS M10","Python Analytics"]},{"id":"vino","repo":"v.i.n.o.","title":"v.i.n.o. — Annate Smartphone NOS","pitch":"Trova l'annata di smartphone mai usati che vale di più per quello che costa.","category":"Market Tracker & Dati","accessType":"live","badge":"Live su GitHub Pages","liveUrl":"https://noobucodonosor.github.io/v.i.n.o./","repoUrl":"https://github.com/Noobucodonosor/v.i.n.o.","previewUrl":"","summary":"Comparatore e market tracker Git-backed in Astro + TypeScript + Zod per individuare le migliori annate di smartphone New Old Stock.","stack":["Astro 7","TypeScript","Zod","GitHub Pages"]}],"assistantPresets":["Ho un'agenzia B2B: cosa posso provare?","Quanto costa provare questi progetti?","Come fate a offrire l'AI gratis?","Puoi aiutarmi a trasformare un'idea in una web app offline-first?"],"playgrounds":{"leslie":{"label":"Leslie — Agency OS","subtitle":"Qualificazione Lead B2B & Outreach su dataset dimostrativo (nautica & hospitality)","defaultAction":"Qualifica questo lead (score 0-10), evidenzia 3 segnali di acquisto e scrivi una bozza di primo contatto breve in italiano.","items":[{"id":"lead-velaligure","name":"Cantiere & Charter Golfo del Tigullio (Demo)","sector":"Nautica & Charter","location":"Santa Margherita Ligure (GE)","website":"charter-tigullio.example","signals":["Flotta di 9 imbarcazioni tra 12m e 22m, stagionalità aprile-ottobre","Sito bilingue IT/EN senza booking diretto né CRM per richieste agenzie","Recensioni alte (4.8/5) ma risposte lente sui preventivi personalizzati"],"notes":"Cerca partner per escursioni private clienti hotel 5 stelle e gestione automatica richieste WhatsApp/email."},{"id":"lead-dimora","name":"Dimora Storica Levante Boutique Hotel (Demo)","sector":"Hospitality Premium","location":"Camogli (GE)","website":"dimora-levante.example","signals":["24 suite con concierge dedicato ed esperienze enogastronomiche su misura","Forte clientela internazionale US/CH/DE in alta stagione","Catalogo esperienze ancora gestito via PDF inviati manualmente"],"notes":"Interessata a un portale partner curato per offrire tour in barca e degustazioni con commissione tracciata."},{"id":"lead-cantina","name":"Tenuta Terrazze delle Cinque Terre (Demo)","sector":"Esperienze & Food","location":"Riomaggiore (SP)","website":"tenuta-terrazze.example","signals":["Degustazioni private in vigna con transfer dedicato","Calendario gestito su foglio condiviso, frequenti overbooking estivi","Collabora già con 3 tour operator ma vuole espandersi sul segmento yacht"],"notes":"Budget marketing contenuto, alta propensione a soluzioni snelle pay-per-result."},{"id":"lead-refit","name":"Officina Nautica & Refit Porto Antico (Demo)","sector":"Servizi Nautici B2B","location":"Genova","website":"refit-portoantico.example","signals":["Specializzata in elettronica di bordo e manutenzione stagionale","Nessuna presenza strutturata su LinkedIn, acquisizione solo via passaparola","Picco di richieste tra febbraio e maggio, capacità libera in autunno"],"notes":"Vuole riempire i mesi invernali con contratti di manutenzione programmata per flotte charter."}]},"kn5":{"label":"kn5 — Knowledge Ingestor","subtitle":"Trasforma trascrizioni video/post in schede Obsidian YAML con stima budget","defaultAction":"Estrai una scheda Obsidian completa con frontmatter YAML, sintesi in 4 punti, concetti chiave e 3 azioni pratiche.","items":[{"id":"kn5-free-llm","title":"Come costruire micro-servizi AI a costo quasi zero con pool di modelli free-tier","source":"YouTube Demo · 14:20","author":"Canale Ingegneria Pratica (Demo)","transcript":"Quando pubblichi un portfolio o un MVP AI, il primo ostacolo è il costo delle API se un post diventa virale. Il pattern più efficace ha quattro livelli: primo, dataset prescaricati così l'utente non deve caricare nulla per capire il valore; secondo, cache deterministica sui prompt ricorrenti; terzo, router multi-provider che ruota su soglie gratuite come Gemini Flash, Groq e OpenRouter free quando arriva un HTTP 429; quarto, fallback BYOK direttamente nel browser così chi vuole uso intensivo mette la propria chiave gratuita senza gravare sul tuo server."},{"id":"kn5-adr","title":"Perché gli ADR salvano i progetti sviluppati con agenti AI","source":"Instagram Reel Demo · 01:45","author":"Architettura & AI (Demo)","transcript":"Molti progetti vibe-coded si rompono alla terza iterazione perché l'agente dimentica i vincoli di sicurezza e riscrive il modello dati. Tenere una cartella docs/adr con decisioni numerate, un AGENTS.md con regola aurea di lettura obbligatoria e task atomici collegati a GitHub Issues riduce drasticamente la deriva architetturale e rende ogni PR verificabile."},{"id":"kn5-pwa","title":"PWA Offline-First per app locali: cache atomica e seed integrato","source":"YouTube Demo · 09:10","author":"Web Locale & Dati (Demo)","transcript":"In un'app consumer come un comparatore di offerte dei supermercati, l'utente la apre dentro il punto vendita dove spesso non c'è campo. Servono tre accorgimenti: Service Worker per shell e asset, cache JSON su disco con stale-while-revalidate lato server, e un dataset seed locale per evitare schermate vuote anche quando una fonte esterna cambia formato."}]},"resuscipack":{"label":"resuscipack","subtitle":"Vista Libro (20 capitoli) & Ponti Epistemici su fonti Open-Access verificate (zero copyright)","bookViewUrl":"https://noobucodonosor.github.io/resuscipack/","defaultAction":"Sintetizza i concetti collegati alla query citando esclusivamente gli ID [OA-..] presenti nelle fonti selezionate e proponi un ponte trasversale ('Libro Sbagliato').","items":[{"id":"OA-01-PRO-GIT","title":"Pro Git (2nd Edition)","authors":"Scott Chacon, Ben Straub","discipline":"Ingegneria del Software & Controllo Versione","license":"CC BY-NC-SA 3.0","url":"https://git-scm.com/book/it/v2","excerpt":"Modello a oggetti immutabili di Git (blob, tree, commit), branching leggero, merge a tre vie, tracciabilità della storia e riproducibilità degli esperimenti software."},{"id":"OA-02-BONEH-SHOUP","title":"A Graduate Course in Applied Cryptography (v0.6)","authors":"Dan Boneh, Victor Shoup","discipline":"Crittografia & Sicurezza","license":"Free Academic PDF (Stanford / NYU)","url":"https://toc.cryptobook.us/","excerpt":"Fondamenti formali di cifratura autenticata (AEAD), funzioni hash SHA-256, MAC, scambio chiavi Diffie-Hellman, RSA e garanzie di integrità nei protocolli TLS."},{"id":"OA-03-SWE-OWASP","title":"Software Engineering at Google + OWASP WSTG v4.2","authors":"T. Winters et al. / OWASP Foundation","discipline":"Testing, Qualità & Web Security","license":"CC BY-NC-ND 4.0 / CC BY-SA 4.0","url":"https://owasp.org/www-project-web-security-testing-guide/","excerpt":"Piramide dei test deterministici, code review sostenibili, mitigazione XSS/CSRF/injection, sanitizzazione dell'output HTML e gestione sicura dei segreti in CI/CD."},{"id":"OA-04-SQLITE-FTS5","title":"SQLite FTS5 & Architettura Storage Append-Only","authors":"SQLite Consortium (Public Domain)","discipline":"Basi di Dati & Information Retrieval","license":"Public Domain","url":"https://www.sqlite.org/fts5.html","excerpt":"Indicizzazione full-text con ranking BM25, tokenizer unicode61 senza diacritici, query booleane e di prossimità, persistenza locale a file singolo con modalità WAL."},{"id":"OA-05-BEN-ARI-LOGIC","title":"Logica Matematica Applicata & Stime Fermi","authors":"Scheda Curricolare Open (Unità P0.8)","discipline":"Logica & Metodo Analitico","license":"Open Educational Resource","url":"https://noobucodonosor.github.io/resuscipack/","excerpt":"Formalizzazione di proposizioni, tavole di verità, dimostrazione per assurdo e stime quantitative rapide per verificare ordini di grandezza prima di scrivere codice."}]},"scooterlab":{"label":"ScooterLab — IoT & Sensori","subtitle":"Analisi Telemetria .slab prescaricata (SYM Symphony ST 200i · Tratta costiera ligure)","defaultAction":"Analizza questa sessione telemetrica: evidenzia i 2 punti di guida più critici (frenata o piega), valuta fluidità e consumi stimati, e proponi 3 consigli pratici di sicurezza.","session":{"sessionId":"SLAB-2026-11-18-TIGULLIO","vehicle":"SYM Symphony ST 200i ABS (Livello 0 non invasivo)","hardware":"ESP32-S3 · IMU ISM330IS (SPI) · GNSS u-blox M10 (10 Hz)","route":"Rapallo Lungomare → San Michele di Pagana → Santa Margherita → Paraggi","distanceKm":7.8,"durationMin":16,"avgSpeedKmh":29.3,"maxSpeedKmh":58.4,"maxLeanDeg":27.6,"maxBrakeG":-0.68,"asphaltTempC":17.5,"points":[{"t":"00:00","zone":"Rapallo Lungomare","speedKmh":22,"leanDeg":4,"accelG":0.14,"note":"Partenza fluida"},{"t":"02:30","zone":"Salita San Michele","speedKmh":44,"leanDeg":16,"accelG":0.21,"note":"Curva destra regolare"},{"t":"05:10","zone":"Tornante Pagana","speedKmh":31,"leanDeg":27.6,"accelG":-0.35,"note":"Picco piega su fondo leggermente umido"},{"t":"08:00","zone":"Rettilineo S. Margherita","speedKmh":58.4,"leanDeg":3,"accelG":0.18,"note":"Velocità massima tratta"},{"t":"10:45","zone":"Rotonda Porto S. Margherita","speedKmh":19,"leanDeg":18,"accelG":-0.68,"note":"Frenata decisa per attraversamento pedonale"},{"t":"13:20","zone":"Litoranea Paraggi","speedKmh":38,"leanDeg":22.1,"accelG":0.08,"note":"Sequenza S-curve fluida"},{"t":"16:00","zone":"Arrivo Paraggi","speedKmh":0,"leanDeg":0,"accelG":-0.22,"note":"Arresto e upload Wi-Fi garage"}]}}}};
 
 const BYOK_STORAGE_PREFIX = 'noobucodonosor:v1:byok:';
 const BYOK_ACTIVE_KEY = `${BYOK_STORAGE_PREFIX}active`;
@@ -1512,34 +1540,34 @@ function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) {
   if (serviceId === 'assistant') {
     if (q.includes('cost') || q.includes('api') || q.includes('gratuit') || q.includes('gratis')) {
       return [
-        '**Come funziona il costo ~€0:**',
-        '- **Dataset prescaricati:** ogni playground parte già carico di dati dimostrativi reali (zero upload, zero database esposti).',
-        '- **Pool Free-Tier + Cache:** il proxy ruota su modelli gratuiti (Gemini Flash, Groq, OpenRouter `:free`) e mette in cache le risposte ricorrenti.',
-        '- **Doppio paracadute:** se la soglia gratuita si esaurisce, puoi inserire una tua chiave gratuita (**BYOK** in `sessionStorage`) o usare l’analisi deterministica locale.',
-        '- Progetti consigliati da guardare subito: **kn5** (sentinella di budget API) e **Leslie — Agency OS**.',
+        '**Come fa a costare €0:**',
+        '- Ogni prova parte da esempi già pronti: non carichi nulla e vedi subito il risultato.',
+        "- Quando chiedi una risposta nuova, la pagina usa servizi AI con quota gratuita e riusa le risposte già date.",
+        "- Se la quota gratuita è finita, ricevi comunque una risposta preparata in locale; volendo puoi usare la tua chiave AI (link in fondo alla pagina).",
+        '- Da guardare: **kn5** (tiene sotto controllo la spesa AI) e **Leslie — Agency OS**.',
       ].join('\n');
     }
     if (q.includes('b2b') || q.includes('agenzia') || q.includes('lead') || q.includes('client')) {
       return [
-        '**Consigliato per agenzie e team commerciali B2B:**',
-        '- **Leslie — Agency OS** (provalo subito nel Playground AI qui sotto): scouting autonomo, qualificazione lead con score 0–10 e bozza outreach su misura.',
-        '- **kn5 — Knowledge Ingestor**: trasforma video e post di settore in schede interne consultabili dal team.',
-        '- Se vuoi valutare un flusso su misura per la tua azienda, guarda anche i repository completi su GitHub.',
+        '**Per agenzie e team commerciali:**',
+        '- **Leslie — Agency OS**: premi "Provalo qui" sulla sua card. Valuta un\'azienda d\'esempio e scrive il primo messaggio.',
+        '- **kn5 — Knowledge Ingestor**: trasforma video e post del tuo settore in appunti condivisibili col team.',
+        '- Vuoi un flusso su misura per la tua azienda? Il codice di ogni progetto è aperto su GitHub.',
       ].join('\n');
     }
     if (q.includes('offline') || q.includes('pwa') || q.includes('spesa') || q.includes('meteo')) {
       return [
-        '**Prodotti digitali già online e pronti all’uso:**',
-        '- **Basilico — Rapallo** (PWA offline-first su Cloud Run): offerte e volantini di 14 supermercati con cache locale e seed integrato.',
-        '- **MedioMeteo Genova** (Cloud Run): 199 sensori reali OMIRL/ARPAL su 67 comuni + AI meteo contestuale.',
-        '- **Genova Civica & Cultura**: guida territoriale statica su 67 comuni e quasi 5.000 attività.',
+        '**App già online, pronte da usare:**',
+        '- **C.I.B.O. — Rapallo**: offerte di 14 supermercati e lista della spesa, funziona anche senza connessione.',
+        '- **MedioMeteo Genova**: meteo di terra e di mare da 199 sensori reali su 67 comuni.',
+        '- **Genova Civica & Cultura**: eventi della settimana e quasi 5.000 attività in 67 comuni.',
       ].join('\n');
     }
     return [
-      '**Benvenuto nella vetrina Noobucodonosor!** Ecco come orientarti subito:',
-      '- **3 App già Live:** *Basilico* (PWA spesa), *MedioMeteo Genova* (199 sensori), *Genova Civica & Cultura*.',
-      '- **4 Playground AI Prescaricati qui in pagina:** *Leslie* (lead B2B), *kn5* (schede Obsidian), *resuscipack* (ricerca open-access), *ScooterLab* (telemetria IoT).',
-      '- **Binario Locale Separato:** in fondo alla pagina puoi scaricare il file portabile `noobucodonosor-portable.html` da usare sul tuo PC.',
+      '**Da dove partire:**',
+      '- **4 app online** (premi "Apri l\'app"): C.I.B.O., MedioMeteo Genova, Genova Civica & Cultura, v.i.n.o.',
+      '- **4 progetti da provare qui** (premi "Provalo qui"): Leslie (clienti B2B), kn5 (da video ad appunti), resuscipack (biblioteca tecnica), ScooterLab (dati di guida).',
+      '- Dimmi cosa ti serve e ti indico il progetto più adatto.',
     ].join('\n');
   }
 
@@ -1550,7 +1578,7 @@ function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) {
     const verdict = score >= 8 ? 'Contatto molto promettente' : 'Contatto interessante';
     return [
       `### ${leadName}`,
-      `**${verdict}** per automazione delle richieste e CRM.`,
+      `**${verdict}**: riceve molte richieste e le gestisce ancora a mano.`,
       '',
       '**Perché:**',
       ...(lead?.signals || []).slice(0, 3).map((s) => `- ${s}`),
@@ -1609,19 +1637,24 @@ function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) {
     const sources = meta.items?.length ? meta.items : dataset?.playgrounds?.resuscipack?.items || [];
     const primary = sources.slice(0, 2);
     const lines = [
-      '### Sintesi Epistemica Verificata (Modalità Locale)',
-      `- **Fonti attive consultate (${primary.length}/${sources.length}):**`,
-      ...primary.map((s) => `  - **[${s.id}]** *${s.title}* (${s.discipline}): ${s.excerpt}`),
+      '### Cosa dicono le fonti',
+      ...primary.map((s, i) => `${i + 1}. **${s.title}** (${s.discipline}): ${s.excerpt}`),
       '',
-      '**Ponte Trasversale ("Libro Sbagliato"):**',
+      '**Un collegamento inatteso:**',
     ];
     if (primary.length >= 2) {
       lines.push(
-        `Collegando **[${primary[0].id}]** con **[${primary[1].id}]**, lo stesso principio di *immutabilità verificabile* unisce la tracciabilità dei contenuti alla sicurezza applicativa: ogni asserzione o modifica resta auditabile nel tempo.`,
+        `*${primary[0].title}* e *${primary[1].title}* condividono la stessa idea di fondo: ogni modifica resta tracciabile e verificabile nel tempo, sia nei contenuti sia nella sicurezza del software.`,
       );
     } else {
-      lines.push('Seleziona o filtra almeno due fonti Open-Access per generare un ponte trasversale.');
+      lines.push('Cerca un argomento più ampio: servono almeno due fonti per trovare un collegamento.');
     }
+    lines.push(
+      '',
+      '```text',
+      `Codici fonte: ${primary.map((s) => `[${s.id}] ${s.license}`).join(' · ')} — ${primary.length} di ${sources.length} consultate`,
+      '```',
+    );
     return lines.join('\n');
   }
 
@@ -1631,15 +1664,19 @@ function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) {
     const maxLeanPt = points.reduce((best, p) => (p.leanDeg > (best?.leanDeg ?? -1) ? p : best), points[0]);
     const maxBrakePt = points.reduce((best, p) => (p.accelG < (best?.accelG ?? 99) ? p : best), points[0]);
     return [
-      `### Analisi Telemetrica .slab — ${s?.sessionId || 'Sessione Demo'}`,
-      `- **Tratta:** ${s?.route || 'Costiera Ligure'} (${s?.distanceKm} km in ${s?.durationMin} min, media ${s?.avgSpeedKmh} km/h).`,
-      `- **Criticità #1 (Piega massima):** **${maxLeanPt?.leanDeg}°** a *${maxLeanPt?.zone}* (${maxLeanPt?.t}) — ${maxLeanPt?.note}.`,
-      `- **Criticità #2 (Decelerazione massima):** **${maxBrakePt?.accelG} g** a *${maxBrakePt?.zone}* (${maxBrakePt?.t}) — ${maxBrakePt?.note}.`,
+      `### Giro di ${String(s?.distanceKm ?? '').replace('.', ',')} km — ${s?.route || 'costa ligure'}`,
+      `${s?.durationMin} minuti a ${s?.avgSpeedKmh} km/h di media. Due momenti da guardare:`,
+      `- **Piega più forte: ${maxLeanPt?.leanDeg}°** a ${maxLeanPt?.zone} — ${maxLeanPt?.note}.`,
+      `- **Frenata più decisa: ${maxBrakePt?.accelG} g** a ${maxBrakePt?.zone} — ${maxBrakePt?.note}.`,
       '',
-      '**3 Consigli pratici di sicurezza:**',
-      '1. Sui tornanti costieri in ombra (asfalto ~17°C), anticipa l’impostazione di traiettoria per ridurre la piega di 3–4°.',
-      '2. In ingresso rotonda/attraversamenti urbani, modula la decelerazione progressiva per evitare picchi oltre -0.60 g.',
-      '3. Sincronizza il file `.slab` su Wi-Fi garage per confrontare il trend frenate settimana su settimana.',
+      '**3 consigli di guida:**',
+      '1. Sui tornanti in ombra (asfalto più freddo, ~17 °C) imposta la traiettoria prima: pieghi 3–4° in meno.',
+      '2. Prima di rotonde e attraversamenti, frena in modo graduale per restare sotto -0,60 g.',
+      '3. Confronta le frenate di questa settimana con la prossima per vedere se migliori.',
+      '',
+      '```text',
+      `Sessione: ${s?.sessionId || 'demo'} · formato .slab`,
+      '```',
     ].join('\n');
   }
 
@@ -1816,7 +1853,6 @@ async function runServiceAI({ serviceId, prompt, context = '', dataset = null, m
 const state = {
   dataset: null,
   proxyHealth: { reachable: false, proxyReady: false, providers: [] },
-  filter: 'all',
   activeTab: 'leslie',
   drawerMode: 'playground',
   runToken: 0,
@@ -1832,7 +1868,7 @@ const SAFE_MD_ELEMENTS = [
 ];
 
 // I blocchi di codice grezzi (YAML, JSON…) restano dietro un clic esplicito.
-const SOURCE_SUMMARY_LABEL = 'Vedi sorgente';
+const SOURCE_SUMMARY_LABEL = 'Dati tecnici';
 
 function escapeHtml(text) {
   return String(text || '')
@@ -2141,11 +2177,12 @@ const TASK_TO_PROJECT = {
 
 function buildFallbackThumbDataUri(project) {
   const accent = project.accessType === 'live' ? '#1b7a46' : '#c44922';
+  const [main, sub] = String(project.title).split(/\s+—\s+/);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
     <rect width="1200" height="630" fill="#1c364d"/>
     <rect x="0" y="612" width="1200" height="18" fill="${accent}"/>
-    <text x="600" y="300" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="64" font-weight="700">${escapeHtml(project.title)}</text>
-    <text x="600" y="370" text-anchor="middle" fill="#b8c7d9" font-family="system-ui,sans-serif" font-size="30">${escapeHtml(project.category)}</text>
+    <text x="600" y="${sub ? 290 : 330}" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="72" font-weight="700">${escapeHtml(main)}</text>
+    ${sub ? `<text x="600" y="370" text-anchor="middle" fill="#b8c7d9" font-family="system-ui,sans-serif" font-size="40">${escapeHtml(sub)}</text>` : ''}
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
@@ -2164,8 +2201,9 @@ function renderProjects() {
   const grid = document.getElementById('projects-grid');
   grid.replaceChildren();
 
-  const items = state.dataset.projects.filter((p) =>
-    state.filter === 'all' ? true : p.accessType === state.filter,
+  // Prima i progetti provabili qui (mantengono la promessa del titolo), poi le app online
+  const items = [...state.dataset.projects].sort(
+    (a, b) => Number(b.accessType === 'playground') - Number(a.accessType === 'playground'),
   );
 
   items.forEach((p, index) => {
@@ -2178,6 +2216,7 @@ function renderProjects() {
     img.width = 1200;
     img.height = 630;
     img.loading = index < 3 ? 'eager' : 'lazy';
+    if (index === 0) img.fetchPriority = 'high';
     img.decoding = 'async';
     img.referrerPolicy = 'no-referrer';
     img.addEventListener('error', () => {
@@ -2191,11 +2230,6 @@ function renderProjects() {
 
     const body = document.createElement('div');
     body.className = 'project-body';
-
-    const badge = document.createElement('span');
-    badge.className = `badge ${p.accessType === 'live' ? 'badge-live' : 'badge-playground'}`;
-    badge.textContent = p.accessType === 'live' ? 'App online' : 'Provalo qui';
-    body.appendChild(badge);
 
     const title = document.createElement('h3');
     title.textContent = p.title;
@@ -2212,20 +2246,12 @@ function renderProjects() {
     if (p.accessType === 'playground') {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-primary';
+      btn.className = 'btn btn-outline';
       btn.textContent = 'Provalo qui';
       btn.addEventListener('click', () => openProject(p.id));
       actions.appendChild(btn);
     } else {
-      actions.appendChild(externalLink(p.liveUrl, "Apri l'app ↗", 'btn btn-primary'));
-      if (PROJECT_PANELS[p.id]) {
-        const preview = document.createElement('button');
-        preview.type = 'button';
-        preview.className = 'btn';
-        preview.textContent = 'Anteprima qui';
-        preview.addEventListener('click', () => openProject(p.id));
-        actions.appendChild(preview);
-      }
+      actions.appendChild(externalLink(p.liveUrl, "Apri l'app ↗", 'btn btn-outline'));
     }
     body.appendChild(actions);
 
@@ -2478,8 +2504,8 @@ function renderPlaygroundLeft() {
     ta.className = 'textarea';
     ta.rows = 5;
     ta.value = active.transcript;
-    ta.setAttribute('aria-label', 'Testo del video (modificabile)');
-    left.appendChild(makeDetails('Vedi o modifica il testo del video', ta));
+    ta.setAttribute('aria-label', "Testo usato per l'analisi");
+    left.appendChild(makeDetails("Testo usato per l'analisi (modificabile)", ta));
   } else if (state.activeTab === 'resuscipack') {
     const field = document.createElement('div');
     field.className = 'field';
@@ -2618,7 +2644,6 @@ function openProject(projectId) {
     const snapshot = runDeterministicFallback(projectId, pg.defaultAction, state.dataset, meta);
     safeRenderMarkdown(output, snapshot);
     output.hidden = false;
-    badge.hidden = false;
     badge.textContent = 'Esempio pronto';
     renderMeta(metaEl, 'Esempio prescaricato: nessuna chiamata AI, costo €0. Premi "Analizza" per una risposta nuova.');
   } else {
@@ -2681,7 +2706,6 @@ async function handleKn5UrlExtract(rawUrl, autoRun = true) {
     urlBtn.disabled = true;
     urlBtn.textContent = 'Lettura…';
   }
-  badge.hidden = false;
   badge.textContent = 'Lettura link…';
 
   const res = await extractKn5Url(cleanUrl);
@@ -2767,7 +2791,6 @@ async function runPlayground(extraNotice = null) {
 
   runBtn.disabled = true;
   runBtn.textContent = 'Sto pensando…';
-  badge.hidden = false;
   badge.textContent = 'In corso';
   noticeEl.replaceChildren();
 
@@ -2796,14 +2819,28 @@ async function runPlayground(extraNotice = null) {
   badge.textContent = resultBadge(result);
   renderNotice(noticeEl, result);
   resetRunButton();
+  // Porta in vista l'esito (avviso + risposta) senza costringere a scorrere il pannello
+  (noticeEl.firstChild || output).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 async function runAssistant(question) {
   const output = document.getElementById('assistant-output');
   const metaEl = document.getElementById('assistant-meta');
   const submitBtn = document.getElementById('assistant-submit');
+  const input = document.getElementById('assistant-input');
   const q = question.trim();
-  if (!q) return;
+  if (!q) {
+    output.replaceChildren();
+    const msg = document.createElement('p');
+    msg.textContent = 'Scrivi una domanda, oppure scegli uno dei suggerimenti qui sotto.';
+    output.appendChild(msg);
+    output.hidden = false;
+    renderMeta(metaEl, '');
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+    return;
+  }
+  input.removeAttribute('aria-invalid');
 
   submitBtn.disabled = true;
   submitBtn.textContent = '…';
@@ -2912,6 +2949,7 @@ function setupByokDialog() {
 function openByokDialog() {
   const dialog = document.getElementById('byok-dialog');
   const existing = loadByokConfig();
+  document.getElementById('byok-clear-btn').hidden = !existing;
   if (existing) {
     document.getElementById('byok-provider').value = existing.provider;
     document.getElementById('byok-model').value = existing.model;
@@ -2967,6 +3005,7 @@ function renderStats() {
   const projects = state.dataset.projects;
   setText('stat-total', String(projects.length));
   setText('stat-playground', String(projects.filter((p) => p.accessType === 'playground').length));
+  setText('stat-live', String(projects.filter((p) => p.accessType === 'live').length));
 }
 
 async function init() {
@@ -2996,17 +3035,6 @@ async function init() {
   });
   document.getElementById('assistant-input')?.addEventListener('focus', () => {
     prewarmGateway();
-  });
-
-  // Project filters
-  document.querySelectorAll('.filter-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.filter = btn.dataset.filter;
-      document.querySelectorAll('.filter-btn').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      renderProjects();
-    });
   });
 
   // Riscalda il gateway quando l'utente mostra interesse per una prova

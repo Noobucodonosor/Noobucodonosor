@@ -120,6 +120,9 @@ a:hover {
   color: var(--ink-soft);
   font-weight: 500;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .nav-links a:hover {
@@ -172,6 +175,21 @@ a:hover {
   color: #fff;
 }
 
+.btn-outline {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.lead strong {
+  color: var(--ink);
+}
+
 .btn-sm {
   padding: 0.38rem 0.72rem;
   font-size: 0.82rem;
@@ -191,6 +209,12 @@ a:hover {
 
 .link-btn:hover {
   color: var(--accent);
+}
+
+.notice-bar .link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
 }
 
 /* Sections */
@@ -235,50 +259,8 @@ main .hero {
   padding-block: 2.5rem 0.5rem;
 }
 
-.hero-stats {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.6rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-
-.hero-stats strong {
-  color: var(--ink);
-  font-size: 1.15rem;
-  margin-right: 0.2rem;
-}
-
 main #vetrina {
   padding-top: 1.25rem;
-}
-
-/* Filters */
-.filter-bar {
-  display: flex;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-}
-
-.filter-btn {
-  padding: 0.4rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink-soft);
-  font: inherit;
-  font-size: 0.86rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.filter-btn[aria-pressed="true"] {
-  background: var(--slate);
-  border-color: var(--slate);
-  color: #fff;
 }
 
 /* Showcase Grid */
@@ -366,6 +348,28 @@ main #vetrina {
   width: fit-content;
   font-weight: 600;
   color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  list-style: none;
+}
+
+.tech-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tech-details > summary::before,
+.ai-output details > summary::before,
+.dev-details > summary::before {
+  content: "▸";
+  transition: transform 120ms ease;
+}
+
+.tech-details[open] > summary::before,
+.ai-output details[open] > summary::before,
+.dev-details[open] > summary::before {
+  transform: rotate(90deg);
 }
 
 .tech-details > summary:hover {
@@ -511,6 +515,17 @@ main #vetrina {
   cursor: pointer;
   color: var(--ink-soft);
   font-weight: 600;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  list-style: none;
+}
+
+.ai-output details > summary::-webkit-details-marker,
+.dev-details > summary::-webkit-details-marker {
+  display: none;
 }
 
 .ai-output pre {
@@ -706,6 +721,12 @@ main .dev-section {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--ink-soft);
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  list-style: none;
 }
 
 .dev-details[open] > summary {
@@ -810,6 +831,29 @@ main .dev-section {
   gap: 0.75rem 1rem;
 }
 
+.footer-links a,
+.footer-links .link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Riserva lo spazio della griglia prima del render: evita layout shift (CLS) */
+.projects-grid:empty {
+  min-height: 120vh;
+}
+
+/* Target touch ≥44px su puntatori grossolani */
+@media (pointer: coarse) {
+  .btn,
+  .chip,
+  .tech-details > summary,
+  .ai-output details > summary,
+  .brand {
+    min-height: 44px;
+  }
+}
+
 /* Native Modal Dialog (BYOK) */
 dialog#byok-dialog:modal {
   overscroll-behavior: contain;
@@ -876,10 +920,6 @@ dialog::backdrop {
 }
 
 @media (max-width: 640px) {
-  .nav-secondary {
-    display: none;
-  }
-
   main .hero {
     padding-top: 1.75rem;
   }

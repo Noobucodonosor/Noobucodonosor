@@ -43,6 +43,7 @@ export function buildPortableBundle() {
       '<title>Noobucodonosor — Kit Locale Portabile (Offline + BYOK Free-Tier)</title>',
     )
     .replace('<link rel="stylesheet" href="./styles.css" />', `<style>\n${cssRaw}\n</style>`)
+    .replace(/\s*<link rel="preload" href="\.\/data\/preloaded-services\.json"[^>]*>/, '')
     .replace('<script type="module" src="./app.js"></script>', `<script>\n${inlineScript}\n</script>`)
     .replace(
       '<span><strong>Noobucodonosor</strong> · Genova &amp; Rapallo</span>',

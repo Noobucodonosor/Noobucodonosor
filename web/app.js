@@ -14,7 +14,6 @@ import {
 const state = {
   dataset: null,
   proxyHealth: { reachable: false, proxyReady: false, providers: [] },
-  filter: 'all',
   activeTab: 'leslie',
   drawerMode: 'playground',
   runToken: 0,
@@ -30,7 +29,7 @@ const SAFE_MD_ELEMENTS = [
 ];
 
 // I blocchi di codice grezzi (YAML, JSON…) restano dietro un clic esplicito.
-const SOURCE_SUMMARY_LABEL = 'Vedi sorgente';
+const SOURCE_SUMMARY_LABEL = 'Dati tecnici';
 
 function escapeHtml(text) {
   return String(text || '')
@@ -339,11 +338,12 @@ const TASK_TO_PROJECT = {
 
 function buildFallbackThumbDataUri(project) {
   const accent = project.accessType === 'live' ? '#1b7a46' : '#c44922';
+  const [main, sub] = String(project.title).split(/\s+—\s+/);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
     <rect width="1200" height="630" fill="#1c364d"/>
     <rect x="0" y="612" width="1200" height="18" fill="${accent}"/>
-    <text x="600" y="300" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="64" font-weight="700">${escapeHtml(project.title)}</text>
-    <text x="600" y="370" text-anchor="middle" fill="#b8c7d9" font-family="system-ui,sans-serif" font-size="30">${escapeHtml(project.category)}</text>
+    <text x="600" y="${sub ? 290 : 330}" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="72" font-weight="700">${escapeHtml(main)}</text>
+    ${sub ? `<text x="600" y="370" text-anchor="middle" fill="#b8c7d9" font-family="system-ui,sans-serif" font-size="40">${escapeHtml(sub)}</text>` : ''}
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
@@ -362,8 +362,9 @@ function renderProjects() {
   const grid = document.getElementById('projects-grid');
   grid.replaceChildren();
 
-  const items = state.dataset.projects.filter((p) =>
-    state.filter === 'all' ? true : p.accessType === state.filter,
+  // Prima i progetti provabili qui (mantengono la promessa del titolo), poi le app online
+  const items = [...state.dataset.projects].sort(
+    (a, b) => Number(b.accessType === 'playground') - Number(a.accessType === 'playground'),
   );
 
   items.forEach((p, index) => {
@@ -376,6 +377,7 @@ function renderProjects() {
     img.width = 1200;
     img.height = 630;
     img.loading = index < 3 ? 'eager' : 'lazy';
+    if (index === 0) img.fetchPriority = 'high';
     img.decoding = 'async';
     img.referrerPolicy = 'no-referrer';
     img.addEventListener('error', () => {
@@ -389,11 +391,6 @@ function renderProjects() {
 
     const body = document.createElement('div');
     body.className = 'project-body';
-
-    const badge = document.createElement('span');
-    badge.className = `badge ${p.accessType === 'live' ? 'badge-live' : 'badge-playground'}`;
-    badge.textContent = p.accessType === 'live' ? 'App online' : 'Provalo qui';
-    body.appendChild(badge);
 
     const title = document.createElement('h3');
     title.textContent = p.title;
@@ -410,20 +407,12 @@ function renderProjects() {
     if (p.accessType === 'playground') {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-primary';
+      btn.className = 'btn btn-outline';
       btn.textContent = 'Provalo qui';
       btn.addEventListener('click', () => openProject(p.id));
       actions.appendChild(btn);
     } else {
-      actions.appendChild(externalLink(p.liveUrl, "Apri l'app ↗", 'btn btn-primary'));
-      if (PROJECT_PANELS[p.id]) {
-        const preview = document.createElement('button');
-        preview.type = 'button';
-        preview.className = 'btn';
-        preview.textContent = 'Anteprima qui';
-        preview.addEventListener('click', () => openProject(p.id));
-        actions.appendChild(preview);
-      }
+      actions.appendChild(externalLink(p.liveUrl, "Apri l'app ↗", 'btn btn-outline'));
     }
     body.appendChild(actions);
 
@@ -676,8 +665,8 @@ function renderPlaygroundLeft() {
     ta.className = 'textarea';
     ta.rows = 5;
     ta.value = active.transcript;
-    ta.setAttribute('aria-label', 'Testo del video (modificabile)');
-    left.appendChild(makeDetails('Vedi o modifica il testo del video', ta));
+    ta.setAttribute('aria-label', "Testo usato per l'analisi");
+    left.appendChild(makeDetails("Testo usato per l'analisi (modificabile)", ta));
   } else if (state.activeTab === 'resuscipack') {
     const field = document.createElement('div');
     field.className = 'field';
@@ -816,7 +805,6 @@ function openProject(projectId) {
     const snapshot = runDeterministicFallback(projectId, pg.defaultAction, state.dataset, meta);
     safeRenderMarkdown(output, snapshot);
     output.hidden = false;
-    badge.hidden = false;
     badge.textContent = 'Esempio pronto';
     renderMeta(metaEl, 'Esempio prescaricato: nessuna chiamata AI, costo €0. Premi "Analizza" per una risposta nuova.');
   } else {
@@ -879,7 +867,6 @@ async function handleKn5UrlExtract(rawUrl, autoRun = true) {
     urlBtn.disabled = true;
     urlBtn.textContent = 'Lettura…';
   }
-  badge.hidden = false;
   badge.textContent = 'Lettura link…';
 
   const res = await extractKn5Url(cleanUrl);
@@ -965,7 +952,6 @@ async function runPlayground(extraNotice = null) {
 
   runBtn.disabled = true;
   runBtn.textContent = 'Sto pensando…';
-  badge.hidden = false;
   badge.textContent = 'In corso';
   noticeEl.replaceChildren();
 
@@ -994,14 +980,28 @@ async function runPlayground(extraNotice = null) {
   badge.textContent = resultBadge(result);
   renderNotice(noticeEl, result);
   resetRunButton();
+  // Porta in vista l'esito (avviso + risposta) senza costringere a scorrere il pannello
+  (noticeEl.firstChild || output).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 async function runAssistant(question) {
   const output = document.getElementById('assistant-output');
   const metaEl = document.getElementById('assistant-meta');
   const submitBtn = document.getElementById('assistant-submit');
+  const input = document.getElementById('assistant-input');
   const q = question.trim();
-  if (!q) return;
+  if (!q) {
+    output.replaceChildren();
+    const msg = document.createElement('p');
+    msg.textContent = 'Scrivi una domanda, oppure scegli uno dei suggerimenti qui sotto.';
+    output.appendChild(msg);
+    output.hidden = false;
+    renderMeta(metaEl, '');
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+    return;
+  }
+  input.removeAttribute('aria-invalid');
 
   submitBtn.disabled = true;
   submitBtn.textContent = '…';
@@ -1110,6 +1110,7 @@ function setupByokDialog() {
 function openByokDialog() {
   const dialog = document.getElementById('byok-dialog');
   const existing = loadByokConfig();
+  document.getElementById('byok-clear-btn').hidden = !existing;
   if (existing) {
     document.getElementById('byok-provider').value = existing.provider;
     document.getElementById('byok-model').value = existing.model;
@@ -1165,6 +1166,7 @@ function renderStats() {
   const projects = state.dataset.projects;
   setText('stat-total', String(projects.length));
   setText('stat-playground', String(projects.filter((p) => p.accessType === 'playground').length));
+  setText('stat-live', String(projects.filter((p) => p.accessType === 'live').length));
 }
 
 async function init() {
@@ -1195,17 +1197,6 @@ async function init() {
   });
   document.getElementById('assistant-input')?.addEventListener('focus', () => {
     prewarmGateway();
-  });
-
-  // Project filters
-  document.querySelectorAll('.filter-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.filter = btn.dataset.filter;
-      document.querySelectorAll('.filter-btn').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      renderProjects();
-    });
   });
 
   // Riscalda il gateway quando l'utente mostra interesse per una prova
