@@ -12,6 +12,7 @@ Questa cartella raccoglie gli **Architecture Decision Records (ADR)** e il **Bac
 | **[ADR-0002](./0002-hub-vetrina-servizi-prescaricati-free-tier.md)** | Hub Vetrina Web, Servizi Prescaricati con Pool API Free-Tier e Pacchetti Locali Separati | Accettato | P1 — Alta | Noobucodonosor |
 | **[ADR-0003](./0003-hardening-sicurezza-cost-control.md)** | Hardening, Sicurezza, Cost-Control e Limiti di Scalabilità (~€0) | Accettato | P0 / P1 — Critica & Alta | Noobucodonosor |
 | **[ADR-0004](./0004-split-static-hub-and-ai-gateway.md)** | Split Statico/Dinamico (GitHub Pages + Cloud Run), Isolamento AI Gateway e Posizionamento Profilo | Accettato | P0 / P1 — Critica & Alta | Noobucodonosor |
+| **[ADR-0005](./0005-fabbrica-siti-tier-moduli-whatsapp.md)** | Fabbrica Siti a Tier (`autosito`/`mediosito`), Moduli Estratti dai Repo e Hub WhatsApp Dual-Mode | Accettato | P0 / P1 — Critica & Alta | Noobucodonosor |
 
 ---
 
@@ -81,3 +82,8 @@ flowchart LR
 | **TASK-SPLIT-04** | `#19` | [ADR-0004](./0004-split-static-hub-and-ai-gateway.md) | `showcase.config.json` (`embedPolicy`, `gatewayBaseUrl`, `scooterlab`, `v.i.n.o.`) & `README.md` 1-schermata | `showcase.config.json`, `README.md`, `.github/scripts/update-profile.mjs` | **P1 — Alta** | Noobucodonosor |
 | **TASK-SPLIT-05** | `#20` | [ADR-0004](./0004-split-static-hub-and-ai-gateway.md) | Aggiornamento `web/` (CSP `<meta>`, pre-warm `/health`, ALTCHA client, BYOK CORS-safe) | `web/index.html`, `web/ai-client.js`, `web/app.js` | **P1 — Alta** | Noobucodonosor |
 | **TASK-SPLIT-06** | `#21` | [ADR-0004](./0004-split-static-hub-and-ai-gateway.md) | Offline Kit `bundles/noobucodonosor-portable.html` (IIFE, storage fallback, export/import JSON) | `scripts/build-bundles.mjs`, `bundles/noobucodonosor-portable.html` | **P1 — Alta** | Noobucodonosor |
+| **TASK-FACTORY-01** | `#23` | [ADR-0005](./0005-fabbrica-siti-tier-moduli-whatsapp.md) | Consolidamento branch vetrina e allineamento offerta Siti a Tier + Moduli + WhatsApp | `VISION.md`, `showcase.config.json`, `web/` | **P1 — Alta** | Noobucodonosor |
+| **TASK-FACTORY-02** | `#24` | [ADR-0005](./0005-fabbrica-siti-tier-moduli-whatsapp.md) | Generatore MVP **Scheda Raggi-X Prospect** + bozza `site.json` zero-invenzioni per Eleanor | `scripts/eleanor-xray-pack.mjs`, `tests/eleanor-xray-pack.test.mjs` | **P1 — Alta** | Noobucodonosor |
+| **TASK-FACTORY-03** | `#25` | [ADR-0005](./0005-fabbrica-siti-tier-moduli-whatsapp.md) | Sito Pilota Tier 3 completo esposto in vetrina per outreach Eleanor | `showcase.config.json`, `web/data/preloaded-services.json` | **P1 — Alta** | Noobucodonosor |
+| **TASK-FACTORY-04** | `#26` | [ADR-0005](./0005-fabbrica-siti-tier-moduli-whatsapp.md) | Compilatore statico `PACK` → `diagnostic-tree.json` + `verified-kb.json` citato | `PACK/`, `packages/` | **P1 — Alta** | Noobucodonosor |
+| **TASK-FACTORY-05** | `#27` | [ADR-0005](./0005-fabbrica-siti-tier-moduli-whatsapp.md) | Hub WhatsApp Dual-Mode (`BSUID`, `X-Hub-Signature-256`, strip EXIF, `WhatsApp-to-PR`) | `packages/`, `.github/workflows/` | **P0 — Critica** | Noobucodonosor |

@@ -33,6 +33,7 @@
 | [`web/`](./web/) | **Binario A — Portale Web Vetrina**, Assistente AI e 4 Playground prescaricati (`index.html`, `styles.css`, `ai-client.js`, `app.js`, `data/preloaded-services.json`). |
 | [`server/`](./server/) | **Proxy Free-Tier Node.js 22** (`free-tier-router.mjs`, `index.mjs`) con failover Gemini/Groq/OpenRouter `:free`, cache LRU e rate-limit per IP/giorno. |
 | [`scripts/build-bundles.mjs`](./scripts/build-bundles.mjs) | Generatore del **Binario B separato** (`bundles/noobucodonosor-portable.html`, single-file HTML offline/BYOK). |
+| [`scripts/eleanor-xray-pack.mjs`](./scripts/eleanor-xray-pack.mjs) | **Pipeline Stadio A per Eleanor (`ADR-0005`):** triage esercenti, Scheda Raggi-X HTML e bozza `site.draft.json` zero-invenzioni. |
 | [`scripts/roadmap-queue.mjs`](./scripts/roadmap-queue.mjs) | Motore coda **"Play" / Roadmap** su GitHub Project `#1` (`next`, `sync-open`, `schedule`). |
 | [`tests/`](./tests/) | Suite di test automatici (`node --test tests/*.test.mjs`) per router free-tier, server HTTP e bundle portabile. |
 | [`.github/scripts/update-profile.mjs`](./.github/scripts/update-profile.mjs) | Script Node.js che interroga le API GitHub per i progetti in vetrina e aggiorna `README.md`. |
@@ -107,4 +108,7 @@ gh issue list --limit 30
 # Coda "Play" dalla Roadmap d'ecosistema (Project #1)
 node scripts/roadmap-queue.mjs next
 node scripts/roadmap-queue.mjs sync-open
+
+# Triage prospect locali e generazione Scheda Raggi-X + site.draft.json per Eleanor (ADR-0005)
+node scripts/eleanor-xray-pack.mjs --triage-esercenti ../genova-settimana/data/esercenti.json --sector 1 --limit 10
 ```

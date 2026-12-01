@@ -42,7 +42,7 @@ export const BYOK_PROVIDERS = {
 
 const SYSTEM_PROMPTS = {
   assistant:
-    'Sei l’Assistente AI della vetrina Noobucodonosor. Rispondi in italiano, conciso (max 160 parole), basandoti solo sugli 8 progetti reali e sui servizi di consulenza.',
+    'Sei l’Assistente AI della vetrina Noobucodonosor. Rispondi in italiano, conciso (max 160 parole), basandoti solo sugli 8 progetti reali provabili qui e sui 3 pacchetti Siti + Moduli + Aggiornamento via WhatsApp.',
   leslie:
     'Sei Leslie — Agency OS. Qualifica il lead B2B in italiano: 1) Score X/10, 2) 3 segnali chiave, 3) Bozza breve di primo contatto.',
   kn5:
@@ -388,7 +388,29 @@ export function runDeterministicFallback(serviceId, prompt, dataset, meta = {}) 
   const q = String(prompt || '').toLowerCase();
 
   if (serviceId === 'assistant') {
-    if (q.includes('cost') || q.includes('api') || q.includes('gratuit') || q.includes('gratis')) {
+    if (q.includes('whatsapp') || q.includes('aggiorn') || q.includes('chat')) {
+      return [
+        '**Aggiornare il sito direttamente da WhatsApp:**',
+        '- **Per il titolare:** scrivi un messaggio o mandi una foto al numero operativo per cambiare orari, avvisi, piatti del giorno o articoli in catalogo, senza entrare in pannelli complicati.',
+        '- **Per i tuoi clienti:** sul sito trovano richieste guidate precompilate che arrivano dritte sul tuo WhatsApp (oppure, nel pacchetto avanzato, un assistente automatico che risponde usando solo i dati verificati della tua attività).',
+        '- Ogni modifica passa da un controllo di sicurezza prima di andare online, così il sito non si rompe mai.',
+      ].join('\n');
+    }
+    if (
+      q.includes('negozio') ||
+      q.includes('ristorant') ||
+      q.includes('sito') ||
+      q.includes('attivit') ||
+      q.includes('officin')
+    ) {
+      return [
+        '**Siti veloci e su misura in 3 livelli (senza banner cookie invasivi):**',
+        '- **Livello 1 (Vetrina & Stampa):** pagina chiara e veloce su telefono + scheda PDF per WhatsApp + codice QR vettoriale pronto per biglietti da visita.',
+        '- **Livello 2 (Operativo):** catalogo o reparti filtrabili all\'istante, indicatore **Aperto ora** sugli orari reali, preventivatore guidato e aggiornamenti via WhatsApp.',
+        '- **Livello 3 (Con Servizi Integrati):** incastoniamo nel tuo sito i motori che vedi qui sopra — menu con valori nutrizionali (**C.I.B.O.**), orientatore tecnico da listini PDF (**resuscipack / PACK**), meteo locale (**MedioMeteo**) o selezioni valutate (**v.i.n.o.**).',
+      ].join('\n');
+    }
+    if (q.includes('cost') || q.includes('api') || q.includes('gratuit') || q.includes('gratis') || q.includes('€0')) {
       return [
         '**Come fa a costare €0:**',
         '- Ogni prova parte da esempi già pronti: non carichi nulla e vedi subito il risultato.',

@@ -24,6 +24,9 @@
 3. **Due Binari Nettamente Separati:**
    - **Binario Web Live (`web/` su GitHub Pages + `packages/ai-gateway/` su Cloud Run):** portale statico + gateway on-demand a costo ~€0.
    - **Binario Offline / Data-Sovereignty Kit (`bundles/`):** singolo file HTML portabile IIFE (`noobucodonosor-portable.html`) apribile anche da `file://` con la propria chiave gratuita, senza dipendere dal portale online.
+4. **Fabbrica Siti a Tier + Servizi Incastonati + WhatsApp (`ADR-0005`):**
+   - La vetrina funge anche da **catalogo dimostrabile dal vivo** per i siti venduti tramite **Eleanor** su 3 Tier (`autosito` editoriale + stampa CMYK, `mediosito` multi-reparto con catalogo/preventivatore, Tier 3 potenziato con moduli verticali estratti da `PACK`, `cibo`/`basilico`, `v.i.n.o.`, `mediometeo`, `genova-settimana` e `scooterlab`).
+   - Interazione post-lancio a costo `~€0` tramite **1 singolo numero Hub WhatsApp Cloud API** (`BSUID` + `WhatsApp-to-PR` su `data/site.json` per il titolare e routing contestuale per i clienti).
 
 ---
 
@@ -33,4 +36,5 @@
 - [ADR-0002: Hub Vetrina Web, Servizi Prescaricati con Pool API Free-Tier e Pacchetti Locali Separati](./docs/adr/0002-hub-vetrina-servizi-prescaricati-free-tier.md)
 - [ADR-0003: Hardening, Sicurezza, Cost-Control e Limiti di Scalabilità (~€0)](./docs/adr/0003-hardening-sicurezza-cost-control.md)
 - [ADR-0004: Split Statico/Dinamico (GitHub Pages + Cloud Run), Isolamento AI Gateway e Posizionamento Profilo](./docs/adr/0004-split-static-hub-and-ai-gateway.md)
+- [ADR-0005: Fabbrica Siti a Tier, Moduli Estratti dai Repo e Hub WhatsApp Dual-Mode](./docs/adr/0005-fabbrica-siti-tier-moduli-whatsapp.md)
 - [Indice ADR & Backlog](./docs/adr/README.md)

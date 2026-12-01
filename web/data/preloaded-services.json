@@ -8,19 +8,19 @@
     "githubUrl": "https://github.com/Noobucodonosor",
     "services": [
       {
-        "id": "automation",
-        "title": "Automazione & Assistenti AI",
-        "description": "Flussi con agenti AI che leggono documenti, organizzano informazioni, qualificano contatti commerciali e riducono il lavoro manuale ripetitivo."
+        "id": "sites-tiers",
+        "title": "Siti Aziendali a 3 Tier (Zero Cookie Wall)",
+        "description": "Tier 1 vetrina editoriale + PDF e QR stampa CMYK; Tier 2 catalogo rapido, orari live e preventivatore; Tier 3 con moduli verticali dedicati al tuo settore."
       },
       {
-        "id": "products",
-        "title": "Prodotti Digitali Su Misura",
-        "description": "Applicazioni web pronte all'uso per desktop e smartphone: portali locali, comparatori, strumenti interni e servizi online offline-first."
+        "id": "whatsapp-ops",
+        "title": "Aggiorna il Tuo Sito da WhatsApp",
+        "description": "Il titolare invia un messaggio o una foto su WhatsApp per aggiornare orari, avvisi, piatti o articoli in catalogo, con revisione sicura prima della pubblicazione."
       },
       {
-        "id": "consulting",
-        "title": "Consulenza Pratica & Sistemi",
-        "description": "Scelta pragmatica degli strumenti, ordine nei dati, controllo costi API e integrazione tra software, cloud e dispositivi fisici IoT."
+        "id": "vertical-modules",
+        "title": "Moduli Intelligenti Pronti all'Uso",
+        "description": "Orientatore tecnico da PDF (PACK/resuscipack), menu nutrizionale CREA (C.I.B.O.), comparatore selezioni/usato (v.i.n.o.), meteo sensori reali (MedioMeteo) e qualificazione preventivi (Leslie)."
       }
     ]
   },
@@ -139,10 +139,10 @@
     }
   ],
   "assistantPresets": [
+    "Ho un negozio o un ristorante: che sito potete farmi?",
+    "Come funziona l'aggiornamento del sito via WhatsApp?",
     "Ho un'agenzia B2B: cosa posso provare?",
-    "Quanto costa provare questi progetti?",
-    "Come fate a offrire l'AI gratis?",
-    "Puoi aiutarmi a trasformare un'idea in una web app offline-first?"
+    "Come fate a offrire l'AI a costo ~€0?"
   ],
   "playgrounds": {
     "leslie": {
