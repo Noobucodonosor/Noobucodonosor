@@ -15,7 +15,8 @@ Tutti gli 8 prodotti qui sotto sono esplorabili subito online; i 4 playground AI
 | [**resuscipack**](https://github.com/Noobucodonosor/resuscipack) | Decompressione pedagogica, due volumi in 20 capitoli e ricerca verificabile su 1.370+ volumi tecnici con formule KaTeX. | `FTS5 · KaTeX · Playground AI` | [**Prova Live**](https://noobucodonosor.github.io/Noobucodonosor/?app=resuscipack) · [Vista Libro](https://noobucodonosor.github.io/Noobucodonosor/showcase/resuscipack/) |
 | [**Leslie — Agency OS**](https://github.com/Noobucodonosor/leslie-agency-os) | Scouting e qualificazione B2B con score 0–10 e bozze outreach per agenzie e team commerciali. | `Flask · AI Scoring · Playground AI` | [**Prova Live**](https://noobucodonosor.github.io/Noobucodonosor/?app=leslie) · [Scheda Live](https://noobucodonosor.github.io/Noobucodonosor/showcase/leslie/) |
 | [**kn5 — Knowledge Ingestor**](https://github.com/Noobucodonosor/kn5) | Trasforma video YouTube e articoli in schede Markdown Obsidian con controllo budget API. | `Python · Obsidian MD · Telegram` | [**Prova Live**](https://noobucodonosor.github.io/Noobucodonosor/?app=kn5) · [Scheda Live](https://noobucodonosor.github.io/Noobucodonosor/showcase/kn5/) |
-| [**ScooterLab — Telemetria IoT (ESP32-S3)**](https://github.com/Noobucodonosor/scooterlab) | Kit hardware/software personale (non affiliato a UTSA ScooterLab) con ESP32-S3, Smart IMU, GNSS .slab e Smart Garage Web App Officina. | `ESP32-S3 · IMU/GNSS · .slab · 8 ADR` | [**Prova Live**](https://noobucodonosor.github.io/Noobucodonosor/?app=scooterlab) · [Scheda Live](https://noobucodonosor.github.io/Noobucodonosor/showcase/scooterlab/) |
+| [**ScooterLab — Telemetria IoT (ESP32-S3)**](https://noobucodonosor.github.io/Noobucodonosor/showcase/scooterlab/) | Kit hardware/software personale (non affiliato a UTSA ScooterLab) con ESP32-S3, Smart IMU, GNSS .slab e Smart Garage Web App Officina. | `ESP32-S3 · IMU/GNSS · .slab · 8 ADR` | [**Prova Live**](https://noobucodonosor.github.io/Noobucodonosor/?app=scooterlab) · [Scheda Live](https://noobucodonosor.github.io/Noobucodonosor/showcase/scooterlab/) |
+| [**AMP & Parco di Portofino**](https://noobucodonosor.github.io/Noobucodonosor/showcase/amp/) | Acquisizione multi-sorgente (deep-harvest), OCR, GPU RAG e mappa interattiva su atti, specie e sentieri di Portofino. | `Python · SQLite FTS5 · GPU RAG · Hub Pages` | [**Apri Live**](https://noobucodonosor.github.io/Noobucodonosor/showcase/amp/) |
 <!-- SHOWCASE:END -->
 
 ## Plancia Interattiva, Motore AI & Consulenza
@@ -28,7 +29,7 @@ Tutti gli 8 prodotti qui sotto sono esplorabili subito online; i 4 playground AI
 <summary><strong>Stato dei Progetti in Tempo Reale & Dettagli Architetturali (ADR-0001..0004)</strong></summary>
 
 <!-- PULSE:START -->
-> **8** progetti attivi in vetrina · **0** miglioramenti negli ultimi 7 giorni · **0** aggiornati oggi · *Ultimo controllo automatico: 01 dic 2026, 12:32*
+> **9** progetti attivi in vetrina · **0** miglioramenti negli ultimi 7 giorni · **0** aggiornati oggi · *Ultimo controllo automatico: 01 dic 2026, 12:38*
 
 | Progetto | Ambito | Stato | Ultimo aggiornamento | Attività (7 giorni) |
 | :--- | :--- | :--- | :--- | :---: |
@@ -40,6 +41,7 @@ Tutti gli 8 prodotti qui sotto sono esplorabili subito online; i 4 playground AI
 | [**Leslie — Agency OS**](https://noobucodonosor.github.io/Noobucodonosor/?app=leslie) | AI Commerciale B2B | ⚪ Stabile | N/D | 0 aggiornamenti |
 | [**kn5 — Knowledge Ingestor**](https://noobucodonosor.github.io/Noobucodonosor/?app=kn5) | AI & Knowledge | ⚪ Stabile | N/D | 0 aggiornamenti |
 | [**ScooterLab — Telemetria IoT (ESP32-S3)**](https://noobucodonosor.github.io/Noobucodonosor/?app=scooterlab) | Telemetria & IoT | ⚪ Stabile | N/D | 0 aggiornamenti |
+| [**AMP & Parco di Portofino**](https://noobucodonosor.github.io/Noobucodonosor/showcase/amp/) | Territorio & Knowledge Graph | ⚪ Stabile | N/D | 0 aggiornamenti |
 <!-- PULSE:END -->
 
 - **Architettura ADR-Driven:** [`docs/adr/README.md`](./docs/adr/README.md) · [`docs/adr/0004-split-static-hub-and-ai-gateway.md`](./docs/adr/0004-split-static-hub-and-ai-gateway.md)

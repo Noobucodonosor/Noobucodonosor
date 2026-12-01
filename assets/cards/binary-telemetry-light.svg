@@ -44,7 +44,7 @@
   <rect x="0.5" y="0.5" width="285" height="163" rx="10" fill="#f6f8fa" stroke="#d0d7de" />
   <text x="16" y="28" class="mono" font-size="11" font-weight="700" fill="#0969da">TELEMETRIA · ULTIMI 7 GIORNI</text>
   <text x="16" y="62" class="mono" font-size="22" font-weight="700" fill="#1f2328">0 commit</text>
-  <text x="16" y="80" class="sans" font-size="11" fill="#59636e">su 8 progetti verticali attivi</text>
+  <text x="16" y="80" class="sans" font-size="11" fill="#59636e">su 9 progetti verticali attivi</text>
   <rect x="16" y="92" width="24" height="44" rx="4" fill="#eaeef2" />
       <rect x="16" y="130" width="24" height="6" rx="4" fill="#0f4c81" class="bar-grow" style="animation-delay: 0ms" />
       <text x="28" y="150" text-anchor="middle" class="mono" font-size="9" fill="#59636e">geno</text>
