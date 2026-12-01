@@ -18,6 +18,7 @@ export class SmartphoneApprovalGate {
     this.secret = options.secret ?? env.APPROVAL_SECRET ?? crypto.randomBytes(32).toString('hex');
 
     const requestedMode = String(options.mode ?? env.APPROVAL_MODE ?? 'off').toLowerCase();
+    this.requestedMode = requestedMode;
     if (requestedMode === 'auto') {
       if (this.telegramToken && this.telegramChatId) this.mode = 'telegram';
       else if (this.ntfyTopic) this.mode = 'ntfy';
@@ -26,15 +27,31 @@ export class SmartphoneApprovalGate {
       this.mode = ['telegram', 'ntfy'].includes(requestedMode) ? requestedMode : 'off';
     }
 
+    // Fail-closed: una modalita' chiesta esplicitamente ma senza credenziali
+    // complete non deve disattivare il gate in silenzio. Prima un refuso nel
+    // nome di un secret faceva passare tutte le richieste senza approvazione.
+    this.misconfigured =
+      ['telegram', 'ntfy'].includes(requestedMode) && !this.#hasUsableConfig();
+
+    // La chiave di firma con default casuale per processo rompe i link ntfy
+    // appena il servizio scala o riparte: va osservata, non nascosta.
+    this.secretSource = (options.secret ?? env.APPROVAL_SECRET) ? 'env' : 'ephemeral';
+
     this.pending = new Map();
     this.telegramOffset = 0;
     this.pollTimer = null;
   }
 
-  isEnabled() {
+  #hasUsableConfig() {
     if (this.mode === 'telegram') return Boolean(this.telegramToken && this.telegramChatId);
     if (this.mode === 'ntfy') return Boolean(this.ntfyTopic && this.publicBaseUrl);
     return false;
+  }
+
+  isEnabled() {
+    // Vero anche quando la configurazione e' incompleta: il server deve
+    // comunque interpellare il gate, che neghera'.
+    return this.#hasUsableConfig() || this.misconfigured;
   }
 
   signDecision(id, decision) {
@@ -85,6 +102,9 @@ export class SmartphoneApprovalGate {
   }
 
   async requestApproval({ serviceId, promptPreview, clientIp, dailyRemaining, dailyCap }) {
+    if (this.misconfigured) {
+      return { approved: false, reason: 'misconfigured' };
+    }
     if (!this.isEnabled()) {
       return { approved: true, reason: 'disabled' };
     }

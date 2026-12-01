@@ -150,7 +150,10 @@ export function createGatewayServer(options = {}) {
           ok: true,
           service: serviceName,
           altchaEnabled: altchaGate.isEnabled(),
+          altchaKeySource: altchaGate.keySource,
           approvalMode: approvalGate.isEnabled() ? approvalGate.mode : 'off',
+          approvalMisconfigured: Boolean(approvalGate.misconfigured),
+          approvalSecretSource: approvalGate.secretSource,
           ...router.getStatus(),
         },
         corsHeaders,
@@ -182,8 +185,13 @@ export function createGatewayServer(options = {}) {
     }
 
     if (pathname === '/api/approval/telegram-webhook' && req.method === 'POST') {
+      // Senza secret configurato la rotta era aperta: meglio rifiutarla che
+      // accettare POST non autenticati (senza secret il gate usa il polling).
+      if (!approvalGate.telegramWebhookSecret) {
+        sendJson(res, 503, { ok: false, error: 'webhook_secret_not_configured' }, corsHeaders);
+        return;
+      }
       if (
-        approvalGate.telegramWebhookSecret &&
         req.headers['x-telegram-bot-api-secret-token'] !== approvalGate.telegramWebhookSecret
       ) {
         sendJson(res, 403, { ok: false, error: 'invalid_webhook_secret' }, corsHeaders);
@@ -325,8 +333,13 @@ export function createGatewayServer(options = {}) {
           });
           if (!approval.approved) {
             const isTimeout = approval.reason === 'timeout';
-            const denyStatus = isTimeout ? 408 : 403;
-            const errorCode = isTimeout ? 'approval_timeout' : 'approval_denied';
+            const isMisconfigured = approval.reason === 'misconfigured';
+            const denyStatus = isTimeout ? 408 : isMisconfigured ? 503 : 403;
+            const errorCode = isTimeout
+              ? 'approval_timeout'
+              : isMisconfigured
+                ? 'approval_misconfigured'
+                : 'approval_denied';
             logFn({
               event: 'ai_complete_approval_blocked',
               serviceId: body.serviceId,
@@ -343,7 +356,9 @@ export function createGatewayServer(options = {}) {
                 fallbackSuggested: 'byok_or_local',
                 message: isTimeout
                   ? 'Approvazione su smartphone scaduta. Riprova o usa una tua chiave BYOK gratuita.'
-                  : 'Richiesta negata dallo smartphone del proprietario. Usa una tua chiave BYOK gratuita o la modalità locale.',
+                  : isMisconfigured
+                    ? 'Gate di approvazione configurato ma non utilizzabile: richiesta negata per sicurezza.'
+                    : 'Richiesta negata dallo smartphone del proprietario. Usa una tua chiave BYOK gratuita o la modalità locale.',
               },
               corsHeaders,
             );

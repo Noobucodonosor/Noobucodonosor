@@ -25,9 +25,13 @@ jobs:
             exit 1
           fi
 
-      - name: Run pre_release_check.py (if present in repo)
-        if: hashFiles('scripts/pre_release_check.py') != ''
-        run: python3 scripts/pre_release_check.py .
+      - name: Run pre_release_check.py
+        run: |
+          if [ ! -f scripts/pre_release_check.py ]; then
+            echo "::error title=Gate di sicurezza non eseguibile::scripts/pre_release_check.py non esiste: il controllo pre-release non può girare. Un controllo che non può girare non viene saltato in silenzio."
+            exit 1
+          fi
+          python3 scripts/pre_release_check.py .
 
       - name: Verify ADR & AGENTS.md baseline
         run: |

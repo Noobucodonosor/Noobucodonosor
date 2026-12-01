@@ -1062,16 +1062,19 @@ dialog::backdrop {
   }
 }
 
+/* Guardrail accessibilità: rispetta la preferenza di sistema per il movimento ridotto. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .btn,
-  .tech-details > summary::before,
-  .ai-output details > summary::before,
-  .dev-details > summary::before {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

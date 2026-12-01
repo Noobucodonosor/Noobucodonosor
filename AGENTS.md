@@ -67,10 +67,19 @@
 - **Mai committare segreti:** Il file `.env` e i database locali (`*.db`, `*.sqlite`) devono restare sempre in `.gitignore`. In CI usare esclusivamente `${{ secrets.GITHUB_TOKEN }}`.
 - **Verifica Pre-Release:** Prima di fare push di milestone importanti, esegui:
   ```bash
-  nice -n 12 python3 ~/.gemini/config/skills/adr-github-methodology/scripts/pre_release_check.py
+  nice -n 12 python3 scripts/pre_release_check.py .
   nice -n 12 python3 ~/.gemini/config/skills/poteri/scripts/poteri_radar.py --scrub-check .
   nice -n 12 python3 ~/.gemini/config/skills/secai/scripts/secai_audit.py . --strict
   ```
+  Lo script è versionato nel repo (non più letto da una cartella di skill esterna),
+  così anche il job `adr-pre-release.yml` lo trova: prima lo cercava in `scripts/` e,
+  non trovandolo, saltava il controllo in silenzio. Ora quel job **fallisce** se lo
+  script manca, invece di passare oltre.
+  **Come leggere l'esito:** `exit 0` significa "nessun segreto fra i pattern cercati";
+  `exit 2` significa INCOMPLETE, cioè che uno o più controlli non sono stati eseguiti
+  (per esempio i comandi Git fuori da un repository). Un controllo non eseguito non è
+  un controllo superato. Copertura parziale per definizione: affiancare uno scrubber con
+  pattern complementari.
 
 ---
 
@@ -89,8 +98,8 @@ node --test tests/*.test.mjs
 # Esecuzione locale dello script di aggiornamento vetrina (richiede Node 22+ e GITHUB_TOKEN opzionale)
 node .github/scripts/update-profile.mjs
 
-# Verifica controllo pre-release ADR e sicurezza
-python3 ~/.gemini/config/skills/adr-github-methodology/scripts/pre_release_check.py
+# Verifica controllo pre-release ADR e sicurezza (exit 2 = INCOMPLETE, non superato)
+python3 scripts/pre_release_check.py .
 
 # Lista GitHub Issues attive per priorità
 gh issue list --limit 30
