@@ -29,15 +29,20 @@
 | [`packages/ai-gateway/`](./packages/ai-gateway/) | **Motore AI Gateway zero-brand** (`ADR-0004`: router free-tier, CORS allowlist, ALTCHA PoW). |
 | [`docs/adr/README.md`](./docs/adr/README.md) | **Indice degli ADR**, diagramma architetturale Mermaid e **Master Task Backlog**. |
 | [`docs/adr/NNNN-*.md`](./docs/adr/) | Singoli Architecture Decision Records con contesto, decisioni e task collegati. |
-| [`README.md`](./README.md) | Pagina vetrina pubblica del profilo GitHub, aggiornata automaticamente tra i marker HTML. |
+| [`README.md`](./README.md) | Pagina vetrina pubblica del profilo GitHub (9 prodotti). Le sezioni tra marker `SHOWCASE` e `PULSE` sono **generate**: modifica `showcase.config.json`, non il README a mano. |
+| [`assets/previews/`](./assets/previews/) | Screenshot reali `<slug>.jpg` usati dalla colonna *Anteprima* del README (un file per ogni `slug` di `profileHud.projects`). |
 | [`web/`](./web/) | **Binario A — Portale Web Vetrina**, Assistente AI e 4 Playground prescaricati (`index.html`, `styles.css`, `ai-client.js`, `app.js`, `data/preloaded-services.json`). |
+| [`web/showcase/<slug>/`](./web/showcase/) | Vetrine statiche pubbliche dei progetti con sorgente privato (link di riferimento del README, mai `github.com/<repo>` privato). |
+| [`web/pilot/`](./web/pilot/) | **Sito Campione Tier 3** (`ADR-0005`, `TASK-FACTORY-03`). |
 | [`server/`](./server/) | **Proxy Free-Tier Node.js 22** (`free-tier-router.mjs`, `index.mjs`) con failover Gemini/Groq/OpenRouter `:free`, cache LRU e rate-limit per IP/giorno. |
 | [`scripts/build-bundles.mjs`](./scripts/build-bundles.mjs) | Generatore del **Binario B separato** (`bundles/noobucodonosor-portable.html`, single-file HTML offline/BYOK). |
 | [`scripts/eleanor-xray-pack.mjs`](./scripts/eleanor-xray-pack.mjs) | **Pipeline Stadio A per Eleanor (`ADR-0005`):** triage esercenti, Scheda Raggi-X HTML e bozza `site.draft.json` zero-invenzioni. |
 | [`scripts/roadmap-queue.mjs`](./scripts/roadmap-queue.mjs) | Motore coda **"Play" / Roadmap** su GitHub Project `#1` (`next`, `sync-open`, `schedule`). |
+| [`scripts/repo-to-done.mjs`](./scripts/repo-to-done.mjs) · [`workflows/repo_to_done.py`](./workflows/repo_to_done.py) | **Pipeline DoD ibrida a 7 gate** (`TASK-OPS-02`): audit "Repo-to-Done" e orchestrazione multi-agente. |
+| [`scripts/pack-static-compiler.mjs`](./scripts/pack-static-compiler.mjs) · [`scripts/whatsapp-hub-core.mjs`](./scripts/whatsapp-hub-core.mjs) | Moduli `ADR-0005`: compilatore statico `PACK` e core Hub WhatsApp (`X-Hub-Signature-256`, `allowed_paths`). |
 | [`tests/`](./tests/) | Suite di test automatici (`node --test tests/*.test.mjs`) per router free-tier, server HTTP e bundle portabile. |
-| [`.github/scripts/update-profile.mjs`](./.github/scripts/update-profile.mjs) | Script Node.js che interroga le API GitHub per i progetti in vetrina e aggiorna `README.md`. |
-| [`.github/workflows/update-profile.yml`](./.github/workflows/update-profile.yml) | Workflow GitHub Actions (cron orario + push su `main`) che esegue lo script e committa `README.md`. |
+| [`.github/scripts/update-profile.mjs`](./.github/scripts/update-profile.mjs) | Rigenera i blocchi `SHOWCASE`/`PULSE` del `README.md` da `showcase.config.json` (ordine del config, anteprime locali, solo link pubblici; repo privati → `🔒 Sorgente privata`). |
+| [`.github/workflows/update-profile.yml`](./.github/workflows/update-profile.yml) | Workflow GitHub Actions (cron orario + push su `main`) che esegue lo script e committa `README.md`. Secret opzionale `PROFILE_READ_TOKEN` (PAT read-only) per leggere l'attività dei repo privati. |
 | `.github/ISSUE_TEMPLATE/` | Template standard per l'apertura di GitHub Issues (`adr_task.yml`, `bug_report.yml`). |
 | `.github/PULL_REQUEST_TEMPLATE.md` | Checklist di PR allineata a ADR, Verification Step e modalità `Show` / `Ask`. |
 | `.github/workflows/adr-pre-release.yml` | Gate CI automatico (file >50 MB, segreti, conformità `AGENTS.md` e `docs/adr/`). |

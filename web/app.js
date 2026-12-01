@@ -433,7 +433,8 @@ function renderProjects() {
     }
     const links = document.createElement('div');
     links.className = 'card-actions';
-    links.appendChild(externalLink(p.repoUrl, 'Codice'));
+    // Sorgenti privati: nessun link "Codice" verso un repo che darebbe 404 al visitatore
+    if (p.repoUrl && !p.sourcePrivate) links.appendChild(externalLink(p.repoUrl, 'Codice'));
     if (p.accessType === 'playground' && p.liveUrl) links.appendChild(externalLink(p.liveUrl, 'Sito del progetto ↗'));
     details.append(summaryEl, techText, tags, links);
     body.appendChild(details);

@@ -7,7 +7,7 @@
 
 ## 1. Il Problema da Risolvere
 
-- Quattro progetti sono già fruibili direttamente online (`Basilico (C.I.B.O.)`, `MedioMeteo Genova`, `Genova Civica & Cultura`, `v.i.n.o.`).
+- Cinque progetti sono già fruibili direttamente online (`Basilico (C.I.B.O.)`, `MedioMeteo Genova`, `Genova Civica & Cultura`, `v.i.n.o.`, `AMP & Parco di Portofino`).
 - Altri quattro (`Leslie — Agency OS`, `kn5 — Knowledge Ingestor`, `resuscipack`, `ScooterLab`) richiedono chiavi API AI, backend dedicati o corpus locali non esponibili direttamente su GitHub Pages statico.
 - Senza un punto d'accesso unificato e zero-attrito, chi visita il profilo vede solo schede statiche o anteprime read-only invece di poter **provare subito** i flussi AI reali.
 
@@ -16,7 +16,7 @@
 ## 2. I Pilastri della Visione
 
 1. **Vetrina Unificata + Assistente AI:**
-   - Una plancia statica zero cold-start su GitHub Pages (`web/`) con la griglia filtrabile di tutti gli 8 progetti e un Assistente AI in home (`Noobucodonosor`) che orienta il visitatore.
+   - Una plancia statica zero cold-start su GitHub Pages (`web/`) con la griglia di tutti i 9 progetti e un Assistente AI in home (`Noobucodonosor`) che orienta il visitatore.
 2. **Il "Sutterfugio" dei Servizi Prescaricati + Pool Free-Tier:**
    - Dataset dimostrativi autentici già prescaricati (`web/data/preloaded-services.json`, privi di PII e copyright) per provare subito `Leslie`, `kn5`, `resuscipack` e `ScooterLab`.
    - Gateway AI isolato e zero-brand (`packages/ai-gateway/`) con rate limit, cache LRU, ALTCHA PoW e rotazione automatica su **modelli con soglie gratuite** (`Gemini Free` → `Groq Free` → `OpenRouter :free` → `Mistral`).

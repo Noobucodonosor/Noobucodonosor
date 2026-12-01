@@ -23,11 +23,11 @@ flowchart LR
   subgraph Profile["Profilo GitHub (ADR-0001 / 0004)"]
     CRON["Cron Orario / Actions"]
     SCRIPT[".github/scripts/update-profile.mjs"]
-    README["README.md (Plancia 8 Prodotti)"]
+    README["README.md (Plancia 9 Prodotti)"]
   end
 
   subgraph StaticHub["Binario A1: Plancia Statica (GitHub Pages — zero cold-start)"]
-    UI["Vetrina 8 Prodotti + Assistente + 4 Playground (web/)"]
+    UI["Vetrina 9 Prodotti + Assistente + 4 Playground (web/)"]
     DATA["Dataset Prescaricati (preloaded-services.json)"]
     BYOK["Fallback BYOK Browser (OpenRouter / Groq / Anthropic / Ollama)"]
     LOCAL["Fallback Deterministico Locale"]
@@ -45,7 +45,7 @@ flowchart LR
   end
 
   CRON --> SCRIPT --> README
-  README -->|"Link diretto 8 prodotti / Playground"| UI
+  README -->|"Link diretto 9 prodotti / Playground"| UI
   DATA --> UI
   UI -->|"Pre-warm /health + X-Altcha-Payload"| GW --> ROUTER --> POOL
   UI -.->|"Quota esaurita / scelta utente"| BYOK
@@ -68,6 +68,7 @@ flowchart LR
 | **TASK-HUB-03** | `#5` | [ADR-0002](./0002-hub-vetrina-servizi-prescaricati-free-tier.md) | Portale Web Vetrina, Assistente AI e 4 Playground | `web/index.html`, `web/styles.css`, `web/ai-client.js`, `web/app.js` | **P1 — Alta** | Noobucodonosor |
 | **TASK-HUB-04** | `#6` | [ADR-0002](./0002-hub-vetrina-servizi-prescaricati-free-tier.md) | Binario separato pacchetto portabile single-file HTML | `scripts/build-bundles.mjs`, `bundles/noobucodonosor-portable.html` | **P1 — Alta** | Noobucodonosor |
 | **TASK-HUB-05** | `#7` | [ADR-0002](./0002-hub-vetrina-servizi-prescaricati-free-tier.md) | Allineamento `README.md`, `AGENTS.md` e verifica pre-release | `README.md`, `AGENTS.md`, `docs/adr/README.md` | **P2 — Media** | Noobucodonosor |
+| **TASK-HUB-06** | `#25` | [ADR-0002](./0002-hub-vetrina-servizi-prescaricati-free-tier.md) | Allineamento README a 9 prodotti, anteprime locali e cron `update-profile` sicuro con repo privati | `.github/scripts/update-profile.mjs`, `README.md`, `web/`, `showcase.config.json` | **P1 — Alta** | Noobucodonosor |
 | **TASK-HARDENING-01** | `#8` | [ADR-0003](./0003-hardening-sicurezza-cost-control.md) | Router AI per profilo payload & circuit breaker | `server/free-tier-router.mjs`, `tests/free-tier-router.test.mjs` | **P0 / P1** | Noobucodonosor |
 | **TASK-HARDENING-02** | `#9` | [ADR-0003](./0003-hardening-sicurezza-cost-control.md) | Hardening proxy HTTP, IP right-to-left & telemetria | `server/index.mjs`, `tests/server-and-bundles.test.mjs` | **P0 — Critica** | Noobucodonosor |
 | **TASK-HARDENING-03** | `#10` | [ADR-0003](./0003-hardening-sicurezza-cost-control.md) | Deploy Cloud Run `--max-instances=1` & billing kill-switch | `.github/workflows/`, GCP Pub/Sub | **P0 — Critica** | Noobucodonosor |

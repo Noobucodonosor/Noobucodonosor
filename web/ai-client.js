@@ -42,7 +42,7 @@ export const BYOK_PROVIDERS = {
 
 const SYSTEM_PROMPTS = {
   assistant:
-    'Sei l’Assistente AI della vetrina Noobucodonosor. Rispondi in italiano, conciso (max 160 parole), basandoti solo sugli 8 progetti reali provabili qui e sui 3 pacchetti Siti + Moduli + Aggiornamento via WhatsApp.',
+    'Sei l’Assistente AI della vetrina Noobucodonosor. Rispondi in italiano, conciso (max 160 parole), basandoti solo sui 9 progetti reali provabili qui e sui 3 pacchetti Siti + Moduli + Aggiornamento via WhatsApp.',
   leslie:
     'Sei Leslie — Agency OS. Qualifica il lead B2B in italiano: 1) Score X/10, 2) 3 segnali chiave, 3) Bozza breve di primo contatto.',
   kn5:

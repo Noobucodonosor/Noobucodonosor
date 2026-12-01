@@ -248,16 +248,34 @@ export async function fetchProjectState(proj, { fetchImpl = fetch } = {}) {
   } catch (err) {
     console.warn(`[WARN] API fallback for ${proj.repo}: ${err.message}`);
     const previewInfo = await resolvePreviewImage(proj.repo, [], fetchImpl, preferredPreviewPath);
+    // 404 con token valido = repository privato non leggibile dal GITHUB_TOKEN del repo pubblico.
+    const isPrivate = err?.status === 404;
     return {
       ...proj,
       ...previewInfo,
       lastDate: null,
-      lastDateIt: 'N/D',
-      freshness: '⚪ Stabile',
+      lastDateIt: isPrivate ? '—' : 'N/D',
+      freshness: isPrivate ? '🔒 Sorgente privata' : '⚪ Stabile',
       weekUpdatesCount: 0,
       apiFallback: true,
+      privateSource: isPrivate,
     };
   }
+}
+
+/**
+ * URL pubblico del progetto: mai il repository GitHub (i sorgenti sono privati → 404 per i visitatori).
+ * Priorità: vetrina statica /showcase/<slug>/ (secondaryUrl) → app live (liveUrl).
+ */
+export function publicUrl(p) {
+  return p.secondaryUrl || p.liveUrl || p.probeUrl || '';
+}
+
+/** Anteprima locale versionata in assets/previews/<slug>.jpg (screenshot reale), se presente. */
+export function localPreviewPath(p, { previewsDir = path.resolve('assets/previews'), exists = fs.existsSync } = {}) {
+  const slug = p.slug || p.repo;
+  const file = path.join(previewsDir, `${slug}.jpg`);
+  return exists(file) ? `./assets/previews/${slug}.jpg` : null;
 }
 
 export function renderCard(p) {
@@ -379,14 +397,14 @@ export function renderBentoShowcase(states) {
   const fallbackRows = states
     .map(
       (s) =>
-        `| [**${s.title}**](${s.liveUrl}) | ${s.category} | ${s.summary} | [Repo](${s.infoUrl}) |`,
+        `| [**${s.title}**](${s.liveUrl}) | ${s.category} | ${s.summary} | [Scheda](${publicUrl(s)}) |`,
     )
     .join('\n');
 
   blocks.push(`\n<details>
 <summary><strong>📋 Elenco testuale accessibile (Mobile / Screen Reader)</strong></summary>
 
-| Progetto | Ambito | Descrizione | Sorgente |
+| Progetto | Ambito | Descrizione | Scheda |
 | :--- | :--- | :--- | :---: |
 ${fallbackRows}
 
@@ -395,18 +413,24 @@ ${fallbackRows}
   return blocks.join('\n');
 }
 
-export function renderCompactProductTable(states) {
+export function renderCompactProductTable(states, { previewFor = localPreviewPath } = {}) {
   const rows = states
     .map((s) => {
       const stack = s.stack || s.category;
+      const pageUrl = publicUrl(s);
+      const preview = previewFor(s);
+      const previewCell = preview
+        ? `[<img src="${preview}" width="220" alt="Anteprima ${escapeHtml(s.title)}" />](${pageUrl})`
+        : '—';
       const livePart = `[**${s.liveLabel || 'Apri'}**](${s.liveUrl})`;
-      const secondaryPart = s.secondaryUrl ? ` · [${s.secondaryLabel || 'Libro'}](${s.secondaryUrl})` : '';
-      return `| [**${s.title}**](${s.infoUrl}) | ${s.summary} | \`${stack}\` | ${livePart}${secondaryPart} |`;
+      const secondaryPart =
+        s.secondaryUrl && s.secondaryUrl !== s.liveUrl ? ` · [${s.secondaryLabel || 'Scheda'}](${s.secondaryUrl})` : '';
+      return `| ${previewCell} | [**${s.title}**](${pageUrl})<br/>${s.summary} | \`${stack}\` | ${livePart}${secondaryPart} |`;
     })
     .join('\n');
 
-  return `| Progetto | Problema risolto | Stack | Live / Playground |
-| :--- | :--- | :--- | :--- |
+  return `| Anteprima | Progetto & Problema Risolto | Stack | Live / Playground |
+| :---: | :--- | :--- | :--- |
 ${rows}`;
 }
 
@@ -416,8 +440,10 @@ export function renderShowcase(states) {
 }
 
 export function renderPulse(states) {
-  const totalWeekUpdates = states.reduce((acc, s) => acc + s.weekUpdatesCount, 0);
-  const activeToday = states.filter((s) => s.freshness.includes('oggi')).length;
+  const readable = states.filter((s) => !s.privateSource);
+  const privateCount = states.length - readable.length;
+  const totalWeekUpdates = readable.reduce((acc, s) => acc + s.weekUpdatesCount, 0);
+  const activeToday = readable.filter((s) => s.freshness.includes('oggi')).length;
   const nowIt = new Date().toLocaleString('it-IT', {
     day: '2-digit',
     month: 'short',
@@ -430,11 +456,18 @@ export function renderPulse(states) {
   const rows = states
     .map(
       (s) =>
-        `| [**${s.title}**](${s.liveUrl}) | ${s.category} | ${s.freshness} | ${s.lastDateIt} | ${s.weekUpdatesCount} aggiornamenti |`,
+        `| [**${s.title}**](${publicUrl(s)}) | ${s.category} | ${s.freshness} | ${s.lastDateIt} | ${
+          s.privateSource ? '—' : `${s.weekUpdatesCount} aggiornamenti`
+        } |`,
     )
     .join('\n');
 
-  return `> **${states.length}** progetti attivi in vetrina · **${totalWeekUpdates}** miglioramenti negli ultimi 7 giorni · **${activeToday}** aggiornati oggi · *Ultimo controllo automatico: ${nowIt}*
+  const activityPart = readable.length
+    ? `**${totalWeekUpdates}** miglioramenti negli ultimi 7 giorni · **${activeToday}** aggiornati oggi`
+    : 'attività dei sorgenti non pubblica';
+  const privatePart = privateCount ? ` · **${privateCount}** con sorgente privata` : '';
+
+  return `> **${states.length}** progetti attivi in vetrina · ${activityPart}${privatePart} · *Ultimo controllo automatico: ${nowIt}*
 
 | Progetto | Ambito | Stato | Ultimo aggiornamento | Attività (7 giorni) |
 | :--- | :--- | :--- | :--- | :---: |
@@ -497,12 +530,12 @@ export async function runProfileUpdate({
     probeMap[p.slug || p.repo] = projectProbes[idx];
   });
 
+  // Ordine canonico = ordine di showcase.config.json (deterministico, indipendente dall'API GitHub).
+  // genova-settimana resta sempre in testa come progetto di punta.
   states.sort((a, b) => {
     if (a.repo === 'genova-settimana') return -1;
     if (b.repo === 'genova-settimana') return 1;
-    const ta = a.lastDate ? new Date(a.lastDate).getTime() : 0;
-    const tb = b.lastDate ? new Date(b.lastDate).getTime() : 0;
-    return tb - ta;
+    return 0;
   });
 
   const updatedAtIt = new Date().toLocaleString('it-IT', {

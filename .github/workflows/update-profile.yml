@@ -33,7 +33,10 @@ jobs:
 
       - name: Update README showcase & live pulse
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # PROFILE_READ_TOKEN (opzionale): fine-grained PAT read-only (Metadata + Contents: read)
+          # sui repo privati in vetrina, per mostrare data e attività nel Pulse. Senza, i repo
+          # privati appaiono come "🔒 Sorgente privata" (nessun dato inventato).
+          GITHUB_TOKEN: ${{ secrets.PROFILE_READ_TOKEN || secrets.GITHUB_TOKEN }}
         run: node .github/scripts/update-profile.mjs
 
       - name: Commit and push if changed
