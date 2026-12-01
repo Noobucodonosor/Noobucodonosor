@@ -837,3 +837,17 @@ body.is-focused-app #locale {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Guardrail accessibilità: rispetta la preferenza di sistema per il movimento
+   ridotto. Mancava del tutto, e il contratto UI del design system la tratta
+   come obbligatoria. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -79,4 +79,20 @@ jobs:
             --concurrency=40 \
             --cpu-boost \
             --timeout=30s \
-            --update-env-vars="NODE_ENV=production,ALLOWED_ORIGINS=https://noobucodonosor.github.io,ALTCHA_ENABLED=1,IP_LIMIT_PER_HOUR=20,DAILY_FREE_CAP=500"
+            --update-env-vars="NODE_ENV=production,ALLOWED_ORIGINS=https://noobucodonosor.github.io,ALTCHA_ENABLED=1,IP_LIMIT_PER_HOUR=20,DAILY_FREE_CAP=500,EXCLUDE_MISTRAL=1"
+
+      # Il deploy e' condizionato alle variabili GCP: senza questo passo il job
+      # risultava VERDE anche quando non distribuiva niente (variabile svuotata
+      # o rinominata). Un fallimento non deve somigliare a un successo.
+      - name: Verify the deploy actually ran
+        if: ${{ github.event_name != 'pull_request' }}
+        run: |
+          if [ -z "${{ vars.GCP_WIF_PROVIDER }}" ] || [ -z "${{ vars.GCP_SERVICE_ACCOUNT }}" ]; then
+            echo "::error title=Deploy non eseguito::GCP_WIF_PROVIDER o GCP_SERVICE_ACCOUNT non sono impostate: build e deploy sono stati saltati. I test sono passati, ma NIENTE e' stato distribuito."
+            exit 1
+          fi
+          if [ -z "${IMAGE:-}" ]; then
+            echo "::error title=Immagine non creata::Gli step di build/deploy non hanno prodotto un'immagine."
+            exit 1
+          fi
+          echo "Deploy eseguito: ${IMAGE}"

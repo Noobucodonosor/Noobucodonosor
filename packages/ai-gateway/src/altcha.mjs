@@ -13,10 +13,25 @@ export class AltchaGate {
       options.enabled !== undefined
         ? Boolean(options.enabled)
         : env.ALTCHA_ENABLED === '1' || env.ALTCHA_ENABLED === 'true';
+    // Con una chiave effimera per processo, una challenge firmata da
+    // un'istanza non supera la verifica su un'altra: in scala-a-zero blocca
+    // utenti legittimi. Non e' un buco di sicurezza, e' un auto-blocco: va
+    // reso visibile invece di generare una chiave in silenzio.
+    this.keySource = (options.hmacKey || env.ALTCHA_HMAC_KEY) ? 'env' : 'ephemeral';
     this.hmacKey =
       options.hmacKey ||
       env.ALTCHA_HMAC_KEY ||
       crypto.randomBytes(32).toString('hex');
+    if (this.enabled && this.keySource === 'ephemeral' && env.NODE_ENV === 'production') {
+      console.warn(
+        JSON.stringify({
+          event: 'altcha_ephemeral_key',
+          level: 'warn',
+          message:
+            'ALTCHA_HMAC_KEY non impostata: la chiave e\u0027 effimera per processo e le challenge falliranno su istanze diverse.',
+        }),
+      );
+    }
     this.maxNumber = Number(options.maxNumber ?? env.ALTCHA_MAX_NUMBER ?? 50_000);
     this.ttlMs = Number(options.ttlMs ?? env.ALTCHA_TTL_MS ?? 5 * 60 * 1000);
     this.maxSeenChallenges = options.maxSeenChallenges ?? 2000;
