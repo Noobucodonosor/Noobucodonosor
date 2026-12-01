@@ -225,8 +225,25 @@
         "secondaryUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/scooterlab/",
         "secondaryLabel": "Scheda Live",
         "probeUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/scooterlab/",
-        "infoUrl": "https://github.com/Noobucodonosor/scooterlab",
+        "infoUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/scooterlab/",
         "summary": "Kit hardware/software personale (non affiliato a UTSA ScooterLab) con ESP32-S3, Smart IMU, GNSS .slab e Smart Garage Web App Officina."
+      },
+      {
+        "repo": "amp",
+        "slug": "amp",
+        "title": "AMP & Parco di Portofino",
+        "category": "Territorio & Knowledge Graph",
+        "stack": "Python · SQLite FTS5 · GPU RAG · Hub Pages",
+        "embedPolicy": "link-only",
+        "metricValue": 1,
+        "metricSuffix": " portale",
+        "metricSub": "AMP + Parco Portofino",
+        "accent": "#0f766e",
+        "liveUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/amp/",
+        "probeUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/amp/",
+        "liveLabel": "Apri Live",
+        "infoUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/amp/",
+        "summary": "Acquisizione multi-sorgente (deep-harvest), OCR, GPU RAG e mappa interattiva su atti, specie e sentieri di Portofino."
       }
     ]
   }
