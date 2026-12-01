@@ -1,0 +1,74 @@
+{
+  "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+  "photos": [
+    {
+      "file": "photo-f170002288-1280.jpg",
+      "files": [
+        "photo-f170002288-500.jpg",
+        "photo-f170002288-960.jpg",
+        "photo-f170002288-1280.jpg"
+      ],
+      "id": "f170002288",
+      "alt": "Panorama dal sentiero da San Fruttuoso a Portofino (verso San Fruttuoso)",
+      "by": "Clbianco",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Panorama_dal_sentiero_da_San_Fruttuoso_a_Portofino_(verso_San_Fruttuoso).jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "file": "photo-f170002303-500.jpg",
+      "files": [
+        "photo-f170002303-500.jpg"
+      ],
+      "id": "f170002303",
+      "alt": "Sentiero tra Batterie e San Fruttuoso nella zona della Cala dell'oro",
+      "by": "Clbianco",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sentiero_tra_Batterie_e_San_Fruttuoso_nella_zona_della_Cala_dell%27oro.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "file": "photo-f169998530-960.jpg",
+      "files": [
+        "photo-f169998530-500.jpg",
+        "photo-f169998530-960.jpg"
+      ],
+      "id": "f169998530",
+      "alt": "Costa del Termine vista dal mare 1",
+      "by": "Clbianco",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Costa_del_Termine_vista_dal_mare_1.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "file": "photo-f170006350-960.jpg",
+      "files": [
+        "photo-f170006350-500.jpg",
+        "photo-f170006350-960.jpg"
+      ],
+      "id": "f170006350",
+      "alt": "Fondale nella baia di San Fruttuoso",
+      "by": "Clbianco",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Fondale_nella_baia_di_San_Fruttuoso.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "file": "photo-f23016318-500.jpg",
+      "files": [
+        "photo-f23016318-500.jpg"
+      ],
+      "id": "f23016318",
+      "alt": "Portofino port 1",
+      "by": "Andrzej Otrębski",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Portofino_port_1.jpg",
+      "source": "Wikimedia Commons"
+    }
+  ]
+}

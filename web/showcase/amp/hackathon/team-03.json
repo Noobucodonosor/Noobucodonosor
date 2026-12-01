@@ -1,0 +1,26 @@
+{
+  "team_id": "03",
+  "team_name": "Squadra 03 · Sentieri & Sicurezza CAI",
+  "app_title": "Rete Sentieri, Allerte Ordinanze & Ricalcolo Percorsi",
+  "target_users": "Escursionisti, Guide CAI, Trail Runner",
+  "challenge_track": "Terra, Sicurezza Escursionistica & Cartografia GPS",
+  "tagline": "Pianificatore sui 560 sentieri e 837 segmenti GPS del Promontorio con rilevamento ordinanze attive, ricalcolo automatico di 2 alternative aperte ed esportazione GeoJSON.",
+  "url": "hackathon/team-03.html",
+  "api_endpoint": "api/team/03",
+  "verified_metrics": [
+    {"label": "Sentieri catalogati (aperti / chiusi)", "value": "560 (552 / 8)"},
+    {"label": "Segmenti GPS reali mappati", "value": "837 (445,2 km)"},
+    {"label": "Alternative aperte per ogni chiusura", "value": "2 itinerari sicuri"}
+  ],
+  "key_features": [
+    "Filtro combinato per valico di partenza (San Rocco, Camogli, Portofino, Santa Margherita, Ruta, Nozarego, San Fruttuoso), difficoltà CAI, km massimi e ricerca FTS5",
+    "Cartografia Leaflet interattiva con distinzione cromatica tra 828 segmenti aperti (verde continuo) e 9 tratti interdetti da ordinanza (ambra tratteggiato) più 763 POI",
+    "Ricalcolo automatico di 2 itinerari aperti equivalenti per ciascuno degli 8 percorsi chiusi (Passo del Bacio / Batterie e Passeggiata dei Baci a Niasca)",
+    "Generatore scaricabile .geojson RFC 7946 per ciascun itinerario selezionato e consultazione diretta delle determine di manutenzione dell'Ente Parco"
+  ],
+  "official_sources": [
+    "Ente Parco di Portofino — Albo Pretorio, Determine Manutenzione Sentieri e Nulla Osta L.R. 12/1995",
+    "Ordinanze comunali di chiusura tratti sentieristici (Comune di Camogli — Passo del Bacio / Batterie; Comune di Portofino Ord. n. 44 — Niasca)",
+    "Rete escursionistica georeferenziata del Promontorio di Portofino (560 itinerari e 837 tracciati GPS)"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "team_id": "07",
+  "team_name": "Squadra 07 · Presidio Idrogeologico & Rurale",
+  "app_title": "Presidio Versanti, Muri a Secco & Fauna",
+  "target_users": "Comuni del Promontorio, Protezione Civile, Agricoltori e Squadre AIB",
+  "challenge_track": "Terra, Sicurezza Versanti, Terrazzamenti L.R. 12/1995 & Fauna",
+  "tagline": "Monitor territoriale che incrocia i sentieri interdetti da ordinanza comunale, le pratiche paesaggistiche sui muri a secco e gli affidamenti pubblici per disgaggi, regimazione rii, antincendio boschivo e gestione cinghiali.",
+  "url": "hackathon/team-07.html",
+  "api_endpoint": "api/team/07",
+  "verified_metrics": [
+    {
+      "label": "Sentieri e sviluppo GPS con ordinanza attiva",
+      "value": "8 itinerari (9 tratti GPS · 12,84 km)"
+    },
+    {
+      "label": "Atti, ordinanze e Nulla Osta sui 5 rischi",
+      "value": "365 atti verificati + 108 affidamenti"
+    },
+    {
+      "label": "Volume accordi e lavori rilevati",
+      "value": "2.177.915,82 € verificati"
+    }
+  ],
+  "key_features": [
+    "Quadro sinottico live sui 5 fattori di rischio (frane/versanti, muri a secco, rii/alluvioni, cinghiali/PSA, incendi AIB) con decontaminazione anti-falsi-positivi FTS5",
+    "Cartografia Leaflet dei 9 segmenti GPS interdetti (Batterie – Passo del Bacio a Camogli e Passeggiata dei Baci – Niasca a Portofino) con capisaldi e sorgenti in quota",
+    "Tabella unificata Ordinanze + Nulla Osta L.R. 12/1995 + Lavori affidati (CIG) filtrabile per Comune, anno e parola chiave con link ai PDF ufficiali"
+  ],
+  "official_sources": [
+    "Albo Pretorio e Nulla Osta L.R. 12/1995 Ente Parco di Portofino (365 atti e 108 determine/contratti)",
+    "Ordinanze Sindacali Comuni di Camogli e Portofino (n. 44 dal 23/11/2026) e grafo GPS PortofinoTrek / OpenStreetMap"
+  ]
+}

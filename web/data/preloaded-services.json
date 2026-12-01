@@ -61,7 +61,7 @@
       "category": "Portale Territoriale",
       "accessType": "live",
       "badge": "Live su GitHub Pages",
-      "liveUrl": "https://noobucodonosor.github.io/genova-settimana/",
+      "liveUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/genova-settimana/",
       "repoUrl": "https://github.com/Noobucodonosor/genova-settimana",
       "previewUrl": "https://raw.githubusercontent.com/Noobucodonosor/genova-settimana/main/docs/preview/social-preview.png",
       "summary": "Guida digitale su 67 comuni per scoprire eventi della settimana, quasi 5.000 attività commerciali locali, itinerari e storia delle vie cittadine.",
@@ -75,7 +75,7 @@
       "category": "Automazione Commerciale B2B",
       "accessType": "playground",
       "badge": "Playground AI Prescaricato",
-      "liveUrl": "https://noobucodonosor.github.io/leslie-agency-os/",
+      "liveUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/leslie/",
       "repoUrl": "https://github.com/Noobucodonosor/leslie-agency-os",
       "previewUrl": "https://raw.githubusercontent.com/Noobucodonosor/leslie-agency-os/main/docs/preview/social-preview.png",
       "summary": "Scouting B2B autonomo, qualificazione lead AI con scoring 0–10 e CRM operativo per nautica, ospitalità ed esperienze premium.",
@@ -89,7 +89,7 @@
       "category": "AI & Gestione Conoscenza",
       "accessType": "playground",
       "badge": "Playground AI Prescaricato",
-      "liveUrl": "https://noobucodonosor.github.io/kn5/",
+      "liveUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/kn5/",
       "repoUrl": "https://github.com/Noobucodonosor/kn5",
       "previewUrl": "https://raw.githubusercontent.com/Noobucodonosor/kn5/main/docs/preview/social-preview.png",
       "summary": "Trasforma video YouTube e post Instagram in schede Markdown Obsidian con frontmatter YAML, trascrizione, OCR e sentinella di budget API.",
@@ -103,7 +103,7 @@
       "category": "Ricerca & Editoria Digitale",
       "accessType": "playground",
       "badge": "Playground AI Prescaricato",
-      "liveUrl": "https://noobucodonosor.github.io/resuscipack/",
+      "liveUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/resuscipack/",
       "repoUrl": "https://github.com/Noobucodonosor/resuscipack",
       "previewUrl": "https://raw.githubusercontent.com/Noobucodonosor/resuscipack/main/docs/preview/social-preview.png",
       "summary": "Motore di ricerca full-text (SQLite FTS5) e atlante disciplinare su oltre 1.370 volumi tecnici con tracciabilità delle fonti e ponti concettuali.",
@@ -117,7 +117,7 @@
       "category": "Dispositivi Connessi (IoT)",
       "accessType": "playground",
       "badge": "Playground AI Prescaricato",
-      "liveUrl": "https://noobucodonosor.github.io/scooterlab/",
+      "liveUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/scooterlab/",
       "repoUrl": "https://github.com/Noobucodonosor/scooterlab",
       "previewUrl": "https://raw.githubusercontent.com/Noobucodonosor/scooterlab/main/docs/preview/social-preview.png",
       "summary": "Telemetria veicolare non invasiva (ESP32-S3 + Smart IMU + GNSS u-blox M10) per SYM Symphony ST 200i con formato binario .slab e Smart Garage Web App.",
@@ -131,7 +131,7 @@
       "category": "Market Tracker & Dati",
       "accessType": "live",
       "badge": "Live su GitHub Pages",
-      "liveUrl": "https://noobucodonosor.github.io/v.i.n.o./",
+      "liveUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/vino/",
       "repoUrl": "https://github.com/Noobucodonosor/v.i.n.o.",
       "previewUrl": "",
       "summary": "Comparatore e market tracker Git-backed in Astro + TypeScript + Zod per individuare le migliori annate di smartphone New Old Stock.",
@@ -235,7 +235,7 @@
     "resuscipack": {
       "label": "resuscipack",
       "subtitle": "Vista Libro (20 capitoli) & Ponti Epistemici su fonti Open-Access verificate (zero copyright)",
-      "bookViewUrl": "https://noobucodonosor.github.io/resuscipack/",
+      "bookViewUrl": "https://noobucodonosor.github.io/Noobucodonosor/showcase/resuscipack/",
       "defaultAction": "Sintetizza i concetti collegati alla query citando esclusivamente gli ID [OA-..] presenti nelle fonti selezionate e proponi un ponte trasversale ('Libro Sbagliato').",
       "items": [
         {
@@ -280,7 +280,7 @@
           "authors": "Scheda Curricolare Open (Unità P0.8)",
           "discipline": "Logica & Metodo Analitico",
           "license": "Open Educational Resource",
-          "url": "https://noobucodonosor.github.io/resuscipack/",
+          "url": "https://noobucodonosor.github.io/Noobucodonosor/showcase/resuscipack/",
           "excerpt": "Formalizzazione di proposizioni, tavole di verità, dimostrazione per assurdo e stime quantitative rapide per verificare ordini di grandezza prima di scrivere codice."
         }
       ]

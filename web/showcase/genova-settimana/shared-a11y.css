@@ -1,0 +1,118 @@
+/* Genova Civica — Shared WCAG 2.2 AA & Mobile UX Anti-Slop Layer */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+body {
+  overflow-wrap: break-word;
+}
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+p {
+  max-width: 70ch;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary, var(--accent, #0f4c81)) !important;
+  outline-offset: 2px;
+}
+
+/* Accessible native checkbox: >=28x28px desktop, >=44x44px mobile */
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-grid;
+  place-content: center;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+input[type="checkbox"]::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 1.75px solid #5a6472;
+  border-radius: 5px;
+  background-color: #ffffff;
+  display: grid;
+  place-content: center;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+input[type="checkbox"]:checked::before {
+  background-color: var(--primary, var(--accent, #0f4c81));
+  border-color: var(--primary, var(--accent, #0f4c81));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E");
+  background-size: 14px 14px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    appearance: auto;
+  }
+}
+
+/* WCAG 2.2 SC 2.5.8 target minimum (>=24x24px desktop) */
+:where(button, select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), [role="button"], .gc-link, .gc-brand, a[class]) {
+  min-height: 28px;
+  min-width: 24px;
+}
+:where(.gc-link, .gc-brand, a[class]:not(.block)) {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Mobile & coarse pointers: >=44x44px touch targets & >=16px inputs (prevents iOS auto-zoom) */
+@media (max-width: 768px), (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 16px) !important;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    min-height: 44px;
+  }
+  button,
+  select,
+  [role="button"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  .gc-link,
+  .gc-brand,
+  a[class] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  input[type="checkbox"] {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

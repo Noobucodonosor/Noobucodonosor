@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="it" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-kind" content="other">
+  <title>Squadra 04 · Osservatorio Pratiche Paesaggistiche L.R. 12/1995 &amp; Precedenti OCR — Portofino Mare e Terra</title>
+  <meta name="description" content="Ricerca giurisprudenziale e tecnica sugli 881 Nulla Osta L.R. 12/1995 e sui 586 PDF scansionati sbloccati via OCR (4.070 pagine) nei Comuni di Portofino, Camogli e Santa Margherita Ligure.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..600&display=swap">
+
+  <link rel="stylesheet" href="../assets/system.css">
+  <link rel="stylesheet" href="../assets/layout/layout.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./shell.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="skip-link" href="#main">Salta al contenuto</a>
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Portofino Mare e Terra</a>
+    <ul class="nav__links">
+      <li class="nav__item"><a class="nav__link" href="../hackathon.html">Padiglione Hackathon</a></li>
+      <li class="nav__item"><a class="nav__link" href="#ricerca" aria-current="page">Precedenti</a></li>
+      <li class="nav__item"><a class="nav__link" href="#distribuzione">Comuni e Anni</a></li>
+      <li class="nav__item"><a class="nav__link" href="#guida-istanza">Guida L.R. 12/1995</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#ricerca">Cerca precedenti</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO STRUMENTO SQUADRA 04 -->
+  <section class="section tool-hero ground-base" id="top">
+    <div class="wrap stack-6">
+      <nav class="team-crumb" aria-label="Percorso di navigazione">
+        <a href="../index.html">Portale Principale</a>
+        <span aria-hidden="true">/</span>
+        <a href="../hackathon.html">Padiglione Hackathon</a>
+        <span aria-hidden="true">/</span>
+        <span>Squadra 04 · Pratiche Paesaggistiche &amp; OCR</span>
+      </nav>
+
+      <div class="section-head--split">
+        <div class="stack-4">
+          <p class="t-label muted">Squadra 04 · Utenti: Architetti, Geometri, Residenti, Legali</p>
+          <h1>Osservatorio Pratiche Paesaggistiche L.R. 12/1995 e Precedenti OCR</h1>
+          <p class="t-lead measure">Consultazione immediata dei precedenti istruttori sugli 881 Nulla Osta di conformità al Piano del Parco e sui 586 provvedimenti PDF scansionati resi ricercabili tramite OCR nei Comuni di Portofino, Santa Margherita Ligure e Camogli.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#ricerca">Avvia ricerca tecnica</a>
+          <a class="btn btn--secondary" href="#guida-istanza">Documenti istanza</a>
+        </div>
+      </div>
+
+      <dl id="hero-stats" class="stats civic-stats">
+        <div>
+          <dt class="t-small muted">Nulla Osta L.R. 12/1995</dt>
+          <dd id="stat-lr12" class="t-stat tabular">881</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">PDF scansionati sbloccati OCR</dt>
+          <dd id="stat-ocr-pdfs" class="t-stat tabular">586</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Pagine OCR indicizzate FTS5</dt>
+          <dd id="stat-ocr-pages" class="t-stat tabular">4.070</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Quota PDF sbloccati su 4.132</dt>
+          <dd id="stat-ocr-share" class="t-stat tabular">14,2%</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- SEZIONE 1: MOTORE DI RICERCA PRECEDENTI E TABELLA ATTI -->
+  <section class="section civic-section ground-surface" id="ricerca" aria-labelledby="h-ricerca">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="h-ricerca">Ricerca precedenti edilizi e forestali <span class="muted">su 1.725 pratiche autorizzative e scansioni OCR</span></h2>
+        <p class="t-lead measure">Seleziona la categoria d'opera, il Comune del Parco, l'anno o filtra esclusivamente i fascicoli storici recuperati da scansione ottica (OCR) per verificare orientamenti istruttori e prescrizioni.</p>
+      </div>
+
+      <div id="work-type-chips" class="preset-bar" role="group" aria-label="Scelta rapida tipologia di intervento">
+        <button type="button" class="chip-btn" data-wt="all" aria-pressed="true">Tutti gli interventi (881 L.R. 12)</button>
+      </div>
+
+      <form id="precedents-form" class="filter-grid" role="search">
+        <label class="field filter-grid__wide" for="f-work-type">
+          <span>Tipologia di intervento edilizio o forestale</span>
+          <select id="f-work-type" name="work_type">
+            <option value="all">Tutti gli interventi edilizi, paesaggistici e forestali</option>
+            <option value="copertura_tetto">Coperture, tetti in ardesia, solai, abbaini e terrazzi</option>
+            <option value="facciata_infissi">Facciate, prospetti, infissi, persiane e modifiche esterne</option>
+            <option value="muro_secco_terrazzamenti">Muri a secco, fasce olivate, terrazzamenti e consolidamento versanti</option>
+            <option value="taglio_alberi_bosco">Taglio alberi, potature, gestione boschiva e castagneti</option>
+            <option value="piscina_pergolato">Piscine pertinenziali, pergolati, verande, dehors e attrezzature balneari</option>
+            <option value="sanatoria_accertamento">Sanatorie edilizie, accertamenti di compatibilità e varianti postume</option>
+            <option value="sentieri_infrastrutture">Sentieri, mulattiere, sottoservizi, reti idriche/elettriche e approdi</option>
+          </select>
+        </label>
+
+        <label class="field" for="f-municipality">
+          <span>Comune del Parco</span>
+          <select id="f-municipality" name="municipality">
+            <option value="all">Tutti i Comuni del Parco</option>
+            <option value="Portofino">Portofino</option>
+            <option value="Santa Margherita Ligure">Santa Margherita Ligure (incl. Paraggi)</option>
+            <option value="Camogli">Camogli (incl. San Fruttuoso)</option>
+          </select>
+        </label>
+
+        <label class="field" for="f-year">
+          <span>Anno provvedimento</span>
+          <select id="f-year" name="year">
+            <option value="0">Tutti gli anni (2019–2026)</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+          </select>
+        </label>
+
+        <label class="field filter-grid__wide" for="f-q">
+          <span>Termini tecnici, via, località o numero pratica</span>
+          <input id="f-q" name="q" type="search" placeholder="Es. ardesia, persiane, San Rocco, Paraggi, Olivetta, mappale, pino">
+        </label>
+
+        <label class="field" for="f-ocr">
+          <span>Fonte documentale e OCR</span>
+          <select id="f-ocr" name="ocr_only">
+            <option value="0">Nulla Osta e PDF OCR (completo)</option>
+            <option value="1">Solo PDF scansionati sbloccati OCR (586)</option>
+          </select>
+        </label>
+
+        <div class="filter-grid__actions">
+          <button type="submit" class="btn btn--primary">Filtra pratiche</button>
+          <button type="button" id="btn-reset" class="btn btn--secondary">Azzera</button>
+        </div>
+      </form>
+
+      <div id="norm-verdict" class="verdict-banner" data-state="allowed" role="region" aria-label="Inquadramento normativo selezione attiva">
+        <p class="t-label muted" id="verdict-norm">Art. 21 L.R. Liguria 12/1995 · Piano del Parco di Portofino · D.Lgs. 42/2004</p>
+        <p class="subhead" id="verdict-title">Tutti gli interventi edilizi, paesaggistici e forestali</p>
+        <p class="t-small" id="verdict-note">Ogni trasformazione edilizia, sistemazione esterna o taglio arboreo entro i confini del Parco richiede il preventivo Nulla Osta di conformità al Piano del Parco prima dell'avvio lavori.</p>
+      </div>
+
+      <div class="table-region stack-4">
+        <div class="table-bar">
+          <p id="results-status" class="t-small muted" role="status" aria-live="polite">Caricamento pratiche ufficiali dal database SQLite...</p>
+          <p id="fts-query-badge" class="t-label muted mono"></p>
+        </div>
+
+        <table class="civic-table">
+          <caption class="sr-only">Elenco dei provvedimenti paesaggistici, Nulla Osta L.R. 12/1995 e atti OCR pertinenti</caption>
+          <thead>
+            <tr>
+              <th scope="col">Estremi atto</th>
+              <th scope="col">Comune e anno</th>
+              <th scope="col">Oggetto ed estratto istruttorio</th>
+              <th scope="col">Origine / OCR</th>
+              <th scope="col">Consultazione</th>
+            </tr>
+          </thead>
+          <tbody id="practices-tbody">
+            <tr>
+              <th scope="row">Ricerca in avvio</th>
+              <td colspan="4">Interrogazione in tempo reale dell'indice FTS5 su 8.309 atti...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 2: DISTRIBUZIONE PER COMUNE, ANNO E STATISTICHE OCR -->
+  <section class="section civic-section ground-base" id="distribuzione" aria-labelledby="h-dist">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="h-dist">Distribuzione degli 881 Nulla Osta e recupero OCR <span class="muted">per Comune (Portofino, Santa Margherita, Camogli) e Anno (2019–2026)</span></h2>
+        <p class="t-lead measure">Confronto quantitativo verificato sul registro determine dell'Ente Parco e sul patrimonio di 586 documenti PDF immagine sottoposti a riconoscimento ottico dei caratteri (4.070 pagine).</p>
+      </div>
+
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <h3 class="subhead">Distribuzione territoriale per Comune e frazioni storiche</h3>
+          <p class="t-small muted">Seleziona un Comune per filtrare direttamente la tabella dei precedenti sopra.</p>
+          <ul id="mun-bars" class="rows"></ul>
+        </div>
+
+        <div class="span-6 stack-4">
+          <h3 class="subhead">Serie storica annuale Nulla Osta L.R. 12/1995 (2019–2026)</h3>
+          <p class="t-small muted">Andamento annuo delle pratiche autorizzative rilasciate dal Servizio Tecnico del Parco.</p>
+          <ul id="year-bars" class="rows"></ul>
+        </div>
+      </div>
+
+      <div class="stack-4">
+        <h3 class="subhead">Dettaglio patrimonio documentale sbloccato tramite OCR per Ente</h3>
+        <ul id="ocr-ente-rows" class="rows"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 3: GUIDA RAPIDA DOCUMENTAZIONE ISTANZA L.R. 12/1995 -->
+  <section class="section civic-section ground-surface" id="guida-istanza" aria-labelledby="h-guida">
+    <div class="wrap stack-6">
+      <div class="section-head--split">
+        <div class="stack-2">
+          <h2 id="h-guida">Guida rapida ai documenti richiesti <span class="muted">per istanza di Nulla Osta L.R. 12/1995</span></h2>
+          <p class="t-lead measure">Promemoria operativo degli elaborati minimi da allegare allo Sportello Unico (SUE/SUAP) per evitare preavvisi di rigetto o sospensioni istruttorie da parte dell'Ente Parco di Portofino.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--secondary" href="#ricerca">Verifica casi analoghi</a>
+        </div>
+      </div>
+
+      <div id="guide-focus-banner" class="verdict-banner" data-state="caution">
+        <p class="t-label muted">Nota tecnica specifica per la categoria attiva</p>
+        <p id="guide-focus-title" class="subhead">Prescrizioni istruttorie ricorrenti</p>
+        <p id="guide-focus-text" class="t-small">Seleziona una tipologia d'intervento nel motore di ricerca per visualizzare le prescrizioni puntuali su materiali, stratigrafie, perizie fitostatiche o verifiche geologiche.</p>
+      </div>
+
+      <ul id="guide-docs-list" class="rows"></ul>
+
+      <nav class="team-pager" aria-label="Navigazione tra applicazioni Hackathon">
+        <a class="btn btn--secondary" href="../hackathon.html">Torna al Padiglione Hackathon (8 Squadre)</a>
+        <div class="btn-row">
+          <a class="btn btn--secondary" href="../api/team/04" target="_blank" rel="noopener noreferrer">API JSON Squadra 04</a>
+          <a class="btn btn--primary" href="../index.html">Portale Principale Mare e Terra</a>
+        </div>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<!-- DIALOG LETTURA INTEGRALE ESTRATTO NULLA OSTA / OCR -->
+<dialog id="detail-dialog" closedby="any" aria-labelledby="dialog-title">
+  <div class="dialog-head">
+    <div class="stack-2">
+      <p id="dialog-meta" class="t-label muted"></p>
+      <h2 id="dialog-title" class="t-h3">Dettaglio provvedimento</h2>
+    </div>
+    <button type="button" id="dialog-close" class="btn btn--secondary btn--sm" aria-label="Chiudi finestra">Chiudi</button>
+  </div>
+  <div class="stack-4">
+    <p id="dialog-submeta" class="t-small ink tabular"></p>
+    <div id="dialog-excerpt" class="dialog-excerpt"></div>
+    <div class="btn-row">
+      <a id="dialog-url" class="btn btn--primary" href="../hackathon.html" target="_blank" rel="noopener noreferrer">Apri atto originale sul portale dell'Ente</a>
+      <button type="button" id="dialog-close-bottom" class="btn btn--secondary">Chiudi scheda</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="footer closing footer--dark ground-inverse">
+  <div class="wrap">
+    <div class="closing__cta close--type cta-type">
+      <h2>Consulta le altre applicazioni civiche o verifica i dati grezzi del Promontorio.</h2>
+      <a class="btn btn--primary btn--xl" href="../hackathon.html">Esplora tutte le 8 squadre dell'Hackathon</a>
+    </div>
+
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Portofino Mare e Terra</a>
+          <p class="footer__lede">Squadra 04 · Osservatorio Pratiche Paesaggistiche L.R. 12/1995 e Precedenti OCR su atti pubblici ufficiali.</p>
+        </div>
+        <div class="footer__col span-3 start-7">
+          <h3>Navigazione Squadra 04</h3>
+          <ul>
+            <li><a href="#ricerca">Ricerca Precedenti</a></li>
+            <li><a href="#distribuzione">Distribuzione Comuni e Anni</a></li>
+            <li><a href="#guida-istanza">Guida Istanza L.R. 12/1995</a></li>
+            <li><a href="./team-04.json">Manifesto JSON Squadra 04</a></li>
+          </ul>
+        </div>
+        <div class="footer__col span-4">
+          <h3>Fonti Ufficiali Verificate</h3>
+          <ul>
+            <li><a href="https://www.parcoportofino.it" target="_blank" rel="noopener noreferrer">Ente Parco di Portofino — Albo Pretorio e Determine</a></li>
+            <li><a href="https://www.portofinoamp.it" target="_blank" rel="noopener noreferrer">Consorzio di Gestione AMP Portofino — Amministrazione Trasparente</a></li>
+            <li><a href="../hackathon.html">Classifica Giuria e Benchmark 25 Quesiti</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <span>© 2026 Portofino Mare e Terra · Squadra 04 · Zero mockup, 100% atti pubblici reali</span>
+        <a href="../credits.html">Crediti e fonti dati</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="./team-04.js"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="it" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-kind" content="other">
+  <title>Pianificatore Immersioni e Regole REO Subacquea — Squadra 02 · Portofino Mare e Terra</title>
+  <meta name="description" content="Console operativa per Centri Diving, subacquei individuali e apneisti sui 65 siti e gavitelli dell'Area Marina Protetta di Portofino: regole REO D.M. 01/07/2008, fascia interdetta 150 m Punta Cannette – Scogli Grossi, biodiversità nel raggio di 300 m e tariffe ufficiali.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..600&display=swap">
+
+  <link rel="stylesheet" href="../assets/system.css">
+  <link rel="stylesheet" href="../assets/layout/layout.css">
+  <link rel="stylesheet" href="../vendor/leaflet.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./shell.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="skip-link" href="#main">Salta al contenuto</a>
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Portofino Mare e Terra</a>
+    <ul class="nav__links">
+      <li class="nav__item"><a class="nav__link" href="../hackathon.html">Padiglione Hackathon</a></li>
+      <li class="nav__item"><a class="nav__link" href="#console" aria-current="page">Briefing Sub</a></li>
+      <li class="nav__item"><a class="nav__link" href="#catalogo">65 Siti e Gavitelli</a></li>
+      <li class="nav__item"><a class="nav__link" href="#atti">Disciplinare e Diving</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#console">Pianifica immersione</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- SCREEN 1: TOOL HERO -->
+  <section class="section tool-hero ground-base" id="top">
+    <div class="wrap stack-6">
+      <nav class="team-crumb" aria-label="Percorso di navigazione">
+        <a href="../index.html">Portofino Mare e Terra</a>
+        <span aria-hidden="true">/</span>
+        <a href="../hackathon.html">Padiglione Hackathon</a>
+        <span aria-hidden="true">/</span>
+        <span>Squadra 02 · Subacquea e Gavitelli</span>
+      </nav>
+
+      <div class="grid grid--top">
+        <div class="span-7 stack-5">
+          <p class="t-small muted"><strong>D.M. 26/04/1999 · REO D.M. 01/07/2008 (Artt. 12–15)</strong> · Centri Diving, Sub Individuali, Apnea</p>
+          <h1>Pianificatore immersioni sui 65 siti e gavitelli dell'AMP Portofino</h1>
+          <p class="t-lead measure">Verifica in tempo reale se un'immersione è libera, soggetta ad autorizzazione o vietata per il tuo profilo subacqueo, inclusa la fascia interdetta di 150 metri tra Punta Cannette e Scogli Grossi, l'eccezione del Cristo degli Abissi, le specie osservate entro 300 metri e i corrispettivi ufficiali.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#console">Apri briefing e mappa</a>
+            <a class="btn btn--secondary" href="#atti">Tariffe e 14 Diving autorizzati</a>
+          </div>
+        </div>
+        <div class="span-5 start-8">
+          <figure class="pl-photo" style="--pl-r: 1.5">
+            <img src="../assets/img/photo-f170006350-960.jpg" srcset="../assets/img/photo-f170006350-500.jpg 500w, ../assets/img/photo-f170006350-960.jpg 960w" sizes="(min-width: 1024px) 40vw, 100vw" width="960" height="636" alt="Fondale marino costiero nella baia di San Fruttuoso nell'Area Marina Protetta di Portofino" fetchpriority="high" decoding="async">
+          </figure>
+        </div>
+      </div>
+
+      <dl class="stats civic-stats" aria-label="Metriche ufficiali subacquea AMP Portofino">
+        <div>
+          <dt class="t-small muted">Punti georeferenziati in DB</dt>
+          <dd id="stat-total-sites" class="t-stat tabular">65</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Gavitelli sub e boe perimetrali</dt>
+          <dd id="stat-buoys" class="t-stat tabular">25 + 5</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Osservazioni biologiche (65 celle)</dt>
+          <dd id="stat-obs" class="t-stat tabular">9.411</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Centri Diving autorizzati</dt>
+          <dd id="stat-centers" class="t-stat tabular">14</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: INTERACTIVE CONSOLE, MAP & DIVE BRIEFING -->
+  <section class="section civic-section ground-surface" id="console" aria-labelledby="h-console">
+    <div class="wrap stack-6">
+      <div class="section-head--split">
+        <div>
+          <h2 id="h-console">Console operativa e briefing di immersione <span class="muted">REO D.M. 01/07/2008</span></h2>
+          <p class="t-lead measure">Imposta il tuo profilo subacqueo, filtra per zona o settore costiero, oppure clicca qualsiasi punto in mare sulla cartografia per controllare gavitelli, limiti dei 50 metri e divieti sottofalesia.</p>
+        </div>
+      </div>
+
+      <form id="dive-filter-form" class="filter-grid" role="search">
+        <label class="field" for="sel-profile">
+          <span>Profilo subacqueo</span>
+          <select id="sel-profile" name="profile">
+            <option value="diving_autorizzato">Centro Diving autorizzato AMP</option>
+            <option value="individuale_residente">Sub individuale residente (3 Comuni)</option>
+            <option value="individuale_ospite">Sub individuale non residente (ospite)</option>
+            <option value="snorkeling_notturna">Apnea / Snorkeling e Notturna</option>
+          </select>
+        </label>
+
+        <label class="field" for="sel-zone">
+          <span>Zona D.M. 26/04/1999</span>
+          <select id="sel-zone" name="zone">
+            <option value="all">Tutte le Zone (A, B, C)</option>
+            <option value="B">Zona B — Riserva Generale (Gavitelli)</option>
+            <option value="C">Zona C — Riserva Parziale (Levante e Ponente)</option>
+            <option value="A">Zona A e Tutela Integrale</option>
+          </select>
+        </label>
+
+        <label class="field" for="sel-borgo">
+          <span>Borgo o settore costiero</span>
+          <select id="sel-borgo" name="borgo">
+            <option value="all">Tutto il Promontorio (65)</option>
+            <option value="San Fruttuoso">San Fruttuoso e Cala dell'Oro</option>
+            <option value="Portofino">Portofino, Paraggi e S. Margherita</option>
+            <option value="Camogli">Camogli e Punta Chiappa</option>
+          </select>
+        </label>
+
+        <label class="field" for="inp-q">
+          <span>Cerca sito, specie o relitto</span>
+          <input id="inp-q" name="q" type="search" autocomplete="off" placeholder="Es. Isuela, Mohawk, Cristo, cernia, corallo">
+        </label>
+      </form>
+
+      <div class="preset-bar" role="group" aria-label="Scenari operativi e casi critici REO">
+        <button type="button" class="chip-btn" data-preset="isuela" aria-pressed="true">Secca dell'Isuela (Zona B)</button>
+        <button type="button" class="chip-btn" data-preset="cristo_privato" aria-pressed="false">Cristo degli Abissi · Sub privato (Escluso Art. 13)</button>
+        <button type="button" class="chip-btn" data-preset="ban_150m" aria-pressed="false">Fascia 150 m Punta Cannette – Scogli Grossi (Vietata)</button>
+        <button type="button" class="chip-btn" data-preset="cala_oro" aria-pressed="false">Cala dell'Oro · Zona A (Riserva Integrale)</button>
+        <button type="button" class="chip-btn" data-preset="paraggi_c" aria-pressed="false">Paraggi · Zona C Diurna libera</button>
+        <button type="button" class="chip-btn" data-preset="notturna" aria-pressed="false">Regime Notturna e Apnea</button>
+      </div>
+
+      <div id="profile-rule-strip" class="ordinance-note" role="status">
+        Caricamento disciplina profilo subacqueo dal Regolamento di Esecuzione e Organizzazione...
+      </div>
+
+      <div class="grid grid--top">
+        <!-- LEFT COLUMN: LEAFLET CARTOGRAPHY -->
+        <div class="span-7 stack-4">
+          <div class="map-toolbar">
+            <p class="t-small muted" id="map-status-line">Clicca un gavitello o uno specchio acqueo (es. fascia rossa a Camogli) per il test normativo istantaneo.</p>
+            <button type="button" id="btn-fit-amp" class="btn btn--secondary btn--sm">Inquadra intera AMP</button>
+          </div>
+
+          <div id="dive-map" class="tool-map" role="application" aria-label="Mappa interattiva dei 65 siti subacquei e della fascia interdetta 150m"></div>
+
+          <div class="map-legend" aria-label="Legenda cartografica subacquea">
+            <span><i class="swatch" style="background:#e11d48"></i>Zona A (Vietata)</span>
+            <span><i class="swatch" style="background:#d97706"></i>Zona B (20 siti su gavitello)</span>
+            <span><i class="swatch" style="background:#0284c7"></i>Zona C (Diurna libera)</span>
+            <span><i class="swatch" style="background:#9333ea"></i>Fascia interdetta 150 m (Punta Cannette – Scogli Grossi)</span>
+            <span><i class="swatch" style="background:#15803d"></i>Esito: Consentito</span>
+            <span><i class="swatch" style="background:#b91c1c"></i>Esito: Vietato</span>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: SELECTED SITE / SEA POINT BRIEFING -->
+        <div class="span-5 start-8 stack-5" aria-live="polite">
+          <div id="briefing-verdict" class="verdict-banner" data-state="allowed">
+            <div class="place-meta-row">
+              <span id="briefing-badge" class="zone-badge">VERIFICA IN CORSO</span>
+              <span id="briefing-zone-code" class="t-small muted mono tabular">ZONA B</span>
+            </div>
+            <h3 id="briefing-site-name">Secca dell'Isuela</h3>
+            <p id="briefing-verdict-title" class="ink"></p>
+            <p id="briefing-verdict-detail" class="t-small muted"></p>
+          </div>
+
+          <ul id="briefing-specs" class="rows rows--spec" aria-label="Parametri operativi del sito"></ul>
+
+          <div class="stack-4">
+            <h4 class="subhead">Biodiversità e specie osservate nel raggio di 300–450 m</h4>
+            <p id="briefing-hotspot-summary" class="t-small muted"></p>
+            <ul id="briefing-species-list" class="rows"></ul>
+          </div>
+
+          <div class="btn-row">
+            <a id="briefing-official-link" href="https://www.portofinoamp.it" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">Scheda ufficiale AMP</a>
+            <a id="briefing-aspim-link" href="http://www.specieaspim.it/aspim/mappa/portofino" target="_blank" rel="noopener noreferrer" class="link">Rilievo georeferenziato ASPIM</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: COMPLETE TABLE OF 65 SITES / BUOYS / SIGHTINGS -->
+  <section class="section civic-section ground-base" id="catalogo" aria-labelledby="h-catalogo">
+    <div class="wrap stack-6">
+      <div class="section-head--split">
+        <div>
+          <h2 id="h-catalogo">Registro completo dei 65 punti subacquei <span class="muted">gavitelli, boe di confine e rilievi</span></h2>
+          <p class="t-lead measure">Ogni riga mostra l'esito calcolato per il profilo selezionato (<strong id="table-profile-label" class="ink">Centro Diving autorizzato AMP</strong>), le coordinate WGS84 del gavitello e la densità biologica rilevata nella cella marina più vicina.</p>
+        </div>
+      </div>
+
+      <div class="table-region stack-4">
+        <div class="table-bar">
+          <p class="t-small muted" role="status">Siti corrispondenti ai filtri: <strong id="sites-shown-count" class="ink tabular">65</strong> su <strong id="sites-total-count" class="ink tabular">65</strong> · Consentiti subito: <strong id="count-allowed" class="ink tabular">0</strong> · Con prescrizione/permesso: <strong id="count-caution" class="ink tabular">0</strong> · Vietati: <strong id="count-forbidden" class="ink tabular">0</strong>.</p>
+          <button type="button" id="btn-reset-filters" class="btn btn--secondary btn--sm">Mostra tutti i 65 punti</button>
+        </div>
+
+        <table class="civic-table">
+          <caption class="sr-only">Elenco dei 65 siti di immersione, boe perimetrali e avvistamenti certificati nell'AMP Portofino</caption>
+          <thead>
+            <tr>
+              <th scope="col">Sito, gavitello o rilievo</th>
+              <th scope="col">Settore e tipologia</th>
+              <th scope="col">Zona REO</th>
+              <th scope="col">Esito per il profilo</th>
+              <th scope="col" class="num">Coordinate WGS84</th>
+              <th scope="col" class="num">Cella bio / Prof.</th>
+            </tr>
+          </thead>
+          <tbody id="sites-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: OFFICIAL REGULATIONS, TARIFFS & AUTHORIZED DIVING CENTERS -->
+  <section class="section civic-section ground-surface" id="atti" aria-labelledby="h-atti">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="h-atti">Atti ufficiali, tariffe subacquee e Diving autorizzati <span class="muted">fonti verificate in archivio</span></h2>
+        <p class="t-lead measure">Documenti estratti dall'Albo Pretorio e da Amministrazione Trasparente del Consorzio AMP Portofino (inclusi PDF sbloccati via OCR sul listino tariffe e protocolli FIPSAS / Interreg NEPTUNE Evolution).</p>
+      </div>
+
+      <div class="grid grid--top">
+        <div class="span-7 stack-4">
+          <h3 class="subhead">Determine, Disciplinari Integrativi e Regolamenti subacquea (<span id="acts-count" class="tabular">0</span>)</h3>
+          <div class="table-region">
+            <table class="civic-table">
+              <caption class="sr-only">Provvedimenti amministrativi e regolamenti sulla subacquea nell'AMP Portofino</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Titolo atto o regolamento</th>
+                  <th scope="col">Categoria</th>
+                  <th scope="col" class="num">Anno</th>
+                  <th scope="col">Fonte</th>
+                </tr>
+              </thead>
+              <tbody id="acts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="span-5 start-8 stack-4">
+          <h3 class="subhead">14 Centri Diving accreditati nell'elenco ufficiale AMP</h3>
+          <p class="t-small muted">Operatori abilitati alle visite guidate subacquee in Zona B (Artt. 14–15 REO) estratti dal registro pubblico del Consorzio AMP Portofino.</p>
+          <ul id="centers-list" class="rows"></ul>
+        </div>
+      </div>
+
+      <nav class="team-pager" aria-label="Navigazione Padiglione Hackathon">
+        <a class="link" href="../hackathon.html">Torna al Padiglione Hackathon (8 Squadre)</a>
+        <a class="link" href="../index.html">Apri il Portale Civico Principale</a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div>
+          <h2>Verifica sempre gavitelli, limiti dei 5 nodi e divieti sottofalesia prima di scendere in acqua.</h2>
+        </div>
+        <a class="btn btn--primary" href="#console">Torna al briefing sub</a>
+      </div>
+      <div class="close__media">
+        <img src="../assets/img/photo-f23016318-500.jpg" width="500" height="333" alt="Imbarcazioni ormeggiate nella calata del borgo marinaro di Portofino" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Portofino Mare e Terra</a>
+          <p class="footer__lede">Squadra 02 · Console operativa per immersioni, apnea e sicurezza costiera nell'Area Marina Protetta.</p>
+        </div>
+        <div class="footer__col span-3 start-7">
+          <h3>Sezioni Console</h3>
+          <ul>
+            <li><a href="#console">Mappa e Briefing REO</a></li>
+            <li><a href="#catalogo">Registro 65 Siti e Boe</a></li>
+            <li><a href="#atti">Disciplinare, Tariffe e Diving</a></li>
+            <li><a href="../hackathon.html">Padiglione Hackathon</a></li>
+          </ul>
+        </div>
+        <div class="footer__col span-3">
+          <h3>Riferimenti Normativi</h3>
+          <ul>
+            <li><a href="https://www.portofinoamp.it/subacquea" target="_blank" rel="noopener noreferrer">Portale Subacquea AMP Portofino</a></li>
+            <li><a href="../api/team/02">Endpoint JSON /api/team/02</a></li>
+            <li><span>D.M. 26/04/1999 · REO D.M. 01/07/2008</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <span>© 2026 Portofino Mare e Terra · Hackathon Civico Squadra 02 · Dati reali verificati su SQLite pubblico</span>
+        <a class="credits" href="../credits.html">Fotografie da Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog id="act-dialog" closedby="any" aria-labelledby="act-dialog-title">
+  <div class="dialog-head">
+    <h3 id="act-dialog-title">Estratto documento ufficiale</h3>
+    <form method="dialog">
+      <button type="submit" class="btn btn--secondary btn--sm">Chiudi</button>
+    </form>
+  </div>
+  <div id="act-dialog-body" class="dialog-body stack-4"></div>
+</dialog>
+
+<script src="../vendor/leaflet.js"></script>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="./team-02.js"></script>
+</body>
+</html>

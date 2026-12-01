@@ -1,0 +1,39 @@
+{
+  "team_id": "05",
+  "team_name": "Squadra 05 · Osservatorio Conti & Contratti",
+  "app_title": "Laboratorio Forense Appalti, Codici CIG & Fornitori",
+  "target_users": "Giornalisti d'Inchiesta, Consiglieri, Cittadini",
+  "challenge_track": "Trasparenza Amministrativa, Conti Pubblici & Controllo Civico",
+  "tagline": "Incrocio forense sui 2.116 atti di spesa di Consorzio AMP ed Ente Parco: analisi delle fasce sotto-soglia (< 140.000 €), classifica interattiva dei Top 12 fornitori, matrice 0 CIG / 0 CUP condivisi contro operatori ricorrenti ed export CSV giornalistico.",
+  "url": "hackathon/team-05.html",
+  "api_endpoint": "api/team/05",
+  "verified_metrics": [
+    {
+      "label": "Atti di spesa indicizzati",
+      "value": "2.116 (772 AMP · 1.344 Parco)"
+    },
+    {
+      "label": "Affidamenti prezzati < 140.000 €",
+      "value": "499 su 917 (54,4%)"
+    },
+    {
+      "label": "Gare congiunte vs Fornitori comuni",
+      "value": "0 CIG / 0 CUP condivisi · 4 operatori ricorrenti"
+    },
+    {
+      "label": "Atti con € senza CIG estratto",
+      "value": "886 atti (251 determine/gare operative)"
+    }
+  ],
+  "key_features": [
+    "Distribuzione SQL per fasce normative (< 5.000 €, 5k–40k €, 40k–140k €, >= 140k €) con indicatori .bar-meter e incidenza sotto-soglia D.Lgs. 36/2023",
+    "Classifica Top 12 operatori economici normalizzati (Halley Informatica, Marsh, Bricoman, Carige/BPER, Liguria Digitale, Consip) cliccabile per filtrare tutti gli atti",
+    "Matrice forense di sovrapposizione 0 CIG condivisi / 0 CUP condivisi contro fornitori presenti in entrambi gli enti e audit degli 886 atti con importo privi di CIG",
+    "Serie storica annuale (1999–2027) Mare vs Terra ed esportazione CSV reale UTF-8 della selezione corrente per inchieste giornalistiche"
+  ],
+  "official_sources": [
+    "Albo Pretorio e Amministrazione Trasparente Consorzio di Gestione AMP Portofino (portofinoamp.it / HalleyWeb)",
+    "Albo Pretorio e Amministrazione Trasparente Ente Parco di Portofino (parcodiportofino.it)",
+    "Codice dei Contratti Pubblici D.Lgs. 36/2023 (artt. 49–50 sotto-soglia), L. 190/2012 e D.Lgs. 33/2013"
+  ]
+}

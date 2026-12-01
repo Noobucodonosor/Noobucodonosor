@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questa settimana a Genova</title>
+<meta name="description" content="Cinema, mostre, musica, teatri e idee per la settimana a Genova.">
+<link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0f4c81">
+<link rel="stylesheet" href="./shared-a11y.css">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #171717;
+    --muted: #5c5852;
+    --line: #e5e0d8;
+    --accent: #0f4c81;
+    --primary: #0f4c81;
+    --sel: #f2f6fa;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html {
+    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 16px; }
+  }
+  header.masthead {
+    padding: 12px 0 10px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+  }
+  @media (max-width: 640px) {
+    header.masthead { padding: 8px 0; }
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(21px, 4vw, 28px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    max-width: 70ch;
+  }
+  .search-panel {
+    display: block;
+    padding: 16px 0 10px;
+  }
+  .ask {
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    padding: 10px 0;
+    font: 16px/1.4 var(--sans);
+    color: var(--ink);
+    border-radius: 0;
+  }
+  .ask:focus { border-bottom-color: var(--ink); }
+  .ask::placeholder { color: var(--muted); }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .pill {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 999px;
+    min-height: 36px;
+    min-width: 44px;
+    padding: 6px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: 13px/1.3 var(--sans);
+    cursor: pointer;
+    transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+  }
+  .pill:hover { border-color: var(--ink); color: var(--ink); }
+  .pill.on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  @media (max-width: 768px), (pointer: coarse) {
+    .pill {
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+  }
+  main { padding-bottom: 130px; }
+  .ans {
+    margin: 6px 0 8px;
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 70ch;
+    display: none;
+  }
+  .ans.show { display: block; }
+  .card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 12px;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 140ms ease;
+  }
+  .card:first-child { border-top: 1px solid var(--line); }
+  .card.sel, .card:has(> input:checked) {
+    background: var(--sel);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .card-content { flex: 1; min-width: 0; }
+  .cat-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .t {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0;
+  }
+  .card-title-label {
+    cursor: pointer;
+    display: inline-block;
+    padding: 2px 0;
+  }
+  .m {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 4px 0 0;
+    max-width: 70ch;
+  }
+  .d {
+    font-size: 14px;
+    color: #3a3834;
+    margin: 6px 0 0;
+    max-width: 70ch;
+    text-wrap: pretty;
+  }
+  .prog {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    max-width: 70ch;
+  }
+  .prog li {
+    padding: 3px 0;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .prog li span { color: var(--muted); }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin-top: 6px;
+  }
+  .more-prog, .more-places {
+    border: 0;
+    background: transparent;
+    min-height: 32px;
+    min-width: 44px;
+    padding: 4px 2px;
+    display: inline-flex;
+    align-items: center;
+    font: 13px var(--sans);
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .more-prog:hover, .more-places:hover { color: var(--ink); }
+  .more-places-wrap {
+    padding: 18px 0 8px;
+    text-align: left;
+  }
+  .src {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    min-width: 44px;
+    padding: 4px 2px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .src:hover { color: var(--ink); }
+  .card .card-check {
+    margin-top: 2px;
+  }
+  footer {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 18px 0 32px;
+  }
+  footer p {
+    margin: 0;
+    max-width: 70ch;
+  }
+  .bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(250, 248, 244, 0.97);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    display: none;
+    z-index: 20;
+  }
+  .bar.show { display: block; }
+  .bar-in {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .bar-meta {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 140px;
+  }
+  .count { font-size: 14px; color: var(--ink); font-weight: 500; }
+  .edit-link {
+    border: 0;
+    background: transparent;
+    min-height: 32px;
+    min-width: 44px;
+    padding: 4px 6px;
+    display: inline-flex;
+    align-items: center;
+    font: 13px var(--sans);
+    color: var(--muted);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .bar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    min-height: 36px;
+    min-width: 44px;
+    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: 500 14px/1.2 var(--sans);
+    cursor: pointer;
+  }
+  .cp { background: #ffffff; color: var(--ink); }
+  .wa { background: #075e54; border-color: #075e54; color: #ffffff; }
+  .preview-box {
+    max-width: 760px;
+    margin: 0 auto 10px;
+    display: none;
+  }
+  .preview-box.open { display: block; }
+  .preview-edit {
+    width: 100%;
+    min-height: 115px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    font: 16px/1.45 var(--sans);
+    background: #ffffff;
+    color: var(--ink);
+    resize: vertical;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <h1>Questa settimana a Genova</h1>
+    <p class="sub">Dal 1 dicembre al 8 dicembre · Cinema, mostre, musica e teatri</p>
+  </header>
+  <main id="main-content">
+    <search class="search-panel" aria-label="Cerca e filtra proposte">
+      <label for="q" class="visually-hidden">Cerca cosa fare a Genova</label>
+      <input id="q" class="ask" type="search" name="q" placeholder="Cerca un posto, un film, o scrivi stasera, piove, ballare..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+      <div class="pills" id="pills" role="group" aria-label="Filtra per categoria"></div>
+    </search>
+    <p id="ans" class="ans" role="status" aria-live="polite"></p>
+    <div id="list"></div>
+    <div id="moreWrap" class="more-places-wrap"></div>
+    <footer><p>Orari e programmi dai siti ufficiali (agg. 1 dicembre 2026). Dati geografici e toponimi: © OpenStreetMap contributors (ODbL 1.0) · Wikidata (CC0).</p></footer>
+  </main>
+</div>
+
+<aside class="bar" id="bar" aria-label="Messaggio WhatsApp per le proposte scelte">
+  <div class="preview-box" id="previewBox">
+    <label for="msgEdit" class="visually-hidden">Modifica il messaggio WhatsApp</label>
+    <textarea id="msgEdit" class="preview-edit"></textarea>
+  </div>
+  <div class="bar-in">
+    <div class="bar-meta">
+      <span class="count" id="count"></span>
+      <button class="edit-link" id="togglePreview" type="button" aria-expanded="false">Modifica</button>
+    </div>
+    <div class="bar-actions">
+      <button class="btn cp" id="copy" type="button">Copia testo</button>
+      <button class="btn wa" id="send" type="button">Manda su WhatsApp</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+let DATA = [{"id": "cineclub_nickelodeon", "category": "cinema", "title": "Cineclub Nickelodeon", "place": "Via della Consolazione 5r, Centro", "day_time": "Martedì-Domenica ore 16:00 / 18:30 / 21:00", "description": "Cineclub storico genovese dedicato al cinema d'autore, retrospettive cinematografiche e festival indipendenti.", "url": "https://www.cineclubnickelodeon.it/", "programma": [{"titolo": "Bodies Of Evidence: Israel’S Darkest Weapon", "quando": "mercoledì 2 dicembre 21.15 Lingua originale sottotitolato con regista"}], "tags": ["indoor", "cineforum", "indipendente"], "outdoor": false, "time_slot": "sera"}, {"id": "circuito_cinema_america", "category": "cinema", "title": "Cinema America", "place": "Via Colombo 11, Centro / Foce", "day_time": "Tutti i giorni ore 16:00 / 18:45 / 21:00", "description": "Sala d'autore a pochi passi da Piazza Brignole, con proiezioni pomeridiane e serali del circuito indipendente.", "url": "https://circuitocinemagenova.com/america/", "programma": [{"titolo": "Dune - Parte Tre", "quando": "21:00"}, {"titolo": "Il Rumore Delle Cose Nuove", "quando": "oggi 18:30 21:15; martedì 18:30 21:15; mercoledì 16:00 18:45 21:15"}, {"titolo": "La Notte Delle Fragole", "quando": "oggi 19:30 21:30; martedì 17:30 19:30 21:30; mercoledì 16:30 18:30 21:00"}], "tags": ["indoor", "essai"], "outdoor": false, "time_slot": "sera"}, {"id": "circuito_cinema_odeon", "category": "cinema", "title": "Cinema Odeon", "place": "Corso Buenos Aires 83, Foce / Albaro", "day_time": "Tutti i giorni ore 16:00 / 18:30 / 21:15", "description": "Polo cinematografico della Foce con programmazione settimanale di cinema italiano e internazionale contemporaneo.", "url": "https://circuitocinemagenova.com/odeon/", "programma": [{"titolo": "Scrooge E Gli Spiriti Del Natale", "quando": "oggi 18:30 21:30; martedì 18:30 21:30; mercoledì 16:00 21:30"}, {"titolo": "Hunger Games L'Alba Sulla Mietitura", "quando": "oggi 18:30 21:00; martedì 18:30 21:00; mercoledì 18:30 21:00"}, {"titolo": "Hexe: Il Regno Delle Streghe", "quando": "mercoledì 16:00 18:15"}], "tags": ["indoor"], "outdoor": false, "time_slot": "sera"}, {"id": "circuito_cinema_sivori", "category": "cinema", "title": "Cinema Sivori", "place": "Salita Santa Caterina 12, Centro", "day_time": "Da martedì a domenica ore 16:00 / 18:30 / 21:15", "description": "Lo storico cinema d'essai nel cuore della città, con film d'autore in lingua originale sottotitolata e rassegne tematiche.", "url": "https://circuitocinemagenova.com/sivori/", "programma": [{"titolo": "Dio Ride", "quando": "mercoledì 16:00 18:00"}, {"titolo": "Se Domani Non Torno", "quando": "oggi 18:30 21:15; martedì 18:30 21:15; mercoledì 18:30"}, {"titolo": "L'Essere Amato", "quando": "oggi 18:30; martedì 18:30; mercoledì 15:30"}, {"titolo": "Pillion - Amore Senza Freni - Vm18", "quando": "martedì 21:00"}, {"titolo": "Mustang", "quando": "oggi 21:15; martedì 16:00; mercoledì 21:00"}, {"titolo": "I Protagonisti Dell'Arte - I Documentari Di Yuri Ancarini - Evento Con Ospiti", "quando": "mercoledì 20:15"}, {"titolo": "Calle Malaga", "quando": "martedì 15:30"}, {"titolo": "Mustang", "quando": "oggi 18:30; martedì 18:30; mercoledì 18:30"}], "tags": ["indoor", "lingua_originale", "essai"], "outdoor": false, "time_slot": "sera"}, {"id": "club_amici_del_cinema", "category": "cinema", "title": "Club Amici del Cinema", "place": "Via Carlo Rolando 15, Sampierdarena", "day_time": "Lunedì-Venerdì ore 21:00; Sabato-Domenica ore 15:30 / 18:30 / 21:00", "description": "Presidio culturale attivo dal 1976 con rassegne a tema, incontri con registi e proiezioni di documentari.", "url": "http://www.clubamicidelcinema.it/", "programma": [], "tags": ["indoor", "cineclub"], "outdoor": false, "time_slot": "sera"}, {"id": "tl_7_mostra", "category": "mostra", "title": "Acquario di Genova & Biosfera", "place": "Metro San Giorgio (Porto Antico), Centro", "day_time": "Tutti i giorni 09:00-20:00 (ultimo ingresso 18:00)", "description": "Ideale anche di lunedì o con la pioggia: lamantini, squali, pinguini, meduse ipnotiche e il padiglione Cetacei progettato da Renzo Piano.", "url": "https://www.acquariodigenova.it/", "programma": [{"titolo": "I Mercoledì Scienza degli Amici dell'Acquario", "quando": "in corso fino al 24 febbraio"}], "tags": ["museo", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "castello_dalbertis", "category": "mostra", "title": "Castello D'Albertis: Museo delle Culture del Mondo e Parco", "place": "Corso Dogali 18 (Ascensore Montegalletto), Castelletto", "day_time": "Martedì-Venerdì ore 10:00-17:00; Sabato-Domenica ore 10:00-18:00 (Lunedì chiuso)", "description": "Dimora neogotica del Capitano D'Albertis affacciata sul porto, con collezioni etno-antropologiche e parco panoramico.", "url": "https://www.museidigenova.it/it/castello-dalbertis-museo-delle-culture-del-mondo", "programma": [{"titolo": "Terza classe: Egitto-Genova andata e ritorno", "quando": "in corso fino al 9 maggio, Castello D'Albertis Museo delle Culture del Mondo"}, {"titolo": "Castello D'Albertis, apertura", "quando": "lunedì 7 dicembre, Castello D'Albertis Museo delle Culture del Mondo"}, {"titolo": "Archivio Interiore a Castello D'Albertis", "quando": "da sabato 5 dicembre a domenica 7 marzo, Castello D'Albertis Museo delle Culture del Mondo"}], "tags": ["indoor", "panoramico", "culture"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_10_mostra", "category": "mostra", "title": "Complesso Monumentale della Lanterna di Genova", "place": "Passeggiata della Lanterna da Terminal Traghetti / Metro Dinegro, Centro", "day_time": "Ven, Sab, Dom e festivi 10:00-18:00 (ultimo ingresso 17:30; chiuso con allerta arancione/rossa)", "description": "Passeggiata panoramica di 800 metri sospesa sul porto fino al faro simbolo di Genova (1543): 172 scalini per vedere tutta la città tra navi e Appennino.", "url": "https://www.lanternadigenova.com/", "programma": [{"titolo": "Lanterna di Genova. Attività per le famiglie", "quando": "in corso fino al 31 dicembre"}], "tags": ["dimora", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_6_mostra", "category": "mostra", "title": "Galata Museo del Mare & Sottomarino Nazario Sauro", "place": "Metro Darsena / Stazione Principe (5 min a piedi), Centro", "day_time": "Aperto tutti i giorni (anche Lunedì!) 10:00-18:30/19:00", "description": "Il più grande museo marittimo del Mediterraneo: sali su una galea del '600, affronta la tempesta a Capo Horn in 4D ed entra in un vero sottomarino ormeggiato in acqua.", "url": "https://www.galatamuseodelmare.it/", "programma": [{"titolo": "L’avventura della moneta. Dall’oro al digitale", "quando": "Mostra, in corso fino al 16 gennaio"}, {"titolo": "On the Move. The world behind logistics", "quando": "Mostra, in corso fino al 28 febbraio"}, {"titolo": "Sulla stessa rotta. Un chicco di caffè, migliaia di storie", "quando": "Mostra, in corso fino al 31 maggio"}, {"titolo": "On the move! The world behind logistics", "quando": "in corso fino al 28 febbraio"}], "tags": ["museo", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_3_mostra", "category": "mostra", "title": "Galleria Nazionale di Palazzo Spinola di Pellicceria", "place": "Metro San Giorgio / Darsena (4 min a piedi nei caruggi), Centro", "day_time": "Mar 13:30-19:00; Mer-Sab 09:00-19:00; 1ª Dom del mese 13:30-19:00 gratuito", "description": "Una dimora dei Rolli rimasta intatta nei secoli, dalle cucine storiche in rame fino all'Ecce Homo di Antonello da Messina.", "url": "https://palazzospinola.cultura.gov.it/", "programma": [{"titolo": "Ponte dell’Immacolata, 7-8 dicembre", "quando": "lunedì 7 dicembre"}], "tags": ["dimora", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_13_mostra", "category": "mostra", "title": "Museo a Cielo Aperto di Staglieno: Scultura Monumentale dell'800", "place": "Bus 13, 14 o 34 da Genova Brignole (10 min), Centro", "day_time": "Tutti i giorni 07:30-17:00 (ingresso fino a 16:30)", "description": "Amato da Mark Twain, Nietzsche, Hemingway e dai Joy Division: porticati e boschetti romantici con capolavori incredibili scolpiti nel marmo (dalla venditrice di noccioline alle tombe di Mazzini e De André).", "url": "https://staglieno.comune.genova.it/", "programma": [{"titolo": "I Tour del Cimitero monumentale di Staglieno", "quando": "in corso fino al 30 dicembre"}], "tags": ["museo", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "ducale_mostra_impressionisti", "category": "mostra", "title": "Palazzo Ducale: Mostra Impressionisti e Avanguardie Collezione Scharf", "place": "Piazza Giacomo Matteotti 9, Centro", "day_time": "Da martedì a domenica ore 10:00-19:00 (venerdì apertura serale fino alle 21:00)", "description": "Esposizione dedicata ai capolavori di Renoir, Monet, Cézanne e Toulouse-Lautrec allestita negli spazi del Sottoporticato.", "url": "https://palazzoducale.genova.it/mostre/", "programma": [{"titolo": "Renoir, Monet, Toulouse-Lautrec, Cézanne", "quando": "in corso fino al 2 maggio, Palazzo Ducale Sottoporticato"}], "tags": ["indoor", "mostra", "arte"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_51_mostra", "category": "mostra", "title": "Baia del Silenzio, MuSel & Pasticceria Storica Rossignotti (1840)", "place": "Stazione di Sestri Levante (10 min a piedi lungo il caruggio pedonale Via XXV Aprile), Tigullio Or", "day_time": "MuSel Mar-Sab 09:00-13:00 e 14:00-17:00, Dom 15:00-18:30; Baia del Silenzio e Rossignotti tutti i giorni", "description": "La penisola tra due mari amata da Andersen: museo della città a Palazzo Fascie, praline in arredi Liberty da Rossignotti (1840) e luce magica sulla Baia del Silenzio.", "url": "https://www.musel.it/", "programma": [], "tags": ["museo", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_72_mostra", "category": "mostra", "title": "Borgo Medievale in Pietra di Senarega & Castello Fieschi (Parco Antola)", "place": "45 min in auto da Busalla/Casella risalendo il torrente Brevenna nel Parco dell'Antola, Polcevera Scrivia", "day_time": "Borgo pedonale senza auto, ponte medievale e sentieri del Monte Antola sempre accessibili", "description": "Un minuscolo borgo del Trecento interamente in pietra dove le auto non possono entrare: si varca il ponte sul torrente limpido e si sale tra gli archivolti fino alla torre dei Fieschi.", "url": "https://www.parcoantola.it/", "programma": [], "tags": ["dimora", "polcevera_scrivia"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_42_mostra", "category": "mostra", "title": "Castello Brown, Piazzetta & Sentiero del Faro di Portofino", "place": "Treno fino a S. Margherita Ligure + Bus 782 / Battello o Passeggiata dei Baci sul mare (5 km), Tigullio Occ", "day_time": "Nov-Mar 10:00-16:00; Apr-Mag/Set 10:00-19:00; Giu-Ago 10:00-21:00; Ott 10:00-18:00", "description": "Fortezza genovese divenuta dimora del console inglese Montague Yeats Brown: giardino pensile con la vista più iconica sulla baia di Portofino e sentiero fino al Faro.", "url": "https://www.castellobrown.com/", "programma": [], "tags": ["dimora", "tigullio_occ"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "tl_62_mostra", "category": "mostra", "title": "Castello Spinola di Campo Ligure, Ponte Medievale & Pratorondanino", "place": "Stazione FS Campo Ligure-Masone (10 min a piedi attraversando il ponte medievale sullo Stura), Ponente Stura", "day_time": "Sabato, Domenica e festivi 10:30-12:00 e 15:30-18:00", "description": "Torre cilindrica trecentesca che domina i tre torrenti della Valle Stura, con giardino di sculture in ulivo e vista sulle vette del Parco del Beigua.", "url": "https://www.comune.campoligure.ge.it/", "programma": [], "tags": ["dimora", "ponente_stura"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_69_mostra", "category": "mostra", "title": "Castello della Pietra: La Fortezza Murata tra Due Rocce", "place": "35 min in auto A7 uscita Isola del Cantone + 20 min di sentiero ombreggiato nel bosco, Polcevera Scrivia", "day_time": "Aprile-Ottobre: ogni Domenica e festivi con visite guidate ogni ora 10:30-16:30 (chiuso Nov-Mar)", "description": "Uno dei castelli più scenografici d'Europa: letteralmente incastonato tra due giganteschi speroni naturali di conglomerato roccioso sopra il torrente Vobbia.", "url": "https://www.parcoantola.it/", "programma": [], "tags": ["dimora", "polcevera_scrivia"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_54_mostra", "category": "mostra", "title": "Miniera di Gambatesa: Viaggio sul Trenino dei Minatori", "place": "30 min in auto da Lavagna/Chiavari risalendo la Val Graveglia (tra vigneti di Bianchetta e uliveti), Tigullio Or", "day_time": "Sabato, Domenica e festivi 10:00-17:30 (Estate anche feriali; consigliata prenotazione)", "description": "Caschetto in testa a bordo del vero trenino minerario dentro le viscere della montagna: scopri il giacimento di manganese più grande d'Europa a temperatura costante di 14°C!", "url": "http://www.minieradigambatesa.com/", "programma": [], "tags": ["museo", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "musei_strada_nuova", "category": "mostra", "title": "Musei di Strada Nuova: Palazzi Rosso, Bianco e Tursi", "place": "Via Garibaldi 11, Centro", "day_time": "Martedì-Venerdì ore 09:00-19:00; Sabato-Domenica ore 10:00-19:00 (Lunedì chiuso)", "description": "I palazzi dei Rolli con le quadrerie genovesi, il cannone di Paganini e la terrazza panoramica Mirador sulla città antica.", "url": "https://www.museidigenova.it/it/musei-di-strada-nuova", "programma": [], "tags": ["indoor", "unesco", "arte"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_36_mostra", "category": "mostra", "title": "Museo Marinaro 'Gio Bono Ferrari' & Porticciolo di Camogli", "place": "Stazione Camogli (3 min a piedi: Via Gio Bono Ferrari 41), Golfo Paradiso", "day_time": "Mar-Dom 09:00-12:00 e Mer-Dom spesso 15:00-18:00; Lun chiuso", "description": "L'epopea della 'Città dei Mille Bianchi Velieri': modelli di brigantini, dipinti di naufragi a Capo Horn, strumenti nautici e cimeli garibaldini.", "url": "https://www.museomarinaro.it/", "programma": [], "tags": ["museo", "golfo_paradiso"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "tl_63_mostra", "category": "mostra", "title": "Museo Passatempo (Moto & Oggetti '900) & Cascata del Serpente a Masone", "place": "Stazione FS di Rossiglione (42 min di treno da Genova) o in auto A26 Masone, Ponente Stura", "day_time": "Sabato e Domenica su visita (Cascata del Serpente nella vicina Masone sempre accessibile!)", "description": "Collezione sorprendente di motociclette storiche, jukebox, radio e mestieri del Novecento a Rossiglione, a pochi minuti dai laghetti smeraldo della Cascata del Serpente di Masone.", "url": "https://www.museopassatempo.it/", "programma": [], "tags": ["museo", "ponente_stura"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_8_mostra", "category": "mostra", "title": "Museo d'Arte Orientale Edoardo Chiossone & Villetta Di Negro", "place": "Piazza Corvetto (10 min da Brignole o De Ferrari), Centro", "day_time": "Mar-Ven 09:00-19:00; Sab-Dom 10:00-19:00; Lun chiuso", "description": "In un parco romantico sopraelevato con cascate e grotte: la più ricca collezione italiana di armature samurai, spade, lacche e stampe giapponesi.", "url": "https://www.museidigenova.it/it/museo-darte-orientale-edoardo-chiossone", "programma": [], "tags": ["museo", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_45_mostra", "category": "mostra", "title": "Museo del Merletto a Villa Tigullio & Castello sul Mare di Rapallo", "place": "Stazione di Rapallo (12 min a piedi lungo il Chiosco della Musica e il Castello sul mare), Tigullio Occ", "day_time": "Museo Mar-Sab 09:30-12:00 e 14:00-18:00; Parco Casale e Lungomare del Castello sempre aperti", "description": "Nella settecentesca Villa Tigullio nel verde del Parco Casale: oltre 1.400 merletti finissimi al tombolo a fuselli, più passeggiata al cinquecentesco Castello sull'acqua.", "url": "https://www.comune.rapallo.ge.it/", "programma": [], "tags": ["museo", "tigullio_occ"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_66_mostra", "category": "mostra", "title": "Museo delle Marionette Cenderelli & Museo Paleontologico a Palazzo Balbi", "place": "20 min da Genova Pontedecimo/Bolzaneto (Auto o Bus AMT linea Val Polcevera), Polcevera Scrivia", "day_time": "Lun-Ven 09:00-12:00 (Mar e Gio anche 14:30-17:30); aperture speciali Sabato per eventi", "description": "Nel settecentesco Palazzo Balbi di Campomorone: decine di marionette intagliate in legno nell'Ottocento con fondali teatrali dipinti a mano, costumi in seta e fossili liguri.", "url": "https://www.comune.campomorone.ge.it/", "programma": [], "tags": ["museo", "polcevera_scrivia"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_2_mostra", "category": "mostra", "title": "Museo di Palazzo Reale & Giardino Pensile", "place": "Stazione Genova Piazza Principe (3 min a piedi in Via Balbi), Centro", "day_time": "Mar 13:30-19:00; Mer-Sab 09:00-19:00; 1ª Dom del mese aperto gratuito (#DomenicalMuseo)", "description": "La reggia dei Balbi e dei Savoia con la sfolgorante Galleria degli Specchi e il giardino pensile a mosaico di ciottoli bianchi e neri affacciato sul porto.", "url": "https://palazzorealegenova.cultura.gov.it/", "programma": [], "tags": ["dimora", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_48_mostra", "category": "mostra", "title": "Parco Botanico di Palazzo Rocca & Botteghe della Sedia Chiavarina", "place": "Stazione di Chiavari (7 min a piedi sotto i portici medievali del 'Caruggio Dritto'), Tigullio Or", "day_time": "Parco Botanico Mar-Dom 10:00-17:00 (Est 19:00); Botteghe ebaniste in Via Rivarola/Bighetti Mar-Sab", "description": "Bambuseti, grotte romantiche, serre d'orchidee e Padiglione del Tè sopra i portici d'ardesia dove gli ebanisti impagliano a mano la leggerissima Sedia Chiavarina.", "url": "https://www.parcoroccachiavari.it/", "programma": [], "tags": ["dimora", "tigullio_or"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "polo_museale_nervi_gam", "category": "mostra", "title": "Polo Museale di Nervi: Galleria d'Arte Moderna e Parchi", "place": "Via Serra Gropallo 4, Nervi", "day_time": "Da martedì a domenica ore 11:00-17:00 (lunedì chiuso)", "description": "Collezioni dell'Ottocento e Novecento ligure all'interno di Villa Saluzzo Serra, immersa nel verde dei Parchi di Nervi.", "url": "https://www.museidigenova.it/it/gam-galleria-darte-moderna", "programma": [], "tags": ["indoor", "museo", "parco"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "tl_43_mostra", "category": "mostra", "title": "Villa Durazzo-Centurione & Parco Barocco sul Golfo", "place": "Stazione S. Margherita Ligure-Portofino (8 min a piedi), Tigullio Occ", "day_time": "Aperta tutti i giorni (anche Lunedì!): Parco 09:00-17:00 (Est 19:00); Museo 09:30-13:00 e 14:00-17:00", "description": "Un parco gratuito spettacolare di camelie, cipressi e statue marmoree affacciato sul mare, con appartamenti principeschi e caffetteria nel giardino segreto degli agrumi.", "url": "https://www.villadurazzo.it/", "programma": [], "tags": ["dimora", "tigullio_occ"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "count_basie_jazz_club", "category": "musica", "title": "Count Basie Jazz Club: Concerti dal Vivo, Blues Dance e Milonga", "place": "Vico Tana 20r, Centro Storico / Carmine", "day_time": "Giovedì, venerdì, sabato e domenica ore 20:30-00:30", "description": "Circolo Arci in un locale con volte in pietra nel Carmine: concerti jazz, serate per ballare Blues Dance e swing, milonga di tango La Cueva e jam session.", "url": "https://www.countbasie.it/", "programma": [{"titolo": "Walking Lightly on Mother Earth", "quando": "venerdì 4 dicembre"}, {"titolo": "A Bridge Between Generations “YOUNG & WISE” Jazz Quartet", "quando": "sabato 5 dicembre"}], "tags": ["indoor", "jazz", "live_music", "ballare", "ballo", "swing", "blues", "milonga", "tango", "serata"], "outdoor": false, "time_slot": "sera"}, {"id": "tl_297_musica", "category": "musica", "title": "Politeama Genovese", "place": "Raggiungibile in treno / mezzi pubblici (Genova), Centro", "day_time": "Botteghino Lun-Ven 11:00-13:00 e 16:00-18:00; Sab 16:00-18:00 (Via Bacigalupo 2)", "description": "Grandi show di comicità, musical, concerti pop/autore, danza e monologhi teatrali | biglietti | Botteghino online | Politeama Card | Botteghino online | Acquista carnet | Botteghino online | Acquista biglietti", "url": "https://www.politeamagenovese.it/", "programma": [{"titolo": "Stefano Rapone, Comico dai ruoli mai principali", "quando": "30 Novembre 2026"}, {"titolo": "La Cena dei Cretini, TKC", "quando": "dall'1 al 3 Dicembre 2026"}, {"titolo": "Katia Follesa, No vabbè MI adoro", "quando": "4-5 Dicembre 2026"}, {"titolo": "Soweto Gospel Choir", "quando": "6 Dicembre 2026"}], "tags": ["teatro", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_34_musica", "category": "musica", "title": "Teatri di Sant'Agostino & La Claque (Teatro della Tosse)", "place": "Metro Sarzano / Sant'Agostino (2 min a piedi), Centro", "day_time": "Spettacoli serali ore 20:30/21:30 e rassegne domenicali per famiglie", "description": "Teatro visionario fondato da Tonino Conte ed Emanuele Luzzati, affiancato dal club live 'La Claque' in Vico di San Donato per musica dal vivo e stand-up.", "url": "https://www.teatrodellatosse.it/", "programma": [{"titolo": "UBoot 70", "quando": "in corso fino al 5 dicembre, La Claque"}, {"titolo": "Open coro", "quando": "in corso fino al 14 dicembre, La Claque"}, {"titolo": "I depositi di Sant'Agostino. Le pietre parlano 2026", "quando": "in corso fino al 31 dicembre, Sant'Agostino - Verso un nuovo museo"}], "tags": ["teatro", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_32_musica", "category": "musica", "title": "Teatro Carlo Felice: Opera, Sinfonica & Visite al Palcoscenico", "place": "Piazza De Ferrari (Metro De Ferrari), Centro", "day_time": "Biglietteria Lun-Sab 09:30-19:00; Spettacoli serali ore 20:00 e domenicali ore 15:00/16:00", "description": "Lirica, balletto, grandi concerti sinfonici e visite guidate dietro le quinte della torre scenica progettata da Aldo Rossi.", "url": "https://operacarlofelicegenova.it/", "programma": [{"titolo": "LO SCHIACCIANOCI", "quando": "Dal 3 al 6 dicembre 2026"}], "tags": ["teatro", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_33_musica", "category": "musica", "title": "Teatro Nazionale di Genova (Ivo Chiesa, Eleonora Duse & Modena)", "place": "Corte Lambruschini (5 min da Brignole), Via Bacigalupo (Duse) o Sampierdarena (Modena), Centro", "day_time": "Biglietteria Mar-Sab 15:15-19:15; Spettacoli Mar-Sab 19:30/20:30, Dom 16:00", "description": "Uno dei massimi teatri stabili d'Europa: grande prosa, drammaturgia contemporanea e l'acustica ottocentesca della Sala Mercato e del Teatro Modena.", "url": "https://www.teatronazionalegenova.it/", "programma": [{"titolo": "Morte accidentale di un anarchico", "quando": "01 - 03 Dicembre, Teatro Ivo Chiesa"}, {"titolo": "Congiura", "quando": "02 - 03 Dicembre, Teatro Gustavo Modena"}], "tags": ["teatro", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_89_musica", "category": "musica", "title": "Teatro Sociale", "place": "Raggiungibile in treno / mezzi pubblici (Camogli), Golfo Paradiso", "day_time": "Biglietteria Lun-Ven 10:00-12:00 e 1h prima degli spettacoli (Piazza Matteotti 5, Camogli - tel. 0185 1770529)", "description": "Concerti nei palchi storici, aperitivi in musica, stagione di prosa, lirica e danza nel gioiello ottocentesco di Camogli | Benvenuto al Teatro Sociale Camogli Un luogo dove la storia del mare incontra la magia", "url": "https://www.teatrosocialecamogli.it", "programma": [{"titolo": "Q come Scuola", "quando": "giovedì 3 dicembre ore 10:30"}, {"titolo": "The Black Blues Brothers “Let’s twist again!”", "quando": "domenica 6 dicembre ore 17:00"}], "tags": ["teatro", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "circolo_vega_musica_ballo", "category": "musica", "title": "Circolo Vega e Spazi Sociali di Ponente: Serate, Ballo e Musica", "place": "Via Pisoni 3, Sampierdarena / Ponente", "day_time": "Venerdì, sabato e domenica ore 21:00-01:00", "description": "Circolo ricreativo e musicale con pista da ballo, serate danzanti, musica dal vivo e incontri serali nel fine settimana.", "url": "https://www.circolovega.it/", "programma": [], "tags": ["indoor", "ballare", "ballo", "serata", "musica", "pista"], "outdoor": false, "time_slot": "sera"}, {"id": "es_2_musica", "category": "musica", "title": "STORTI sas: Dischi In Vinile, Cd E Musica", "place": "Via Domenico Fiasella 25 rosso, Genova", "day_time": "Tu-Sa 10:00-12:30,16:00-19:00", "description": "STORTI Strumenti Musicali", "url": "https://www.storti.eu", "programma": [], "tags": ["dischi in vinile, cd e musica"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_300_musica", "category": "musica", "title": "Teatro Eleonora Duse", "place": "Raggiungibile in treno / mezzi pubblici (Genova), Centro", "day_time": "Biglietteria via Teatro Nazionale (Mar-Sab 15:15-19:15); Spettacoli serali e pomeridiani (Via Niccolò Bacigalupo)", "description": "Prosa contemporanea, rassegne teatrali e festival del Teatro Nazionale di Genova | biglietti | Abbonati, conviene! | Gestisci il tuo abbonamento | Regolamento in sala | Bonus Cultura | Accessibilità | FAQ info", "url": "https://www.teatronazionalegenova.it/spettacolo_sala/duse/", "programma": [], "tags": ["teatro", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_301_musica", "category": "musica", "title": "Teatro Gustavo Modena", "place": "Raggiungibile in treno / mezzi pubblici (Genova), Centro", "day_time": "Biglietteria Mar-Sab 15:15-19:15; Spettacoli serali ore 19:30/20:30, Dom ore 16:00 (Piazza Gustavo Modena, Sampierdarena)", "description": "Stagione del Teatro Nazionale di Genova e Sala Mercato: drammaturgia contemporanea, spettacoli classici e visite allo storico teatro ottocentesco | biglietti | Abbonati, conviene! | Gestisci il tuo abbonamento", "url": "https://www.teatronazionalegenova.it/spettacolo_sala/modena/", "programma": [], "tags": ["teatro", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_302_musica", "category": "musica", "title": "Teatro Ivo Chiesa", "place": "Raggiungibile in treno / mezzi pubblici (Genova), Centro", "day_time": "Biglietteria Mar-Sab 15:15-19:15; Spettacoli Mar/Mer/Ven ore 20:30, Gio/Sab ore 19:30, Dom ore 16:00 (Piazza Borgo Pila)", "description": "Sede principale del Teatro Nazionale di Genova: grande prosa, regie internazionali, incontri con gli attori nel foyer | biglietti | Abbonati, conviene! | Gestisci il tuo abbonamento | Regolamento in sala | Bonu", "url": "https://www.teatronazionalegenova.it/spettacolo_sala/ivo-chiesa/", "programma": [], "tags": ["teatro", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_73_musica", "category": "musica", "title": "Teatro Rina e Gilberto Govi: Commedia Genovese & Spettacolo", "place": "Stazione Genova Bolzaneto (5 min a piedi: Via Pastorino 23r), Polcevera Scrivia", "day_time": "Spettacoli Ven-Sab ore 21:00 e Dom ore 15:00/17:00", "description": "Il tempio storico del teatro dialettale genovese intitolato a Gilberto e Rina Govi, con cartellone di commedie brillanti, operetta, jazz e musical.", "url": "https://www.teatrogovi.it/", "programma": [], "tags": ["teatro", "polcevera_scrivia"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "zena_swingers_social_dance", "category": "musica", "title": "ZenaSwingers: Serate Social Dance, Swing, Lindy Hop e Dj Set", "place": "Via San Giorgio 2 / Piazze del Centro Storico, Centro / Porto Antico", "day_time": "Da lunedì a sabato ore 20:00-23:30 (serate social dance e ballo nel fine settimana)", "description": "La community genovese di ballo swing e Lindy Hop: organizza serate social dance con musica dal vivo, dj set vintage, lezioni aperte e balli clandestini nelle piazze.", "url": "https://www.zenaswingers.it/", "programma": [], "tags": ["ballare", "ballo", "swing", "lindy_hop", "dj", "serata", "musica", "social_dance"], "outdoor": false, "time_slot": "sera"}, {"id": "tl_299_musica", "category": "musica", "title": "teatro dell'Arca", "place": "Raggiungibile in treno / mezzi pubblici (Genova), Centro", "day_time": "Mercoledì delle ceneri | 27/11/2026 - ore 20:30 | Dal Carcere alla Città | 30/11/2026 - ore 09:30 | A Christmas Welcome | 11/12/2026 - ore 1", "description": "LABORATORI | TEATRO NECESSARIO | AMMINISTRAZIONE TRASPARENTE | PROGETTI | LA COSTRUZIONE DEL TEATRO DELL’ARCA | LABORATORI | GLI OBIETTIVI | LE FORME ESPRESSIVE | PROGRAM; PROGRAMMA 2° LIVELLO | INIZIATIVE | U", "url": "https://www.teatronecessariogenova.org/tno-tda/teatro-dellarca/", "programma": [], "tags": ["teatro", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_29_biblioteca", "category": "biblioteca", "title": "Biblioteca Civica Berio & Terrazza sull'Antico Seminario", "place": "Via del Seminario 16 (4 min a piedi da Piazza De Ferrari / Dante), Centro", "day_time": "Lun-Sab 08:00-19:00; Dom chiuso", "description": "La storica biblioteca centrale fondata dall'abate Berio nel Settecento: mostre bibliografiche, conferenze pomeridiane gratuite e caffetteria panoramica.", "url": "https://www.bibliotechedigenova.it/", "programma": [{"titolo": "Inaugurazione della mostra La bellezza salverà il mondo", "quando": "venerdì 4 dicembre dalle ore 16:30 alle 18:30"}, {"titolo": "Quartieri Narranti: l'evento finale", "quando": "giovedì 3 dicembre"}], "tags": ["biblioteca", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "biblioteca_civica_berio", "category": "biblioteca", "title": "Biblioteca Civica Berio: Chiostro del Seicento e Spazio Lettura", "place": "Via del Seminario 16, Centro", "day_time": "Lunedì-Venerdì ore 08:00-19:00; Sabato ore 08:00-13:00", "description": "La principale biblioteca civica cittadina nell'ex Seminario dei Chierici, con chiostro centrale alberato, emeroteca e caffetteria.", "url": "https://www.bibliotechedigenova.it/berio", "programma": [{"titolo": "Inaugurazione della mostra La bellezza salverà il mondo", "quando": "venerdì 4 dicembre dalle ore 16:30 alle 18:30"}, {"titolo": "Quartieri Narranti: l'evento finale", "quando": "giovedì 3 dicembre"}], "tags": ["indoor", "studio", "chiostro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_30_biblioteca", "category": "biblioteca", "title": "Biblioteca De Amicis al Porto Antico (Bambini & Illustrazione)", "place": "Porto Antico: Magazzini del Cotone Modulo 1, Centro", "day_time": "Lun-Sab 09:00-19:00 (Sabato dedicato a bambini, ragazzi e famiglie)", "description": "Affacciata sull'acqua del Porto Antico: la più grande biblioteca italiana per ragazzi e fumetto/illustrazione, con laboratori gratuiti.", "url": "https://www.bibliotechedigenova.it/", "programma": [{"titolo": "Storie d'inverno e di festa con le Mileggiamé", "quando": "sabato 5 dicembre ore 16"}, {"titolo": "Quartieri Narranti: l'evento finale", "quando": "giovedì 3 dicembre"}, {"titolo": "Natale al Porto Antico 2026", "quando": "da sabato 5 dicembre a domenica 10 gennaio"}], "tags": ["biblioteca", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "biblioteca_de_amicis", "category": "biblioteca", "title": "Biblioteca De Amicis: Spazio Lettura sul Mare al Porto Antico", "place": "Magazzini del Cotone, 2° Modulo, Porto Antico", "day_time": "Da lunedì a sabato ore 09:00-19:00", "description": "Spazio di lettura e consultazione situato sul molo dei Magazzini del Cotone con ampie vetrate affacciate sul porto.", "url": "https://www.bibliotechedigenova.it/de-amicis", "programma": [{"titolo": "Storie d'inverno e di festa con le Mileggiamé", "quando": "sabato 5 dicembre ore 16"}, {"titolo": "Quartieri Narranti: l'evento finale", "quando": "giovedì 3 dicembre"}, {"titolo": "Natale al Porto Antico 2026", "quando": "da sabato 5 dicembre a domenica 10 gennaio"}], "tags": ["indoor", "porto_antico", "libri"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_31_biblioteca", "category": "biblioteca", "title": "Biblioteca Lercari & Parco Cinquecentesco di Villa Imperiale", "place": "12 min da Stazione Genova Brignole (San Fruttuoso - Via S. Fruttuoso 74), Centro", "day_time": "Sale affrescate Lun-Ven 09:00-18:00; Parco di Villa Imperiale aperto tutti i giorni", "description": "Una villa rinascimentale affrescata da Luca Cambiaso circondata da un grande parco a terrazze di lecci: ingresso completamente gratuito.", "url": "https://www.bibliotechedigenova.it/", "programma": [{"titolo": "Quartieri Narranti: l'evento finale", "quando": "giovedì 3 dicembre"}], "tags": ["biblioteca", "centro"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "tl_146_biblioteca", "category": "biblioteca", "title": "Biblioteca Civica Giovanni Serbandini \"Bini\"", "place": "Raggiungibile in treno / mezzi pubblici (Lavagna), Tigullio Or", "day_time": "orari, nei quali si potrà usufruire delle sale di lettura: | Lunedì dalle 09:00 alle 12:30 e dalle 14:00 alle 18:00 | Martedì dalle 09:00 al", "description": "Eventi | Contatti | Comune di Lavagna | Piazza della Libertà 47 - 16033 Lavagna (GE) | Codice fiscale / P; Prenotazione appuntamento | Segnalazione disservizio | Richiesta assistenza | Piattaforma whistleblowi", "url": "http://www.comune.lavagna.ge.it/biblioteca", "programma": [], "tags": ["biblioteca", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_85_biblioteca", "category": "biblioteca", "title": "Biblioteca Comunale \"Giacomo Devoto\"", "place": "Gita in auto / moto verso Borzonasca, Tigullio Or", "day_time": "ORARIO INVERNALE 2026/2027 - AGGIORNAMENTI 19.10", "description": "Calendario eventi | Nessun evento presente | Tutti gli eventi | Luoghi in evidenza | Palazzo | Sede comunale | Municipio del Comune di Borzonasca | Chiesa | Chiesa di San", "url": "http://www.comune.borzonasca.ge.it/", "programma": [], "tags": ["biblioteca", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_118_biblioteca", "category": "biblioteca", "title": "Biblioteca Corsi di Cultura \"Francesco ed Elena Bono\"", "place": "Raggiungibile in treno / mezzi pubblici (Chiavari), Tigullio Or", "day_time": "lunedì, Ottobre 26, 2026 | October 26, 2026 | 15:00 | - | 16:00 | Spagnolo 2° livello | 26 Ott @ 15:00 | - | 16:00 | Spagnolo 2° livello | O", "description": "visite guidate | Eventi | Cene | BIBLIOTECA | LIBRI: ELENCO | LIBRI: ULTIMI ARRIVI | Biblioteca: Regolamento | BIBLIOTECA: Orari | FAQ | CONTATTI | ISCRIZIONI | La cultur; CALENDARIO EVENTI | 7 eventi trov", "url": "http://www.chiavaricultura.org", "programma": [], "tags": ["biblioteca", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_197_biblioteca", "category": "biblioteca", "title": "Biblioteca Internazionale Città di Rapallo", "place": "Raggiungibile in treno / mezzi pubblici (Rapallo), Tigullio Occ", "day_time": "Orario provvisorio della segreteria (dal 23/10 al 06/11): venerdì 23/10 15.00-18; lunedì 26/10 10.00-12", "description": "Mostra tutti gli argomenti | Siti tematici | Sportello telematico tributi | sportello per la consultazione della posizione fiscale ai fini dei tributi locali IMU e TA; Eventi | Contatti | Comune di Rapallo | P", "url": "http://www.comune.rapallo.ge.it", "programma": [], "tags": ["biblioteca", "tigullio_occ"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_91_biblioteca", "category": "biblioteca", "title": "Biblioteca La Millenaria", "place": "Raggiungibile in treno / mezzi pubblici (Camogli), Golfo Paradiso", "day_time": "orario di apertura |: | martedì e venerdì 9:30-12:00 15:30-17:30 | Google Sites | Segnala una violazione | Dettagli pagina | Pagina agg", "description": "Il sito è stato rinnovato e migrato qui", "url": "http://sites.google.com/site/bibliotecadiruta/", "programma": [], "tags": ["biblioteca", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "biblioteca_universitaria", "category": "biblioteca", "title": "Biblioteca Universitaria di Genova: Salone Storico di Via Balbi", "place": "Via Balbi 40, Principe", "day_time": "Da lunedì a venerdì ore 08:30-18:30", "description": "Spazio studio e ricerca nell'ex Hotel Colombia di fronte alla stazione Principe, con sale di consultazione aperte a tutti.", "url": "https://www.bibliotecauniversitaria.ge.it/", "programma": [], "tags": ["indoor", "storico", "studio"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "es_8_biblioteca", "category": "biblioteca", "title": "Libreria Libraccio", "place": "Libreria Libraccio, Genova", "day_time": "Mo-Sa 10:00-19:00; Su 10:00-13:00,15:00-19:00", "description": "libri romanzi saggi testi scolastici", "url": "https://negozi.libraccio.it/", "programma": [], "tags": ["libreria (nuovo, scolastico e usato)"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "es_23_biblioteca", "category": "biblioteca", "title": "Mondadori", "place": "Via Venti Settembre 27 rosso, Genova", "day_time": "Mo-Sa 09:30-19:30; Su 10:00-19:00", "description": "libri romanzi saggi testi scolastici", "url": "https://www.mondadoristore.it/negozi/libreria/mondadori-bookstore-genova/MXV120", "programma": [], "tags": ["libreria (nuovo, scolastico e usato)"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "es_15_biblioteca", "category": "biblioteca", "title": "Sagep Editori", "place": "Via David Chiossone 2/2, Genova", "day_time": "Mo-Fr 08:30-13:00,14:00-17:30", "description": "libri romanzi saggi testi scolastici", "url": "https://www.sagep.it/", "programma": [], "tags": ["libreria (nuovo, scolastico e usato)"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "passeggiata_nervi_anita_garibaldi", "category": "passeggiata", "title": "Passeggiata Anita Garibaldi: Scogliera e Parchi di Nervi", "place": "Dal porticciolo di Nervi a Capolungo, Nervi", "day_time": "Sempre accessibile h24 (parchi aperti ore 08:00-19:00)", "description": "Percorso pedonale lungo la scogliera a picco sul mare collegato ai parchi storici e al roseto.", "url": "https://www.visitgenoa.it/it/parchi-di-nervi-1", "programma": [{"titolo": "Musica e arte ai Musei di Nervi", "quando": "in corso fino al 13 dicembre, Raccolte Frugone"}, {"titolo": "Inside Monet Genova", "quando": "in corso fino al 31 dicembre, Raccolte Frugone"}], "tags": ["outdoor", "scogliera", "mare"], "outdoor": true, "time_slot": "flessibile"}, {"id": "tl_27_passeggiata", "category": "passeggiata", "title": "Borgo Marinaro di Boccadasse & Belvedere Capo Santa Chiara", "place": "Bus 31 o 42 da Brignole / Passeggiata Corso Italia sul mare (30 min a piedi), Genova Mare", "day_time": "Sempre accessibile (magico per gelato artigianale, focaccia o aperitivo sugli scogli al tramonto)", "description": "Case color pastello strette attorno alla spiaggetta di ciottoli e una creuza che sale fino al belvedere di Capo Santa Chiara sotto il fiabesco Castello Türcke.", "url": "https://www.visitgenoa.it/it/boccadasse", "programma": [], "tags": ["natura", "genova_mare"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "borgo_boccadasse_capo_chiara", "category": "passeggiata", "title": "Borgo di Boccadasse: Il Porticciolo dei Pescatori e Capo Santa Chiara", "place": "Fine Corso Italia, Piazza Nettuno, Albaro / Boccadasse", "day_time": "Sempre accessibile h24", "description": "L'antico borgo marinaro con case pastello sulla spiaggia di ciottoli, la creusa verso Capo Santa Chiara e vista sul monte di Portofino.", "url": "https://www.visitgenoa.it/en/node/21375", "programma": [], "tags": ["outdoor", "borgo", "mare"], "outdoor": true, "time_slot": "flessibile"}, {"id": "tl_58_passeggiata", "category": "passeggiata", "title": "Castello Malaspina-Doria, Lago delle Lame & Faggete dell'Aveto", "place": "1h 15m in auto da Chiavari attraverso Rezzoaglio e il Lago delle Lame, Tigullio Or", "day_time": "Borgo alpino (1.012 m), specchio glaciale del Lago delle Lame a Rezzoaglio e sentieri del Monte Penna sempre aperti", "description": "Le Dolomiti della provincia di Genova: specchi d'acqua smeraldo tra abeti e faggi, il possente castello pentagonale dei Malaspina-Doria e il formaggio d'alpeggio San Sté.", "url": "https://www.turismosantostefanodaveto.it/", "programma": [], "tags": ["natura", "tigullio_or"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "tl_24_passeggiata", "category": "passeggiata", "title": "Parco Scenografico di Villa Durazzo-Pallavicini (Pegli)", "place": "Stazione Genova Pegli (proprio di fronte all'ingresso!) o Navebus dal Porto Antico, Genova Mare", "day_time": "Mar-Dom 09:30-17:00 (Inverno) / 09:30-19:00 (Primavera-Estate); Lun chiuso", "description": "Uno dei parchi romantici più belli d'Europa: un vero percorso teatrale ed esoterico in 3 atti tra grotte infernali, viali di camelie secolari, pagode e il Tempio di Diana sul lago.", "url": "https://www.villadurazzopallavicini.it/", "programma": [], "tags": ["natura", "genova_mare"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "parco_mura_funicolare_righi", "category": "passeggiata", "title": "Parco Urbano delle Mura: Funicolare Zecca-Righi e Forti", "place": "Partenza Funicolare Largo Zecca, arrivo Righi Belvedere, Righi", "day_time": "Funicolare attiva ore 06:40-24:00, sentieri percorribili con luce diurna", "description": "Sentiero panoramico lungo la cinta muraria secentesca che collega Forte Castellaccio, Sperone e Diamante con vista sulle vallate.", "url": "https://www.visitgenoa.it/it/parco-urbano-delle-mura-e-forti", "programma": [], "tags": ["outdoor", "trekking_urbano", "panoramico"], "outdoor": true, "time_slot": "flessibile"}, {"id": "tl_60_passeggiata", "category": "passeggiata", "title": "Parco di Villa Negrotto Cambiaso & Ciclabile sul Mare De André", "place": "Stazione di Arenzano o Cogoleto (5 min a piedi; noleggio bici direttamente sul lungomare!), Ponente Stura", "day_time": "Parco con pavoni aperto tutti i giorni 08:00-19:00/21:00; Pista ciclabile/pedonale Arenzano: Cogoleto: Varazze sempre aperta", "description": "Pavoni in libertà e serra Liberty in vetro e ghisa nel parco storico, più 11 km pianeggianti tra gallerie illuminate e calette turchesi sull'antico tracciato ferroviario a picco sul mare.", "url": "https://www.arenzanoturismo.it/", "programma": [], "tags": ["natura", "ponente_stura"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "tl_37_passeggiata", "category": "passeggiata", "title": "Sentiero di San Rocco, Batterie & Scoglio di Punta Chiappa", "place": "Da Camogli a piedi per la mulattiera di San Nicolò di Capodimonte o Battello per Porto Pidocchio, Golfo Paradiso", "day_time": "Sentiero del Parco di Portofino e chiesetta romanica di San Nicolò sempre accessibili", "description": "Una lingua di roccia antichissima protesa nel mare blu del Parco di Portofino, passando per la chiesa millenaria di San Nicolò di Capodimonte e piccoli ristorantini sugli scogli.", "url": "https://www.parcodiportofino.it/", "programma": [], "tags": ["natura", "golfo_paradiso"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "tl_11_passeggiata", "category": "passeggiata", "title": "Spianata Castelletto & Ascensore Art Nouveau di Piazza Portello", "place": "Ascensore Liberty da Piazza Portello (1 min da Via Garibaldi), Centro", "day_time": "Sempre accessibile (Ascensore attivo tutti i giorni ca. 06:40-24:00)", "description": "La 'terrazza sospesa' cantata da Giorgio Caproni: sali nella cabina Liberty a vetri colorati del 1909 e gusta una granita o un caffè sopra la distesa di tetti d'ardesia.", "url": "https://www.visitgenoa.it/it/spianata-castelletto", "programma": [], "tags": ["natura", "centro"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "spianata_castelletto_belvedere", "category": "passeggiata", "title": "Spianata Castelletto: Belvedere Montaldo e Tetti di Genova", "place": "Belvedere Luigi Montaldo (raggiungibile con ascensore Liberty da Piazza Portello), Castelletto", "day_time": "Sempre accessibile h24 (ascensore in servizio ore 06:40-24:00)", "description": "La terrazza panoramica che domina il centro storico, il porto e la sopraelevata. Ideale al tramonto o nelle sere limpide.", "url": "https://www.visitgenoa.it/it/spianata-castelletto_", "programma": [], "tags": ["outdoor", "panoramico", "tramonto"], "outdoor": true, "time_slot": "flessibile"}, {"id": "tl_67_passeggiata", "category": "passeggiata", "title": "Villa Serra di Comago: Parco All'Inglese, Laghetti & Cottage Tudor", "place": "20 min in auto da Genova o Trenino Genova: Casella (fermata Vicomorasso / S. Olcese + breve tratto), Polcevera Scrivia", "day_time": "Mar-Dom 09:30-17:30 (Inverno) / 09:30-19:30 (Estate); Lun chiuso", "description": "Un parco romantico dell'Ottocento con cigni, ponticelli, sequoie, ortensie e un autentico Cottage neogotico inglese in stile Tudor voluto dal Marchese Orso Serra.", "url": "https://www.villaserra.it/", "programma": [], "tags": ["natura", "polcevera_scrivia"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "tl_14_laboratorio", "category": "laboratorio", "title": "Antica Farmacia Sant'Anna dei Frati Carmelitani (1650)", "place": "Funicolare Sant'Anna da Piazza Portello (2 min a piedi tra le creuze), Centro", "day_time": "Lun-Ven 08:30-12:30 e 15:30-19:00; Sab 08:30-12:30; Dom chiuso", "description": "Raggiungibile con la funicolare: una piazzetta silenziosa dove dal 1650 i frati preparano Elisir di China, Acqua di Melissa, sciroppo di rose, miele balsamico e creme galeniche.", "url": "https://www.erboristeriadeifrati.it/", "programma": [], "tags": ["bottega", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_202_laboratorio", "category": "laboratorio", "title": "Aroma", "place": "Raggiungibile in treno / mezzi pubblici (Recco), Golfo Paradiso", "day_time": "Mo,Tu,Th,Fr,Sa,Su 12:30-14:30, 19:30-22:00", "description": "restaurant da esplorare a Recco, tra paesaggio ligure e memoria storica locale.", "url": "https://aromarestaurantrecco.it/", "programma": [], "tags": ["bottega", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_47_laboratorio", "category": "laboratorio", "title": "Atelier dei Velluti di Seta & Passeggiata nella Scogliera di Zoagli", "place": "Stazione di Zoagli (5 min a piedi dalla piazzetta sotto il viadotto sul mare), Tigullio Occ", "day_time": "Passeggiata Canevaro sugli scogli sempre aperta; Tessiture storiche (Cordani / Gaggioli) Lun-Ven/Sab", "description": "Cammina a filo d'onda lungo le due passeggiate scavate nella roccia e scopri gli ultimi telai manuali dell'Ottocento che tessono il velluto di seta cesellato.", "url": "https://www.comune.zoagli.ge.it/", "programma": [], "tags": ["bottega", "tigullio_occ"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "tl_243_laboratorio", "category": "laboratorio", "title": "Basquiat Lounge Bar", "place": "Raggiungibile in treno / mezzi pubblici (Sestri Levante), Tigullio Or", "day_time": "Mo-Su 16:30-26:00", "description": "bar da esplorare a Sestri Levante, tra paesaggio ligure e memoria storica locale.", "url": "https://www.facebook.com/people/Basquiat-lounge-bar/100036361730497/", "programma": [], "tags": ["bottega", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_191_laboratorio", "category": "laboratorio", "title": "Bottega Veneta", "place": "Gita in auto / moto verso Portofino, Tigullio Occ", "day_time": "Mo-Su 10:00-19:00", "description": "fashion_accessories da esplorare a Portofino, tra paesaggio ligure e memoria storica locale.", "url": "https://www.bottegaveneta.com/de-de/storelocator/portofino-viaroma", "programma": [], "tags": ["bottega", "tigullio_occ"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_23_laboratorio", "category": "laboratorio", "title": "Camiceria & Cravatteria Liberty E. Finollo (1899)", "place": "Via Roma 38r (accanto a Galleria Mazzini), Centro", "day_time": "Mar-Sab 09:30-13:00 e 15:30-19:30; Lun e Dom chiuso", "description": "Vetrina e boiserie Art Nouveau capolavoro d'ebanisteria: celebre nel mondo per le cravatte 'sette pieghe' con iniziali ricamate in bandiere nautiche.", "url": "https://www.finollo.it/", "programma": [], "tags": ["bottega", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_215_laboratorio", "category": "laboratorio", "title": "Dolci Tentazioni", "place": "Raggiungibile in treno / mezzi pubblici (Rossiglione), Ponente Stura", "day_time": "Tu-Su 08:00-22:00", "description": "ice_cream da esplorare a Rossiglione (300 m s.l.m.), tra paesaggio ligure e memoria storica locale.", "url": "https://italythat.rocks/2017/05/27/nuova-gelateria-artigianale-a-rossiglione/", "programma": [], "tags": ["bottega", "ponente_stura"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_20_laboratorio", "category": "laboratorio", "title": "Drogheria Torielli: 400 Cassetti di Spezie & Resine (1930)", "place": "Via di San Bernardo 32r (Centro Storico), Centro", "day_time": "Mar-Sab 09:00-13:00 e 15:30-19:30; Lun e Dom chiuso", "description": "Il profumo ti guida da metà del caruggio: pepe lungo di Giava, cardamomo, incensi pontificali, gomme arabiche, cere d'api e miscele segrete per il pandolce.", "url": "https://www.botteghestorichegenova.it/", "programma": [], "tags": ["bottega", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_39_laboratorio", "category": "laboratorio", "title": "Focaccerie Storiche IGP & Lungomare di Recco", "place": "Stazione di Recco (22 min di treno da Genova Brignole), Golfo Paradiso", "day_time": "Forni e ristoranti storici del Consorzio aperti tutti i giorni da mattina a sera", "description": "La patria della Focaccia di Recco col Formaggio IGP (due veli trasparenti di pasta senza lievito colmi di crescenza fusa), perfetta prima di proseguire a Camogli.", "url": "https://www.focacciadirecco.it/", "programma": [], "tags": ["bottega", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_203_laboratorio", "category": "laboratorio", "title": "Fondo", "place": "Raggiungibile in treno / mezzi pubblici (Recco), Golfo Paradiso", "day_time": "20:00-02:00", "description": "restaurant da esplorare a Recco, tra paesaggio ligure e memoria storica locale.", "url": "https://Ilfondopub", "programma": [], "tags": ["bottega", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_17_laboratorio", "category": "laboratorio", "title": "G.M. Luico: Il Laboratorio dei Turaccioli in Sughero (1855)", "place": "Salita Santa Caterina 17r (2 min da Piazza Fontane Marose), Centro", "day_time": "Mar-Sab 09:00-12:30 e 15:30-19:00; Lun e Dom chiuso", "description": "L'emblema dei negozi iper-specifici genovesi: 15 mq interamente dedicati a tappi di sughero su misura (dalle fiale alchimistiche alle botti navali) e corteccia da presepe.", "url": "https://www.botteghestorichegenova.it/", "programma": [], "tags": ["bottega", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_171_laboratorio", "category": "laboratorio", "title": "Gelateria Simonetti", "place": "Raggiungibile in treno / mezzi pubblici (Moneglia), Tigullio Or", "day_time": "Mo-Su 11:00-24:00", "description": "laboratorio o altre richieste di natura commerciale come ad esempio forniture per alberghi, bar, gelaterie e ristoranti potete contattare la nostra sede centrale e approf; laboratorio | La nostra realtà è da s", "url": "https://www.simonettigelati.it/", "programma": [], "tags": ["bottega", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_19_laboratorio", "category": "laboratorio", "title": "Incisoria Busellato: Timbri, Punzoni Navali & Ceralacca (1896)", "place": "Via al Ponte Reale 3r (di fronte a Piazza Caricamento / Acquario), Centro", "day_time": "Lun-Ven 09:00-12:30 e 14:30-18:30; Sab-Dom chiuso", "description": "Pareti intere di cassettiere in rovere di fine '800 ricolme di punzoni d'acciaio, sigilli in ottone per ceralacca e targhe delle grandi compagnie di navigazione.", "url": "https://www.busellato.it/", "programma": [], "tags": ["bottega", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_186_laboratorio", "category": "laboratorio", "title": "La Battigia", "place": "Raggiungibile in treno / mezzi pubblici (Pieve Ligure), Golfo Paradiso", "day_time": "PH,We-Mo 11:00-14:30,17:30-23:00", "description": "Ristorante e Pizzeria in riva al mare", "url": "https://labattigiasori.it/", "programma": [], "tags": ["bottega", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_200_laboratorio", "category": "laboratorio", "title": "La Manuelina", "place": "Raggiungibile in treno / mezzi pubblici (Recco), Golfo Paradiso", "day_time": "Th-Tu 12:00-15:00,20:00-23:00", "description": "Ristorante Gourmet", "url": "https://www.manuelina.it/", "programma": [], "tags": ["bottega", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_41_laboratorio", "category": "laboratorio", "title": "Museo degli Orologi da Torre Roberto Trebino (1824)", "place": "18 min in auto da Recco sulla Via della Costa verso la Val Fontanabuona, Golfo Paradiso", "day_time": "Lun-Ven 09:00-12:00 e 14:30-17:30 (consigliata telefonata per visita guidata all'atelier)", "description": "Fornitori ufficiali della Città del Vaticano: ad Uscio nascono dal 1824 gli ingranaggi meccanici giganti e i quadranti degli orologi dei campanili e dei palazzi pubblici di tutto il mondo.", "url": "https://www.trebino.it/museo/", "programma": [], "tags": ["bottega", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_55_laboratorio", "category": "laboratorio", "title": "Museo del Damasco & Antichi Telai della Seta di Lorsica", "place": "35 min in auto da Chiavari/Carasco lungo la Val Fontanabuona, Tigullio Or", "day_time": "Sabato e Domenica 15:00-17:00 (Inv) / 16:00-18:00 (Est); Lun-Ven su prenotazione alle tessiture De Martini", "description": "Tra i castagneti della Fontanabuona battono dal Cinquecento i telai manuali che creano damaschi e lampassi di seta pura per il Quirinale e le corti europee.", "url": "https://www.cittametropolitana.genova.it/", "programma": [], "tags": ["bottega", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_59_laboratorio", "category": "laboratorio", "title": "Museo della Carta di Mele: Antica Cartiera Piccardo (1756)", "place": "Stazione Genova Voltri + Bus 93 (10 min) o 25 min in auto da Genova nella Valle delle Ferriere (Acquasanta), Ponente Stura", "day_time": "Ven, Sab e Dom 10:00-13:00 e 15:00-18:00 (abbinabile alle Terme e al Santuario dell'Acquasanta!)", "description": "Dentro una vera cartiera settecentesca mossa dall'acqua nella gola di Acquasanta: vedi fabbricare dal vivo i fogli di carta di cotone a mano che per secoli usarono i notai d'Europa.", "url": "https://www.museocartamele.it/", "programma": [], "tags": ["bottega", "ponente_stura"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_61_laboratorio", "category": "laboratorio", "title": "Museo della Filigrana 'P.C. Bosio' & Botteghe Orafe di Campo Ligure", "place": "Stazione FS Campo Ligure-Masone (35 min di treno da Genova Brignole/Principe) o A26 Masone, Ponente Stura", "day_time": "Museo: Ven 15:30-18:00, Sab-Dom 10:30-12:00 e 15:30-18:00; Botteghe orafe nel borgo Mar-Dom", "description": "Uno dei Borghi più Belli d'Italia capitale nazionale della filigrana: decine di laboratori orafi intrecciano a mano fili d'argento e d'oro sottili come seta.", "url": "https://www.museofiligrana.org/", "programma": [], "tags": ["bottega", "ponente_stura"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_40_laboratorio", "category": "laboratorio", "title": "Museo delle Campane: Antica Fonderia Picasso (1850)", "place": "10 min in auto o Bus da Recco risalendo la verde Valle di Recco, Golfo Paradiso", "day_time": "Sabato 10:00-12:00 e 15:00-18:00 (altri giorni su appuntamento)", "description": "Un mestiere iper-specifico rarissimo: forni fusori, sagome in argilla, diapason e grandi campane in bronzo fuse per i campanili della Liguria e dell'America Latina.", "url": "https://www.comune.avegno.ge.it/", "programma": [], "tags": ["bottega", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_241_laboratorio", "category": "laboratorio", "title": "Osteria La Piccola", "place": "Raggiungibile in treno / mezzi pubblici (Sestri Levante), Tigullio Or", "day_time": "Mo,Tu,Fr,Sa,Su 12:00-14:30,19:00-22:00; We off; Th 12:00-17:00,19:00-22:00", "description": "Eventi | Menu | Galleria | Contatti | Lavora con Noi | ✕ | La Nostra Storia | L’Osteria La Piccola rappresenta il mio sogno divenuto realtà", "url": "https://osterialapiccola.com", "programma": [], "tags": ["bottega", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_242_laboratorio", "category": "laboratorio", "title": "Osteria Mattana", "place": "Raggiungibile in treno / mezzi pubblici (Sestri Levante), Tigullio Or", "day_time": "Mo-Su 20:00-23:59", "description": "restaurant da esplorare a Sestri Levante, tra paesaggio ligure e memoria storica locale.", "url": "http://www.osteriamattana.com/", "programma": [], "tags": ["bottega", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_248_laboratorio", "category": "laboratorio", "title": "Panificio Caligine Giovanna", "place": "Raggiungibile in treno / mezzi pubblici (Sori), Golfo Paradiso", "day_time": "We 07:00-12:30; Mo-Tu, Th-Sa 07:00-12:30,16:00-19:00", "description": "bakery da esplorare a Sori, tra paesaggio ligure e memoria storica locale.", "url": "https://www.facebook.com/caliginegiovanna", "programma": [], "tags": ["bottega", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_22_laboratorio", "category": "laboratorio", "title": "Pasticceria Liquoreria Marescotti di Cavo (1780)", "place": "Via di Fossatello 35r (5 min da Via Garibaldi), Centro", "day_time": "Mar-Dom 08:30-19:30; Lun chiuso (Aperta anche la Domenica!)", "description": "Pausa caffè e pasticceria nei saloni dorati settecenteschi con museo degli stampi lignei: assaggia i celebri Amaretti morbidi di Voltaggio e i Quaresimali.", "url": "https://www.pasticceriacavo.it/", "programma": [], "tags": ["bottega", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_71_laboratorio", "category": "laboratorio", "title": "Pasticcerie dei Canestrellini di Torriglia & Sentiero del Lago del Brugneto", "place": "45 min in auto da Genova risalendo la Val Bisagno (SS45) o Bus da Brignole, Polcevera Scrivia", "day_time": "Pasticcerie artigianali del Canestrellino (es. Guano / Nobile) Mar-Dom; Anello del Lago del Brugneto sempre aperto", "description": "Fuga nell'aria frizzante dell'Alta Val Trebbia: fai scorta dei veri Canestrellini burrosi a margherita sotto i ruderi del Castello Fieschi-Doria e passeggia lungo i fiordi boscosi del Lago del Brugneto.", "url": "https://www.parcoantola.it/", "programma": [], "tags": ["bottega", "polcevera_scrivia"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "tl_201_laboratorio", "category": "laboratorio", "title": "Pizzeria Del Ponte", "place": "Raggiungibile in treno / mezzi pubblici (Recco), Golfo Paradiso", "day_time": "Mo-Su 12:00-14:30,19:00-23:30", "description": "OFC TOGEL158 Clínica Hispana La Fe menyediakan informasi layanan kesehatan, panduan medis, dan edukasi kesehatan untuk membantu masyarakat memahami pentingnya menjaga kesehatan secara tepat.", "url": "https://www.pizzeriadelponte.com", "programma": [], "tags": ["bottega", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_204_laboratorio", "category": "laboratorio", "title": "Revello pasticceria focacceria", "place": "Raggiungibile in treno / mezzi pubblici (Recco), Golfo Paradiso", "day_time": "PH,Mo-Su 08:00-19:00", "description": "pastry da esplorare a Recco, tra paesaggio ligure e memoria storica locale.", "url": "https://www.revellocamogli.com/", "programma": [], "tags": ["bottega", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_187_laboratorio", "category": "laboratorio", "title": "Ristorante La Risacca", "place": "Raggiungibile in treno / mezzi pubblici (Pieve Ligure), Golfo Paradiso", "day_time": "Mo-Th 18:30-22:30; Fr-Sa 12:00-15:00, 18:30-23:00; Su 12:00-15:00, 18:30-22:30", "description": "EVENTI | Attiva/disattiva la ricerca sul sito web | Menu | Chiudi | La Risacca | Ristorante | EVENTI | Attiva/disattiva la ricerca sul sito web | Ristorante La Risacc", "url": "https://www.larisaccabogliasco.it", "programma": [], "tags": ["bottega", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_205_laboratorio", "category": "laboratorio", "title": "Ten Restaurants Recco", "place": "Raggiungibile in treno / mezzi pubblici (Recco), Golfo Paradiso", "day_time": "Mo-Su 12:00-15:00, 18:30-23:00", "description": "restaurant da esplorare a Recco, tra paesaggio ligure e memoria storica locale.", "url": "https://tenrestaurants.com/", "programma": [], "tags": ["bottega", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_18_ritrovo", "category": "ritrovo", "title": "Antica Barberia Giacalone: Gioiello Art Déco (Bene FAI)", "place": "Vico dei Caprettari 14r (tra San Lorenzo e Soziglia), Centro", "day_time": "Mar-Sab 08:30-19:00; Lun e Dom chiuso", "description": "Dieci metri quadrati rivestiti nel 1922 di cristalli opalini blu pavone e verde smeraldo: ancora in attività per barba a panno caldo e tutelata dal FAI.", "url": "https://fondoambiente.it/luoghi/barberia-giacalone", "programma": [], "tags": ["bottega", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_21_ritrovo", "category": "ritrovo", "title": "Antica Friggitoria Sa' Pesta (Forno a Legna dal 1883)", "place": "Via dei Giustiniani 16r, Centro", "day_time": "Lun-Sab solo a pranzo 12:00-15:00; Dom chiuso", "description": "Tappa pranzo leggendaria nei caruggi: farinata d'oro sfornata a legna nei giganteschi testi di rame, torta pasqualina di carciofi o bietole, ripieni e frisceu.", "url": "https://www.sapesta.it/", "programma": [], "tags": ["bottega", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_15_ritrovo", "category": "ritrovo", "title": "Confetteria Pietro Romanengo fu Stefano (1780)", "place": "Centro Storico: Via di Soziglia 74r, Centro", "day_time": "Lun 15:30-19:30; Mar-Sab 09:00-13:00 e 15:00-19:30 (Dicembre aperto anche Dom)", "description": "Boiserie del Settecento per un'arte rarissima: veri petali di rosa e violette canditi nello zucchero, gocce di rosolio, cortecce di cannella confettate e sciroppi.", "url": "https://www.romanengo.com/", "programma": [], "tags": ["bottega", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_16_ritrovo", "category": "ritrovo", "title": "Fabbrica di Cioccolato Romeo Viganotti (1866)", "place": "Metro De Ferrari: Vico dei Castagna 14r (Piazza delle Erbe), Centro", "day_time": "Mar-Sab 09:30-19:30; Dom 10:00-13:00 e 15:30-19:30; Lun chiuso (Aperta la Domenica!)", "description": "Una delle pochissime botteghe storiche aperte anche la domenica: laboratorio a vista con macchinari originali dell'Ottocento che colano praline, boeri e cremini.", "url": "https://www.romeoviganotti.com/", "programma": [], "tags": ["bottega", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "giardini_luzzati_spazio_comune", "category": "ritrovo", "title": "Giardini Luzzati: Spazio Comune, Serate, Dj Set e Musica", "place": "Piazza Giardini Luzzati, Centro Storico", "day_time": "Tutti i giorni ore 10:00-24:00 (venerdì e sabato fino alle 02:00 con dj set e live)", "description": "Piazza aperta e circolo nel cuore dei caruggi con area archeologica, bar all'aperto, dj set, concerti acustici e serate per bere qualcosa e ballare.", "url": "https://giardiniluzzati.it/", "programma": [], "tags": ["ritrovo", "musica", "caruggi", "ballare", "dj", "serata", "bere", "aperitivo"], "outdoor": true, "time_slot": "sera"}, {"id": "tl_49_ritrovo", "category": "ritrovo", "title": "Gran Caffè Defilla (1905) & Antica Osteria Luchin (1907): Chiavari", "place": "Centro Storico di Chiavari (Corso Garibaldi 4 / Via Bighetti 53), Tigullio Or", "day_time": "Defilla aperto tutti i giorni 07:30-21:00; Farinata da Luchin Lun-Sab pranzo e cena (Dom chiuso)", "description": "Due monumenti del gusto sotto i portici di Chiavari: gli specchi Liberty e la crema del Defilla, e la farinata bollente sfornata a legna sui tavoli di marmo da Luchin.", "url": "https://www.chiavariturismo.it/", "programma": [], "tags": ["bottega", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "mog_mercato_orientale_serate", "category": "ritrovo", "title": "MOG Mercato Orientale: Cocktail Bar, Aperitivo e Serate con Musica", "place": "Via XX Settembre 75r (Piazza della Corte), Centro / Via Xx Settembre", "day_time": "Lunedì-Giovedì ore 10:00-23:00; Venerdì-Sabato ore 10:00-24:00; Domenica ore 11:00-22:30", "description": "La corte coperta dentro il Mercato Orientale storico con vineria, birreria, cocktail bar, cucine dal mondo, aperitivi in musica e serate a tema.", "url": "https://www.moggenova.it/eventi/", "programma": [], "tags": ["indoor", "ritrovo", "bere", "aperitivo", "cena", "serata", "musica", "cocktail", "vino"], "outdoor": false, "time_slot": "sera"}, {"id": "es_0_ritrovo", "category": "ritrovo", "title": "Panificio e Pasticceria Barbieri: Panificio, Focacceria E Forno Genovese", "place": "Piazza Cavour 10, Chiavari", "day_time": "Tu-Sa 06:30-13:15,16:00-20:00; Su 06:30-13:00; Mo off", "description": "focaccia genovese pane fresco farinata grissini pandolce", "url": "https://panificiopasticceriabarbieri.it/", "programma": [], "tags": ["panificio, focacceria e forno genovese"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "es_1_ritrovo", "category": "ritrovo", "title": "Priano SBK Panificio Pasticceria: Panificio, Focacceria E Forno Genovese", "place": "Via Carlo Camozzini 76 rosso, Genova", "day_time": "Tu-Su 05:00-19:30", "description": "focaccia genovese pane fresco farinata grissini pandolce", "url": "https://www.priano.info/", "programma": [], "tags": ["panificio, focacceria e forno genovese"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "es_3_ritrovo", "category": "ritrovo", "title": "Speedy Pizza: Panificio, Focacceria E Forno Genovese", "place": "Via Colombo, Genova", "day_time": "Mo-Sa 10:30-15:00,17:30-20:30", "description": "focaccia genovese pane fresco farinata grissini pandolce", "url": "https://speedypizzagenova.business.site/", "programma": [], "tags": ["panificio, focacceria e forno genovese"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_9_altro", "category": "altro", "title": "Museo Diocesano & Chiostro Medievale di San Lorenzo", "place": "Metro San Giorgio / De Ferrari (3 min a piedi), Centro", "day_time": "Lun 10:00-13:00 e 14:00-18:00; Mer-Dom 14:00-18:00; Mar chiuso (Aperto il Lunedì!)", "description": "Tesoro 'salva-lunedì': un silenzioso chiostro romanico del XII secolo e i celebri Teli della Passione del '500 dipinti su fustagno indaco (gli antenati dei Blue Jeans!).", "url": "https://www.museodiocesanogenova.it/", "programma": [{"titolo": "Oltremare. Genova e il blu: arte in viaggio tra Mediterraneo e Cina", "quando": "in corso fino al 21 febbraio"}], "tags": ["abbazia", "centro"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_57_altro", "category": "altro", "title": "Abbazia Millenaria di Borzone & Misterioso Volto Megalitico", "place": "25 min in auto da Chiavari/Carasco verso la Valle Sturla e il Parco dell'Aveto, Tigullio Or", "day_time": "Complesso esterno, Castagno Monumentale e sentiero del Volto Megalitico sempre visitabili; chiesa aperta weekend", "description": "Un'abbazia in pietra nera del 1184 immersa nel silenzio della Valle Sturla, a pochi minuti a piedi dal più grande volto scolpito nella roccia preistorica/medievale d'Europa.", "url": "http://www.parcoaveto.it/", "programma": [], "tags": ["abbazia", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_38_altro", "category": "altro", "title": "Abbazia di San Fruttuoso di Capodimonte & Torre Doria (Bene FAI)", "place": "Battello da Camogli (30 min) o da Rapallo/Portofino, oppure trekking nel Parco di Portofino, Golfo Paradiso", "day_time": "Tutti i giorni 10:00-15:45 (Primavera/Estate fino 16:30-17:30): soggetto a condizioni del mare", "description": "Incastonata in una cala smeraldo senza strade né auto: abbazia benedettina sul mare con le tombe marmoree della famiglia Doria e il Cristo degli Abissi poco al largo.", "url": "https://fondoambiente.it/luoghi/abbazia-di-san-fruttuoso", "programma": [], "tags": ["abbazia", "golfo_paradiso"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_64_altro", "category": "altro", "title": "Badia Cistercense di Tiglieto (1120) & Ponte Romanico sull'Orba", "place": "45 min in auto da Masone/Rossiglione o da Arenzano valicando il Parco del Beigua, Ponente Stura", "day_time": "Piana dell'Orba, Ponte Romanico a 5 arcate e sentieri sempre aperti; Visite interne weekend Apr-Ott", "description": "La prima abbazia cistercense fondata fuori dalla Francia (1120!): una piana erbosa incantata circondata da pinete e attraversata dal ponte medievale sul fiume Orba.", "url": "https://www.parcobeigua.it/", "programma": [], "tags": ["abbazia", "ponente_stura"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_53_altro", "category": "altro", "title": "Chiostro di San Giorgio, Fortezze sul Mare & Borgo di Moneglia", "place": "Stazione di Moneglia (10 min a piedi nel borgo), Tigullio Or", "day_time": "Borgo, Chiostro francescano del '400 e Fortezza di Villafranca visitabili tutti i giorni", "description": "Uno dei Borghi più Belli d'Italia stretto tra due fortezze sul mare e gli agrumeti del chiostro francescano, patria del pittore Luca Cambiaso.", "url": "https://www.comune.moneglia.ge.it/", "programma": [], "tags": ["abbazia", "tigullio_or"], "outdoor": true, "time_slot": "pomeriggio"}, {"id": "tl_46_altro", "category": "altro", "title": "Funivia Panoramica & Santuario di Montallegro (612 m)", "place": "Stazione Funivia a 7 min a piedi dalla Stazione FS di Rapallo (o in auto), Tigullio Occ", "day_time": "Tutti i giorni 08:30/09:00 - 16:30/18:30 (Funivia soggetta a vento/manutenzione periodica)", "description": "L'unica funivia della Liguria ti solleva in 7 minuti dal livello del mare a 612 metri sopra l'intero Golfo del Tigullio, tra leccete secolari e trattorie tipiche.", "url": "https://santuariodimontallegro.com/", "programma": [], "tags": ["abbazia", "tigullio_occ"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_50_altro", "category": "altro", "title": "Piazza Medievale & Basilica dei Fieschi a San Salvatore", "place": "3 km dalla Stazione di Lavagna o Chiavari (Bus linea val Fontanabuona o ciclabile lungo l'Entella!), Tigullio Or", "day_time": "Tutti i giorni 09:00-12:00 e 15:00-18:00 (abbinabile alla ciclabile naturalistica del fiume Entella)", "description": "Un sagrato duecentesco intatto a fasce di marmo bianco e ardesia nera con rosone merlettato e Palazzo Comitale, voluto da Papa Innocenzo IV Fieschi nel 1244.", "url": "https://www.comune.cogorno.ge.it/", "programma": [], "tags": ["abbazia", "tigullio_or"], "outdoor": false, "time_slot": "pomeriggio"}, {"id": "tl_65_altro", "category": "altro", "title": "Santuario di Nostra Signora della Guardia (Balcone a 804 m)", "place": "30 min in auto da Genova Bolzaneto (o Bus AMT da Bolzaneto; ex-guidovia panoramica a piedi!), Polcevera Scrivia", "day_time": "Aperto tutti i giorni 07:30-19:00 (con Ristorante/Trattoria dei Pellegrini e sentiero piano dell'ex Guidovia)", "description": "La vetta del cuore dei genovesi sul Monte Figogna: nelle giornate limpide lo sguardo abbraccia tutta Genova, le Alpi Marittime innevate, Portofino e la Corsica.", "url": "https://www.santuarioguardia.it/", "programma": [], "tags": ["abbazia", "polcevera_scrivia"], "outdoor": false, "time_slot": "pomeriggio"}];
+const LABEL = {"cinema": "Cinema", "mostra": "Mostre", "musica": "Musica e teatro", "biblioteca": "Biblioteche", "passeggiata": "Passeggiate", "laboratorio": "Botteghe e sapori", "ritrovo": "Caffè e ritrovi", "altro": "Abbazie e borghi"};
+const MACRO_CATS = [
+  { id: "tutto", label: "Tutto" },
+  { id: "cinema", label: "Cinema" },
+  { id: "mostra", label: "Mostre" },
+  { id: "musica_teatro", label: "Musica e teatro" },
+  { id: "altro_macro", label: "Altro" }
+];
+const _params = new URLSearchParams(window.location.search);
+let cat = _params.get("cat") || "tutto";
+let query = _params.get("q") || "";
+let showAlwaysOpen = false;
+const expandedProg = new Set();
+const SEL_KEY = "genova_civica_sel_v1";
+const sel = new Set((() => {
+  try { return JSON.parse(localStorage.getItem(SEL_KEY) || "[]"); } catch { return []; }
+})());
+function persistSel() {
+  try { localStorage.setItem(SEL_KEY, JSON.stringify(Array.from(sel))); } catch {}
+}
+function syncUrl() {
+  if (!window.history || !window.history.replaceState) return;
+  const p = new URLSearchParams();
+  if (cat && cat !== "tutto") p.set("cat", cat);
+  if (query && query.trim()) p.set("q", query.trim());
+  const qs = p.toString();
+  window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+const STOP = new Set(["stasera","oggi","domani","dove","vado","andiamo","andare","cosa","facciamo","fare","ce","c","e","a","in","di","da","per","con","su","tra","fra","il","lo","la","i","gli","le","un","uno","una","mi","ti","ci","si","vi","che","chi","qualcosa","consigli","consiglio","vorrei","voglio","posto","posti","genova","settimana","questa","questo","nel","nella","nei","nelle","al","allo","alla","ai","agli","alle","del","dello","della","dei","degli","delle","se","o","oppure","ma","anche","po","bel","bella","bello","sera","pomeriggio","mattina","notte"]);
+const DAYS = ["domenica","lunedi","martedi","mercoledi","giovedi","venerdi","sabato"];
+
+const INTENTS = [
+  { name:"ballare", triggers:["ballare","ballo","balla","danzare","danza","discoteca","dj","djset","club","milonga","tango","swing","lindy","blues dance","salsa","latino","caraibico","pista","movida"], boostTerms:["ballare","ballo","swing","lindy","blues dance","milonga","tango","dj","claque","count basie","luzzati","zenaswingers","circolo vega","mog"], cats:["musica","ritrovo"], banner:"Locali e serate dove ballare:" },
+  { name:"bere", triggers:["bere","aperitivo","aperitivi","calice","vino","birra","cocktail","drink","pub","enoteca","spritz","caruggi","vicoli","chiacchierare"], boostTerms:["aperitivo","vino","birra","cocktail","bar","luzzati","mog","mercato orientale","carmine","caruggi","ritrovo","caff","sciamadda","viganotti"], cats:["ritrovo","musica","laboratorio"], banner:"Aperitivi e locali nei caruggi:" },
+  { name:"pioggia", triggers:["piove","pioggia","diluvia","coperto","interno","freddo","brutto tempo","chiuso"], boostTerms:["indoor","cinema","mostra","museo","palazzo","biblioteca","teatro","mercato"], cats:["cinema","mostra","biblioteca","musica","laboratorio"], indoorOnly:true, banner:"Proposte al coperto:" },
+  { name:"cinema", triggers:["film","cinema","proiezione","proiezioni","pellicola","sottotitoli","lingua originale","sala"], boostTerms:["cinema","sivori","america","odeon","nickelodeon","film","proiezioni"], cats:["cinema"], banner:"Cinema in programmazione:" },
+  { name:"mostra", triggers:["mostra","mostre","museo","musei","arte","quadri","fotografia","esposizione","palazzo","rolli"], boostTerms:["mostra","museo","palazzo","ducale","strada nuova","reale","spinola","galata","castello","nervi"], cats:["mostra"], banner:"Mostre e musei:" },
+  { name:"passeggiata", triggers:["passeggiata","passeggiare","camminare","mare","vista","panorama","tramonto","aperto","sole","parco","borgo","boccadasse","nervi","castelletto","righi","trekking"], boostTerms:["passeggiata","mare","belvedere","boccadasse","nervi","castelletto","righi","acquedotto","parco","borgo"], cats:["passeggiata","altro"], banner:"Passeggiate e percorsi all'aperto:" },
+  { name:"mangiare", triggers:["mangiare","cena","cenare","pranzo","focaccia","farinata","cioccolato","dolce","gelato","bottega","assaggiare","fame","sciamadda"], boostTerms:["farinata","cioccolato","confetteria","mog","mercato","friggitoria","forno","pasticceria","bottega"], cats:["laboratorio","ritrovo"], banner:"Botteghe storiche e sapori:" }
+];
+
+function analyzeQuery(qRaw) {
+  const nq = norm(qRaw);
+  if (!nq) return null;
+  const matchedIntents = INTENTS.filter(it => it.triggers.some(t => nq.includes(norm(t))));
+  const now = new Date();
+  let targetDay = null;
+  if (/\boggi\b|\bstasera\b|\bstanotte\b/.test(nq)) targetDay = DAYS[now.getDay()];
+  else if (/\bdomani\b/.test(nq)) targetDay = DAYS[(now.getDay() + 1) % 7];
+  else {
+    for (const d of DAYS) if (nq.includes(d)) { targetDay = d; break; }
+  }
+  const wantEvening = /\b(stasera|sera|serata|notte|tardi|dopo cena)\b/.test(nq);
+  const wantWeekend = /\b(weekend|fine settimana)\b/.test(nq);
+  const words = nq.split(/[^a-z0-9]+/).filter(w => w.length >= 2 && !STOP.has(w));
+  return { nq, matchedIntents, targetDay, wantEvening, wantWeekend, words };
+}
+
+function scoreItem(d, info) {
+  const progText = (d.programma || []).map(p => `${p.titolo} ${p.quando}`).join(" ");
+  const hay = norm(`${d.title} ${d.place} ${d.description} ${d.day_time} ${(d.tags||[]).join(" ")} ${progText}`);
+  const progHay = norm(progText);
+  const dtHay = norm(d.day_time);
+
+  if (info.matchedIntents.length > 0) {
+    let score = 0;
+    for (const it of info.matchedIntents) {
+      if (it.indoorOnly && d.outdoor) return 0;
+      let intentHits = 0;
+      for (const term of it.boostTerms) if (hay.includes(norm(term))) intentHits += 4;
+      if (it.cats.includes(d.category)) intentHits += 2;
+      if (intentHits === 0) return 0;
+      score += intentHits;
+    }
+    if (score === 0) return 0;
+  }
+
+  for (const w of info.words) {
+    const isIntentWord = info.matchedIntents.some(it => it.triggers.some(tr => norm(tr).includes(w) || w.includes(norm(tr))));
+    if (hay.includes(w)) score += 5;
+    else if (!isIntentWord && info.matchedIntents.length === 0) return 0;
+  }
+  if (info.matchedIntents.length === 0 && info.words.length === 0) score = 2;
+  if (info.targetDay) {
+    if (progHay.includes(info.targetDay)) score += 6;
+    if (dtHay.includes(info.targetDay) || dtHay.includes("tutti i giorni")) score += 2;
+    if (dtHay.includes(`${info.targetDay} chiuso`)) return 0;
+  }
+  if (info.wantWeekend && (progHay.includes("venerdi") || progHay.includes("sabato") || progHay.includes("domenica"))) score += 5;
+  if (info.wantEvening && (d.time_slot === "sera" || hay.includes("21:") || hay.includes("20:") || hay.includes("serale"))) score += 4;
+  if ((d.programma || []).length > 0) score += 2;
+  return score;
+}
+
+function matchesMacroCat(itemCat, macroId) {
+  if (macroId === "tutto") return true;
+  if (macroId === "cinema") return itemCat === "cinema";
+  if (macroId === "mostra") return itemCat === "mostra";
+  if (macroId === "musica_teatro") return itemCat === "musica";
+  if (macroId === "altro_macro") return !["cinema", "mostra", "musica"].includes(itemCat);
+  return itemCat === macroId;
+}
+
+function renderPills() {
+  document.getElementById("pills").innerHTML = MACRO_CATS.map(c =>
+    `<button class="pill ${c.id === cat ? 'on' : ''}" data-k="${c.id}" type="button" aria-pressed="${c.id === cat ? 'true' : 'false'}">${c.label}</button>`
+  ).join("");
+  document.querySelectorAll(".pill").forEach(b => b.onclick = () => {
+    cat = b.dataset.k;
+    syncUrl();
+    renderPills();
+    render();
+  });
+}
+
+function render() {
+  const info = analyzeQuery(query);
+  const ansEl = document.getElementById("ans");
+  let pool = DATA.filter(d => matchesMacroCat(d.category, cat));
+  let hiddenAlwaysOpen = 0;
+
+  if (info) {
+    const scored = pool.map(d => ({ d, s: scoreItem(d, info) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+    pool = scored.map(x => x.d);
+    ansEl.textContent = pool.length
+      ? (info.matchedIntents.length ? info.matchedIntents[0].banner : `${pool.length} proposte trovate`)
+      : `Nessuna proposta per "${query.trim()}".`;
+    ansEl.classList.add("show");
+  } else {
+    ansEl.classList.remove("show");
+    const withProg = pool.filter(d => (d.programma || []).length > 0);
+    const alwaysOpen = pool.filter(d => (d.programma || []).length === 0);
+    if (!showAlwaysOpen && withProg.length > 0) {
+      hiddenAlwaysOpen = alwaysOpen.length;
+      pool = withProg;
+    }
+  }
+
+  document.getElementById("list").innerHTML = pool.map(d => {
+    const progs = d.programma || [];
+    const showAll = expandedProg.has(d.id);
+    const shown = showAll ? progs : progs.slice(0, 3);
+    const progListHtml = shown.length
+      ? `<ul class="prog" role="list">${shown.map(p => `<li>${esc(p.titolo)} <span>${esc(p.quando)}</span></li>`).join("")}</ul>`
+      : "";
+    const moreBtn = progs.length > 3
+      ? `<button type="button" class="more-prog" data-more="${esc(d.id)}" aria-expanded="${showAll ? 'true' : 'false'}">${showAll ? "Mostra meno" : `Vedi tutto il programma (+${progs.length - 3})`}</button>`
+      : "";
+    const safeHref = /^https?:\/\//i.test(String(d.url || "").trim()) ? d.url.trim() : "";
+    const srcLink = safeHref
+      ? `<a class="src" href="${esc(safeHref)}" target="_blank" rel="noopener" aria-label="Sito ufficiale — ${esc(d.title)}">Sito ufficiale</a>`
+      : "";
+    const actionsHtml = (moreBtn || srcLink) ? `<div class="card-actions">${moreBtn}${srcLink}</div>` : "";
+    const catName = LABEL[d.category] || d.category;
+    const chkId = `chk-${esc(d.id)}`;
+    const isSel = sel.has(d.id);
+    return `<article class="card ${isSel ? 'sel' : ''}" data-id="${esc(d.id)}">
+      <div class="card-content">
+        <div class="cat-kicker">${esc(catName)}</div>
+        <h2 class="t"><label class="card-title-label" for="${chkId}">${esc(d.title)}</label></h2>
+        <p class="m">${esc(d.place)}</p>
+        ${d.day_time ? `<p class="m">${esc(d.day_time)}</p>` : ""}
+        ${(!progs.length && d.description) ? `<p class="d">${esc(d.description)}</p>` : ""}
+        ${progListHtml}
+        ${actionsHtml}
+      </div>
+      <input class="card-check" type="checkbox" id="${chkId}" ${isSel ? 'checked' : ''}>
+    </article>`;
+  }).join("");
+
+  const moreWrap = document.getElementById("moreWrap");
+  if (!info && (hiddenAlwaysOpen > 0 || showAlwaysOpen)) {
+    moreWrap.innerHTML = showAlwaysOpen
+      ? `<button type="button" class="more-places" id="toggleAlwaysOpen" aria-expanded="true">Mostra solo la programmazione della settimana</button>`
+      : `<button type="button" class="more-places" id="toggleAlwaysOpen" aria-expanded="false">Mostra anche luoghi sempre aperti (+${hiddenAlwaysOpen})</button>`;
+    document.getElementById("toggleAlwaysOpen").onclick = () => {
+      showAlwaysOpen = !showAlwaysOpen;
+      render();
+    };
+  } else {
+    moreWrap.innerHTML = "";
+  }
+
+  document.querySelectorAll(".more-prog").forEach(btn => {
+    btn.onclick = e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = btn.dataset.more;
+      expandedProg.has(id) ? expandedProg.delete(id) : expandedProg.add(id);
+      render();
+      const nextBtn = Array.from(document.querySelectorAll(".more-prog")).find(b => b.dataset.more === id);
+      if (nextBtn) nextBtn.focus();
+    };
+  });
+
+  document.querySelectorAll(".card").forEach(c => {
+    const id = c.dataset.id;
+    const chk = c.querySelector(".card-check");
+    if (chk) {
+      chk.onchange = () => {
+        chk.checked ? sel.add(id) : sel.delete(id);
+        c.classList.toggle("sel", chk.checked);
+        persistSel();
+        bar();
+      };
+    }
+    c.onclick = e => {
+      if (e.target.closest("a, button, input, label")) return;
+      const next = !sel.has(id);
+      next ? sel.add(id) : sel.delete(id);
+      if (chk) chk.checked = next;
+      c.classList.toggle("sel", next);
+      persistSel();
+      bar();
+    };
+  });
+}
+
+function cleanPlain(s) {
+  return String(s || "").replace(/[\u2014\u2013\u2015]/g, "-").replace(/\s+/g, " ").trim();
+}
+
+function message() {
+  const chosen = DATA.filter(d => sel.has(d.id));
+  if (!chosen.length) return "";
+  const head = chosen.length === 1
+    ? "Ho visto questa cosa a Genova questa settimana, se ti va:"
+    : "Ti lascio un paio di idee per questa settimana a Genova:";
+  const body = chosen.map(d => {
+    const p = (d.programma || [])[0];
+    const when = p ? `${cleanPlain(p.titolo)}, ${cleanPlain(p.quando)}` : cleanPlain(d.day_time);
+    const safeHref = /^https?:\/\//i.test(String(d.url || "").trim()) ? String(d.url).trim().replace(/[.,;:!?)]+$/, "") : "";
+    const lines = [`• *${cleanPlain(d.title)}*`, `  ${cleanPlain(d.place)}`, `  ${when}`];
+    if (safeHref) lines.push(`  Info: ${safeHref}`);
+    return lines.join("\n");
+  }).join("\n\n");
+  const tail = chosen.length === 1 ? "Dimmi se ti ispira!" : "Dimmi se ti ispira qualcosa!";
+  return `${head}\n\n${body}\n\n${tail}`;
+}
+
+function getMessageText() {
+  const box = document.getElementById("previewBox");
+  const ed = document.getElementById("msgEdit");
+  if (box && box.classList.contains("open") && ed && ed.value.trim()) {
+    return ed.value;
+  }
+  return message();
+}
+
+function bar() {
+  const n = sel.size;
+  document.getElementById("bar").classList.toggle("show", n > 0);
+  document.getElementById("count").textContent = n === 1 ? "1 scelta" : `${n} scelte`;
+  const ed = document.getElementById("msgEdit");
+  if (ed) ed.value = message();
+}
+
+const qIn = document.getElementById("q");
+qIn.oninput = e => {
+  query = e.target.value;
+  if (query && cat !== "tutto") { cat = "tutto"; renderPills(); }
+  syncUrl();
+  render();
+};
+
+document.getElementById("togglePreview").onclick = () => {
+  const box = document.getElementById("previewBox");
+  const open = box.classList.toggle("open");
+  document.getElementById("togglePreview").setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) document.getElementById("msgEdit").value = message();
+};
+document.getElementById("send").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(getMessageText()), "_blank");
+document.getElementById("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(getMessageText()); document.getElementById("copy").textContent = "Copiato"; }
+  catch { prompt("Copia il testo:", getMessageText()); }
+  setTimeout(() => document.getElementById("copy").textContent = "Copia testo", 1500);
+};
+
+if (query) qIn.value = query;
+renderPills(); render(); bar();
+
+if (location.protocol.startsWith("http")) {
+  fetch("./data/events.json")
+    .then(r => r.ok ? r.json() : null)
+    .then(rows => {
+      if (!Array.isArray(rows) || !rows.length) return;
+      DATA = rows.map(r => ({
+        id: r.id,
+        category: r.category,
+        title: r.title,
+        place: [r.address || r.venue, r.district].filter(Boolean).join(", "),
+        day_time: r.day_time || "",
+        description: r.summary || "",
+        url: r.url || "",
+        programma: r.showtimes || [],
+        tags: r.tags || [],
+        outdoor: Boolean(r.outdoor),
+        time_slot: r.time_slot || "flessibile"
+      }));
+      renderPills(); render(); bar();
+    })
+    .catch(() => {});
+}
+</script>
+<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body>
+</html>

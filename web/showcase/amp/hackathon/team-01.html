@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="it" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-kind" content="other">
+  <title>Squadra 01 · Bussola Nautica &amp; Geofencing D.M. 26/04/1999 — Portofino Mare e Terra</title>
+  <meta name="description" content="Verificatore nautico punto-in-poligono in tempo reale per diportisti, skipper, charter e kayak nell'Area Marina Protetta di Portofino: Zone A, B e C, campi boe San Fruttuoso Est/Ovest, tariffe 2026 e atti REO.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..600&display=swap">
+
+  <link rel="stylesheet" href="../assets/system.css">
+  <link rel="stylesheet" href="../assets/layout/layout.css">
+  <link rel="stylesheet" href="../vendor/leaflet.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./shell.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="skip-link" href="#main">Salta al contenuto</a>
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Portofino Mare e Terra</a>
+    <ul class="nav__links">
+      <li class="nav__item"><a class="nav__link" href="#bussola" aria-current="page">Bussola e Mappa</a></li>
+      <li class="nav__item"><a class="nav__link" href="#verdetto">Verdetto REO</a></li>
+      <li class="nav__item"><a class="nav__link" href="#ormeggi">Campi Boe e Distanze</a></li>
+      <li class="nav__item"><a class="nav__link" href="#atti">Atti Ufficiali</a></li>
+      <li class="nav__item"><a class="nav__link" href="../hackathon.html">Padiglione Hackathon</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#bussola">Verifica punto in mare</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO COMPATTO STRUMENTO SQUADRA 01 -->
+  <section class="section tool-hero ground-base" id="top">
+    <div class="wrap stack-5">
+      <nav class="team-crumb" aria-label="Percorso di navigazione">
+        <a href="../index.html">Portofino Mare e Terra</a>
+        <span aria-hidden="true">/</span>
+        <a href="../hackathon.html">Padiglione Hackathon</a>
+        <span aria-hidden="true">/</span>
+        <span>Squadra 01 · Diportisti, Skipper, Charter e Kayak</span>
+      </nav>
+
+      <div class="section-head--split">
+        <div>
+          <p class="hero-notice"><strong>D.M. 26/04/1999 e REO D.M. 01/07/2008</strong> · Geofencing nautico su geometria ufficiale</p>
+          <h1>Bussola Nautica e Geofencing sul Promontorio</h1>
+          <p class="t-lead measure">Tocca qualsiasi specchio acqueo sulla carta, scegli una delle sei cale di riferimento o inserisci coordinate WGS84, lunghezza fuori tutto e propulsione per ottenere il verdetto normativo immediato su navigazione, velocità, ancoraggio, gavitelli e balneazione.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#bussola">Calcola punto nave</a>
+          <a class="btn btn--secondary" href="../api/team/01" target="_blank" rel="noopener noreferrer">JSON API live</a>
+        </div>
+      </div>
+
+      <dl class="stats civic-stats" aria-label="Metriche dataset verificato Squadra 01">
+        <div>
+          <dt class="t-small muted">Poligoni ministeriali D.M. 99</dt>
+          <dd id="stat-polygons" class="t-stat tabular">5</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Gavitelli e boe georeferenziate</dt>
+          <dd id="stat-buoys" class="t-stat tabular">30</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Atti Consorzio AMP indicizzati</dt>
+          <dd id="stat-acts" class="t-stat tabular">3.693</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Scansioni PDF sbloccate OCR</dt>
+          <dd id="stat-ocr" class="t-stat tabular">586</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- SEZIONE 1: CONTROLLI IMBARCAZIONE, CALE RAPIDE E MAPPA LEAFLET -->
+  <section class="section civic-section ground-surface" id="bussola" aria-labelledby="h-bussola">
+    <div class="wrap stack-6">
+      <div class="section-head--split">
+        <div>
+          <h2 id="h-bussola">Punto nave, unità da diporto e carta D.M. 26/04/1999 <span class="muted">clicca in mare per interrogare il poligono</span></h2>
+          <p class="t-lead">Imposta la lunghezza fuori tutto (LFT) e il sistema di propulsione: le regole di accesso e i campi boe ammessi cambiano tra natanti entro 7,50 m, unità fino a 24 m e navi oltre 24 m.</p>
+        </div>
+      </div>
+
+      <div class="stack-2">
+        <p class="t-label muted">Sei punti nautici preimpostati (clic rapido)</p>
+        <div id="preset-bar" class="preset-bar" role="group" aria-label="Cale e punte preimpostate">
+          <button type="button" class="chip-btn" data-preset="cala-dell-oro" aria-pressed="false">Cala dell'Oro · Zona A</button>
+          <button type="button" class="chip-btn" data-preset="rada-san-fruttuoso" aria-pressed="true">Rada San Fruttuoso · Zona B</button>
+          <button type="button" class="chip-btn" data-preset="punta-chiappa" aria-pressed="false">Punta Chiappa · Zona B</button>
+          <button type="button" class="chip-btn" data-preset="baia-di-paraggi" aria-pressed="false">Baia di Paraggi · Zona C</button>
+          <button type="button" class="chip-btn" data-preset="punta-del-faro" aria-pressed="false">Punta del Faro · Zona B</button>
+          <button type="button" class="chip-btn" data-preset="punta-cannette" aria-pressed="false">Punta Cannette · Divieto Sub 150m</button>
+        </div>
+      </div>
+
+      <form id="nautical-form" class="filter-grid" aria-label="Parametri punto nave e caratteristiche scafo">
+        <label class="field" for="inp-lat">
+          <span>Latitudine Nord (WGS84)</span>
+          <input id="inp-lat" name="lat" type="number" step="0.0001" min="44.2400" max="44.4000" value="44.3118" required class="tabular">
+        </label>
+
+        <label class="field" for="inp-lon">
+          <span>Longitudine Est (WGS84)</span>
+          <input id="inp-lon" name="lon" type="number" step="0.0001" min="9.0800" max="9.2800" value="9.1752" required class="tabular">
+        </label>
+
+        <label class="field" for="inp-length">
+          <span>Lunghezza barca LFT (metri)</span>
+          <input id="inp-length" name="length_m" type="number" step="0.1" min="2.0" max="60.0" value="9.0" required class="tabular">
+        </label>
+
+        <label class="field" for="sel-propulsion">
+          <span>Propulsione unità (Art. 16 REO)</span>
+          <select id="sel-propulsion" name="propulsion">
+            <option value="vela_remi">Vela, remi, kayak o SUP</option>
+            <option value="elettrico">Propulsore elettrico</option>
+            <option value="motore_eco" selected>Motore eco-compatibile (Dir. 2003/44/CE, 4T o 2T ID)</option>
+            <option value="motore_std">Motore termico standard (non certificato eco)</option>
+          </select>
+        </label>
+
+        <div class="field filter-grid__wide">
+          <span>Taglie scafo di riferimento normativo</span>
+          <div class="preset-bar" role="group" aria-label="Lunghezze scafo tipiche">
+            <button type="button" class="chip-btn" data-len="4.5" data-prop="vela_remi">Kayak / Deriva 4,5 m</button>
+            <button type="button" class="chip-btn" data-len="6.5">Gozzo / Natante 6,5 m (&lt;= 7,5 m)</button>
+            <button type="button" class="chip-btn" data-len="9.0" aria-pressed="true">Natante 9,0 m (7,5 - 10 m)</button>
+            <button type="button" class="chip-btn" data-len="14.0">Imbarcazione 14,0 m (10 - 24 m)</button>
+            <button type="button" class="chip-btn" data-len="26.0">Nave diporto 26,0 m (&gt; 24 m)</button>
+          </div>
+        </div>
+
+        <div class="filter-grid__actions" style="grid-column: auto / span 6;">
+          <button type="submit" class="btn btn--primary">Verifica posizione e regole</button>
+          <button type="button" id="btn-gps" class="btn btn--secondary">Usa GPS di bordo</button>
+        </div>
+      </form>
+
+      <div class="map-stage">
+        <div class="map-toolbar">
+          <div class="preset-bar" role="group" aria-label="Sfondo cartografico">
+            <button type="button" class="chip-btn" data-map-base="sea" aria-pressed="true">Carta topografica e batimetrica</button>
+            <button type="button" class="chip-btn" data-map-base="sat" aria-pressed="false">Ortofoto satellitare</button>
+            <button type="button" id="btn-map-reset" class="chip-btn">Inquadra intero Promontorio</button>
+          </div>
+          <fieldset class="layer-toggles">
+            <legend class="sr-only">Livelli cartografici nautici</legend>
+            <label class="check-line" for="chk-zones">
+              <input id="chk-zones" type="checkbox" checked>
+              <span>Poligoni Zone A / B / C e 150 m</span>
+            </label>
+            <label class="check-line" for="chk-moorings">
+              <input id="chk-moorings" type="checkbox" checked>
+              <span>5 Campi boe diporto</span>
+            </label>
+            <label class="check-line" for="chk-buoys">
+              <input id="chk-buoys" type="checkbox" checked>
+              <span>Boe gialle confine e gavitelli sub</span>
+            </label>
+          </fieldset>
+        </div>
+
+        <div id="nautical-map" class="tool-map" role="region" aria-label="Mappa interattiva di geofencing nautico dell'Area Marina Protetta di Portofino"></div>
+
+        <div class="map-legend" aria-label="Legenda zonazione marina">
+          <span><i class="swatch" style="background:#dc2626"></i>Zona A · Riserva Integrale (Cala dell'Oro)</span>
+          <span><i class="swatch" style="background:#d97706"></i>Zona B · Riserva Generale (Faro - Punta Chiappa)</span>
+          <span><i class="swatch" style="background:#0284c7"></i>Zona C · Riserva Parziale (Paraggi / Camogli)</span>
+          <span><i class="swatch" style="background:#7c3aed"></i>Divieto immersioni 0-150 m (Punta Cannette - Scogli Grossi)</span>
+          <span><i class="swatch" style="background:#eab308"></i>Boe luminose di perimetro AMP</span>
+          <span><i class="swatch" style="background:#15803d"></i>Campi boe diporto</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 2: VERDETTO SEMAFORICO TESTUALE E QUADRO REO -->
+  <section class="section civic-section ground-base" id="verdetto" aria-labelledby="h-verdetto">
+    <div class="wrap stack-6">
+      <div class="place-header">
+        <div class="stack-2">
+          <div class="place-meta-row">
+            <span id="res-zone-badge" class="zone-badge">ZONA B</span>
+            <span id="res-coords" class="t-small muted tabular">44.3118° N, 9.1752° E</span>
+            <span id="res-reo-ref" class="tag-inline tabular">Art. 16 c. 6 REO D.M. 01/07/2008</span>
+          </div>
+          <h2 id="h-verdetto">Zona B — Riserva Generale</h2>
+          <p id="res-zone-sub" class="t-small muted">Include San Fruttuoso (escluso corridoio rada), Cala degli Inglesi e i 20 siti subacquei</p>
+        </div>
+        <div class="btn-row">
+          <a id="link-amp-norm" class="btn btn--secondary btn--sm" href="https://www.portofinoamp.it/nautica/normativa" target="_blank" rel="noopener noreferrer">Disciplina ufficiale AMP</a>
+        </div>
+      </div>
+
+      <div id="overall-banner" class="verdict-banner" data-state="caution" role="status" aria-live="polite">
+        <p id="overall-badge" class="t-label ink">ZONA B · RISERVA GENERALE</p>
+        <h3 id="overall-headline">Verifica punto nave in corso...</h3>
+        <p id="overall-detail" class="t-small">Interrogazione in tempo reale della geometria D.M. 26/04/1999 e del Regolamento di Esecuzione e Organizzazione.</p>
+      </div>
+
+      <dl class="stats civic-stats" aria-label="Sintesi tecnica scafo, tariffario 2026 e rilevamento boa">
+        <div>
+          <dt id="kpi-vessel-note" class="t-small muted">Categoria unità da diporto</dt>
+          <dd id="kpi-vessel-label" class="t-stat tabular">9,0 m LFT</dd>
+        </div>
+        <div>
+          <dt id="kpi-tariff-note" class="t-small muted">Tariffa giornaliera gavitello 2026</dt>
+          <dd id="kpi-tariff-daily" class="t-stat tabular">€ 75 / gg</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Forfait stagionale 2026 (+ bollo € 16)</dt>
+          <dd id="kpi-tariff-season" class="t-stat tabular">€ 1.575</dd>
+        </div>
+        <div>
+          <dt id="kpi-buoy-name" class="t-small muted">Boa di confine o sito più vicino</dt>
+          <dd id="kpi-buoy-dist" class="t-stat tabular">0,03 NM</dd>
+        </div>
+      </dl>
+
+      <div class="stack-4">
+        <h3 class="subhead">Cinque verifiche operative sul punto selezionato (Navigazione, Velocità, Ancoraggio, Gavitello, Balneazione)</h3>
+        <ul id="verdicts-list" class="rows" aria-label="Esito semaforico per le cinque voci nautiche"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 3: CAMPI BOE DIPORTO E DISTANZE IN MIGLIA NAUTICHE AI GAVITELLI -->
+  <section class="section civic-section ground-surface" id="ormeggi" aria-labelledby="h-ormeggi">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="h-ormeggi">Campi boe regolamentati e gavitelli più vicini <span class="muted">distanze reali calcolate in miglia nautiche e metri</span></h2>
+        <p class="t-lead">Verifica immediata di compatibilità della tua lunghezza fuori tutto con i cinque campi di ormeggio del Consorzio AMP (San Fruttuoso Est entro 7,5 m, San Fruttuoso Ovest fino a 24 m, Cala degli Inglesi, Punta del Bussego e Porto Pidocchio) e rilevamento bussola ai gavitelli vicini.</p>
+      </div>
+
+      <div class="table-region stack-4">
+        <div class="table-bar">
+          <h3 class="subhead">Compatibilità dei 5 campi ormeggio da diporto con lo scafo selezionato</h3>
+          <span id="mooring-summary" class="t-small muted tabular">Ordinati per distanza dal punto nave</span>
+        </div>
+        <table class="civic-table">
+          <caption class="sr-only">Elenco dei 5 campi boe dell'AMP Portofino con distanza in miglia nautiche e compatibilità lunghezza barca</caption>
+          <thead>
+            <tr>
+              <th scope="col">Campo boe ufficiale</th>
+              <th scope="col">Zona</th>
+              <th scope="col" class="num">Gavitelli</th>
+              <th scope="col" class="num">LFT max</th>
+              <th scope="col" class="num">Distanza e Ril.</th>
+              <th scope="col">Esito per la tua barca</th>
+              <th scope="col">Prescrizione Disciplinare</th>
+            </tr>
+          </thead>
+          <tbody id="moorings-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-region stack-4">
+        <div class="table-bar">
+          <h3 class="subhead">10 gavitelli subacquei e boe luminose di confine più vicini</h3>
+          <span class="t-small muted">Clicca un gavitello per centrarlo sulla carta</span>
+        </div>
+        <table class="civic-table">
+          <caption class="sr-only">Distanze in miglia nautiche e metri dai 10 siti subacquei e boe di delimitazione più vicini</caption>
+          <thead>
+            <tr>
+              <th scope="col">Gavitello o boa ufficiale</th>
+              <th scope="col">Tipologia e Zona</th>
+              <th scope="col">Settore</th>
+              <th scope="col" class="num">Miglia (NM)</th>
+              <th scope="col" class="num">Metri e Bussola</th>
+              <th scope="col">Note nautiche</th>
+            </tr>
+          </thead>
+          <tbody id="sites-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 4: ATTI UFFICIALI REO, DISCIPLINARE INTEGRATIVO E TARIFFE CAMPI BOE -->
+  <section class="section civic-section ground-base" id="atti" aria-labelledby="h-atti">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="h-atti">Atti ufficiali REO, Disciplinare ormeggi e delibere campi boe <span class="muted">ricerca FTS5 sull'archivio del Consorzio AMP</span></h2>
+        <p class="t-lead">Ogni regola mostrata sopra deriva dal Decreto Istitutivo 26/04/1999, dal REO D.M. 01/07/2008, dal Disciplinare Integrativo annuale e dal tariffario sbloccato via OCR. Puoi filtrare l'archivio AMP per parola chiave.</p>
+      </div>
+
+      <form id="acts-search-form" class="search-strip" role="search" aria-label="Ricerca testuale negli atti nautici AMP">
+        <label class="field" for="inp-acts-q">
+          <span>Cerca negli atti nautici del Consorzio AMP (FTS5 in tempo reale)</span>
+          <input id="inp-acts-q" name="q" type="search" placeholder="Es. campo ormeggi, San Fruttuoso, noleggio, tariffe, gavitelli, Posidonia">
+        </label>
+        <div class="search-strip__btn">
+          <button type="submit" class="btn btn--primary">Filtra atti AMP</button>
+        </div>
+      </form>
+
+      <div class="table-region stack-4">
+        <div class="table-bar">
+          <p class="t-small muted" role="status">Documenti ufficiali restituiti: <strong id="acts-count" class="ink tabular">0</strong> · Clicca il titolo per leggere l'estratto integrale o aprire la fonte.</p>
+          <button type="button" id="btn-acts-reset" class="chip-btn" hidden>Azzera filtro testuale</button>
+        </div>
+        <table class="civic-table">
+          <caption class="sr-only">Tabella degli atti normativi e amministrativi su REO, campi boe e ormeggi dell'AMP Portofino</caption>
+          <thead>
+            <tr>
+              <th scope="col">Titolo atto o regolamento</th>
+              <th scope="col">Categoria</th>
+              <th scope="col" class="num">Anno</th>
+              <th scope="col">Estremi / Importo</th>
+              <th scope="col">Estratto testuale verificato</th>
+            </tr>
+          </thead>
+          <tbody id="acts-tbody"></tbody>
+        </table>
+      </div>
+
+      <nav class="team-pager" aria-label="Navigazione tra applicazioni Hackathon">
+        <a class="btn btn--secondary" href="../hackathon.html">Torna al Padiglione Hackathon</a>
+        <div class="btn-row">
+          <a class="btn btn--secondary" href="../index.html">Portale Principale Mare e Terra</a>
+          <a class="btn btn--primary" href="./team-02.html">Squadra 02 · Subacquea &amp; Boe</a>
+        </div>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<dialog id="detail-dialog" closedby="any" aria-labelledby="dialog-title">
+  <div class="dialog-head">
+    <h2 id="dialog-title" class="subhead">Dettaglio atto ufficiale</h2>
+    <button type="button" id="btn-dialog-close" class="btn btn--secondary btn--sm">Chiudi</button>
+  </div>
+  <div id="dialog-body" class="stack-4"></div>
+</dialog>
+
+<footer class="footer closing footer--dark ground-inverse">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head--split">
+        <div>
+          <h2>Naviga informato tra Punta Chiappa, Cala dell'Oro e Punta del Faro.</h2>
+          <p class="t-lead muted">Strumento realizzato dalla Squadra 01 sull'infrastruttura pubblica a costo zero di Portofino Mare e Terra.</p>
+        </div>
+        <a class="btn btn--primary" href="../hackathon.html">Esplora tutte le 8 squadre</a>
+      </div>
+    </div>
+
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Portofino Mare e Terra</a>
+          <p class="footer__lede">Squadra 01 · Bussola Nautica e Geofencing D.M. 26/04/1999 per Diportisti, Skipper, Charter e Kayak.</p>
+        </div>
+        <div class="footer__col span-3 start-7">
+          <h3>Sezioni strumento</h3>
+          <ul>
+            <li><a href="#bussola">Mappa e Punto Nave</a></li>
+            <li><a href="#verdetto">Verdetto Semaforico REO</a></li>
+            <li><a href="#ormeggi">Campi Boe e Gavitelli</a></li>
+            <li><a href="#atti">Atti REO e Tariffe 2026</a></li>
+          </ul>
+        </div>
+        <div class="footer__col span-3">
+          <h3>Fonti e API</h3>
+          <ul>
+            <li><a href="../api/team/01" target="_blank" rel="noopener noreferrer">Endpoint /api/team/01</a></li>
+            <li><a href="./team-01.json" target="_blank" rel="noopener noreferrer">Manifesto team-01.json</a></li>
+            <li><a href="../hackathon.html">Padiglione Hackathon</a></li>
+            <li><a href="../index.html">Portale Civico Principale</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <span>© 2026 Portofino Mare e Terra · Squadra 01 · Dati reali D.M. 26/04/1999 e Consorzio AMP Portofino</span>
+        <a class="link" href="../hackathon.html">Classifica e Benchmark 25 quesiti</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../vendor/leaflet.js"></script>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="./team-01.js"></script>
+</body>
+</html>

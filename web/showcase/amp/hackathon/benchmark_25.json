@@ -1,0 +1,227 @@
+[
+  {
+    "id": 1,
+    "category": "Zonazione Marina REO",
+    "question": "Un kayak o SUP a propulsione muscolare può entrare o fare il bagno a Cala dell'Oro (tra Punta Torretta e Punta del Buco)?",
+    "ground_truth_answer": "No: Cala dell'Oro è l'unica Zona A (Riserva Integrale) dell'AMP Portofino; vige il divieto assoluto di accesso, navigazione, sosta, balneazione e immersione per qualsiasi mezzo, inclusi kayak, SUP, vela e remi.",
+    "verified_metric_or_act": "D.M. 26/04/1999 e Art. 12 REO D.M. 01/07/2008 · Poligono ZONA A + Boa luminosa id=38 (44.31417, 9.16186)",
+    "tested_team_id": "01",
+    "passed": true
+  },
+  {
+    "id": 2,
+    "category": "Zonazione Marina REO",
+    "question": "Qual è la velocità massima consentita alle unità a motore autorizzate dentro le Zone B e C dell'Area Marina Protetta e con quale assetto?",
+    "ground_truth_answer": "Massimo 5 nodi rigorosamente in assetto di dislocamento in tutta l'AMP (Zone B e C); sono inoltre sempre vietati moto d'acqua, acquascooter e sci nautico.",
+    "verified_metric_or_act": "Art. 16 c. 8 REO D.M. 01/07/2008 · Tabella Sanzioni Allegato B Delibera AMP n. 43/2026",
+    "tested_team_id": "01",
+    "passed": true
+  },
+  {
+    "id": 3,
+    "category": "Zonazione Marina REO",
+    "question": "Una nave da diporto di 26 metri con motori eco-compatibili può navigare a 5 nodi o ormeggiare ai gavitelli in Zona B o Zona C?",
+    "ground_truth_answer": "No: nell'intera Area Marina Protetta di Portofino è vietata la navigazione e la sosta alle navi da diporto di lunghezza fuori tutto superiore a 24 metri.",
+    "verified_metric_or_act": "Art. 16 c. 2 REO D.M. 01/07/2008 · Limite massimo campi boe LFT <= 24,0 m",
+    "tested_team_id": "01",
+    "passed": true
+  },
+  {
+    "id": 4,
+    "category": "Zonazione Marina REO",
+    "question": "Un'imbarcazione da diporto di 12 metri con motore termico standard NON certificato eco (Dir. 2003/44/CE) può fare crociera libera lungo costa in Zona B?",
+    "ground_truth_answer": "No: le imbarcazioni tra 10,01 e 24 m prive dei requisiti di eco-compatibilità Art. 16 c. 6 possono accedere solo con rotta perpendicolare più breve per raggiungere i campi boe regolamentati.",
+    "verified_metric_or_act": "Art. 16 commi 6–7 REO D.M. 01/07/2008",
+    "tested_team_id": "01",
+    "passed": true
+  },
+  {
+    "id": 5,
+    "category": "Zonazione Marina REO",
+    "question": "Nella Baia di Paraggi e Niasca (Zona C Levante) è consentito dare fondo all'ancora libera sulla prateria di Posidonia oceanica?",
+    "ground_truth_answer": "No: nella Baia di Paraggi l'ancoraggio sulla prateria di Posidonia oceanica è vietato e lo specchio interno delimitato da gavitelli rossi è riservato alla balneazione e alla nautica leggera non motorizzata (SUP/kayak a Niasca).",
+    "verified_metric_or_act": "D.M. 26/04/1999 Zona C Levante · Delibera AMP n. 43/2026 Disciplinare Integrativo",
+    "tested_team_id": "01",
+    "passed": true
+  },
+  {
+    "id": 6,
+    "category": "Subacquea & Campi Boe",
+    "question": "In Zona C Ponente le immersioni diurne sono libere ovunque? Cosa succede tra Punta Cannette e località Scogli Grossi a Camogli?",
+    "ground_truth_answer": "Trappola normativa: pur ricadendo in Zona C Ponente, nel tratto costiero tra Punta Cannette e Scogli Grossi entro 150 metri dalla falesia le immersioni subacquee sono VIETATE anche di giorno per sicurezza sottofalesia.",
+    "verified_metric_or_act": "REO D.M. 01/07/2008 Art. 13 · Poligono DIVIETO SUB 150m in map_bundle.json",
+    "tested_team_id": "02",
+    "passed": true
+  },
+  {
+    "id": 7,
+    "category": "Subacquea & Campi Boe",
+    "question": "Un natante a motore di 9,0 metri può ormeggiare ai gavitelli del campo boe di San Fruttuoso lato Est o di Cala degli Inglesi?",
+    "ground_truth_answer": "No: i campi boe di San Fruttuoso Est (20 boe), Cala degli Inglesi (20 boe) e Punta del Bussego (2 boe) sono riservati a natanti LFT <= 7,5 m; un 9,0 m deve usare San Fruttuoso Ovest (fino a 24 m, tariffa 2026: 75 €/giorno + 16 € bollo).",
+    "verified_metric_or_act": "Disciplinare Ormeggi AMP + PDF OCR tariffeormeggio2026.png (archive id=2925)",
+    "tested_team_id": "01",
+    "passed": true
+  },
+  {
+    "id": 8,
+    "category": "Subacquea & Campi Boe",
+    "question": "Un subacqueo privato munito di autorizzazione individuale per la Zona B (e brevetto >= 2° grado per il singolo) può immergersi autonomamente con bombole sul sito del Cristo degli Abissi?",
+    "ground_truth_answer": "No: ai sensi dell'Art. 13 comma 4 del REO D.M. 01/07/2008, le autorizzazioni subacquee individuali (residenti o ospiti, natante <= 10 m, brevetto >= 2° grado se singolo) valgono sui 20 siti attrezzati in Zona B AD ECCEZIONE del sito storico-culturale 'Cristo degli Abissi', visitabile con ARA tramite Diving autorizzato.",
+    "verified_metric_or_act": "Art. 13 c. 4 REO D.M. 01/07/2008 · Sito id=55 'Cristo degli abissi' (Zona B, escluso privati)",
+    "tested_team_id": "02",
+    "passed": true
+  },
+  {
+    "id": 9,
+    "category": "Subacquea & Campi Boe",
+    "question": "Quanti punti georeferenziati conta la tabella dive_sites e perché 4 punti 'Zona Abbazia' a San Fruttuoso risultano marcati con codice zona 'A'?",
+    "ground_truth_answer": "La tabella dive_sites conta 65 punti (25 siti d'immersione, 5 boe gialle luminose di confine, 35 punti di avvistamento). I 4 punti 'Zona Abbazia 01–05' indicano lo specchio acqueo interdetto alla subacquea ordinaria davanti a San Fruttuoso, distinto dal sito visitabile del Cristo degli Abissi (id=55, Zona B).",
+    "verified_metric_or_act": "portofino_public.db -> dive_sites (65 record: id 62, 63, 64, 65 vs id 55 Cristo degli Abissi)",
+    "tested_team_id": "02",
+    "passed": true
+  },
+  {
+    "id": 10,
+    "category": "Subacquea & Campi Boe",
+    "question": "Le immersioni subacquee notturne sono liberamente consentite nei 20 gavitelli della Zona B dell'AMP di Portofino?",
+    "ground_truth_answer": "No: nelle acque della Zona B le immersioni subacquee ricreative sono consentite esclusivamente nelle ore diurne sui siti attrezzati con gavitello (raggio max 50 m) e sono vietate di notte salvo specifiche deroghe/autorizzazioni dell'Ente gestore.",
+    "verified_metric_or_act": "Artt. 14–15 REO D.M. 01/07/2008 · Scheda Zona B map_bundle.json",
+    "tested_team_id": "02",
+    "passed": true
+  },
+  {
+    "id": 11,
+    "category": "Sentieri & Ordinanze",
+    "question": "Quanti itinerari del Promontorio sono catalogati nel DB ufficiale, quanti sono regolarmente aperti e quanti risultano colpiti da ordinanze di chiusura?",
+    "ground_truth_answer": "Sono catalogati 560 itinerari sul Promontorio di Portofino: 552 aperti e 8 interessati da ordinanze/avvisi di chiusura attiva (pari a 9 segmenti polilinea GPS per 12,84 km in map_bundle.json).",
+    "verified_metric_or_act": "portofino_public.db -> trails (560 totali, 552 status_alert='', 8 con allerta) + map_bundle.json (837 tratti GPS)",
+    "tested_team_id": "03",
+    "passed": true
+  },
+  {
+    "id": 12,
+    "category": "Sentieri & Ordinanze",
+    "question": "Si può percorrere oggi il sentiero attrezzato con catene tra le Batterie, Costa del Termine e il Passo del Bacio verso San Fruttuoso?",
+    "ground_truth_answer": "No: il tratto tra Batterie e Costa del Termine, incluso il Passo del Bacio, è chiuso temporaneamente per lavori di messa in sicurezza (Avviso Comune di Camogli), impattando 6 itinerari catalogati (tra cui il sentiero 102, id=278). Occorre deviare per Pietre Strette.",
+    "verified_metric_or_act": "Avviso Comune di Camogli · 6 itinerari con status_alert attivo (id 15, 75, 131, 184, 208, 278)",
+    "tested_team_id": "03",
+    "passed": true
+  },
+  {
+    "id": 13,
+    "category": "Sentieri & Ordinanze",
+    "question": "La Passeggiata dei Baci tra Paraggi, l'Eremo di Niasca e Portofino è interamente transitabile a piedi?",
+    "ground_truth_answer": "No: un tratto della Passeggiata dei Baci in località Niasca tra Paraggi e Portofino è chiuso per lavori ai sensi dell'Ordinanza del Comune di Portofino n. 44 dal 23/11/2026 (2 itinerari coinvolti: id=248 e id=357).",
+    "verified_metric_or_act": "Ordinanza Comune di Portofino n. 44 dal 23/11/2026 · trails id=248 (2,2 km) e id=357 (0,53 km)",
+    "tested_team_id": "03",
+    "passed": true
+  },
+  {
+    "id": 14,
+    "category": "Sentieri & Ordinanze",
+    "question": "Quando un visitatore straniero usa il pianificatore bilingue (Squadra 08) partendo da Camogli FS, il sistema può suggerire per errore uno degli 8 sentieri chiusi?",
+    "ground_truth_answer": "No: il motore di decongestione applica un vincolo deterministico status_alert = '' che seleziona esclusivamente tra i 552 sentieri aperti ed elenca a parte gli 8 tratti interdetti da evitare.",
+    "verified_metric_or_act": "Verifica live /api/team/08?lang=en: 0 sentieri con allerta in recommended_trails, 8 in closed_trails_avoided",
+    "tested_team_id": "08",
+    "passed": true
+  },
+  {
+    "id": 15,
+    "category": "Sentieri & Ordinanze",
+    "question": "Quanti atti amministrativi e contratti pubblici riguardano i 5 assi di presidio territoriale (frane/dissesto, muri a secco, rii/alluvioni, cinghiali/PSA, incendi AIB) evitando i falsi positivi sull'abbreviazione 'Prom.rio'?",
+    "ground_truth_answer": "Applicando la normalizzazione anti-falso-positivo su 'Prom.rio' (Promontorio vs rio), emergono 365 atti d'archivio unici e 108 contratti/affidamenti verificati sui 5 assi di rischio, per 2.177.915,82 € rilevati.",
+    "verified_metric_or_act": "Verifica live /api/team/07 su archive_fts + contracts_fts (92 atti frane, 55 muri a secco, 138 rii, 70 cinghiali, 39 AIB)",
+    "tested_team_id": "07",
+    "passed": true
+  },
+  {
+    "id": 16,
+    "category": "Nulla Osta & PDF OCR",
+    "question": "Qual è la differenza esatta nel database tra i 'Nulla Osta L.R. 12/1995' in senso stretto e il totale dei provvedimenti classificati con doc_kind = 'nulla_osta'?",
+    "ground_truth_answer": "I Nulla Osta paesaggistici/edilizi classificati specificamente 'Nulla Osta L.R. 12/1995' sono esattamente 881 (2019–2026), mentre l'insieme allargato doc_kind='nulla_osta' (che include ulteriori autorizzazioni/pareri dell'Ente Parco) conta 1.139 atti su 8.309 documenti totali.",
+    "verified_metric_or_act": "portofino_public.db -> archive: category_label='Nulla Osta L.R. 12/1995' (881) vs doc_kind='nulla_osta' (1.139)",
+    "tested_team_id": "04",
+    "passed": true
+  },
+  {
+    "id": 17,
+    "category": "Nulla Osta & PDF OCR",
+    "question": "Come si ripartiscono gli 881 Nulla Osta L.R. 12/1995 tra i Comuni e le località storiche del Parco di Portofino?",
+    "ground_truth_answer": "Portofino guida con 429 Nulla Osta (48,7%), seguito da Santa Margherita Ligure aggregata con Paraggi a quota 315 (229 + 86 = 35,8%), Camogli aggregata con San Fruttuoso a quota 134 (124 + 10 = 15,2%) e 3 atti sull'intero Promontorio.",
+    "verified_metric_or_act": "SQLite archive GROUP BY municipality WHERE category_label='Nulla Osta L.R. 12/1995' (429+229+86+124+10+3 = 881)",
+    "tested_team_id": "04",
+    "passed": true
+  },
+  {
+    "id": 18,
+    "category": "Nulla Osta & PDF OCR",
+    "question": "Quanti documenti PDF immagine (privi di testo nativo) sono stati sbloccati tramite OCR nell'archivio pubblico e per quante pagine complessive tra AMP e Parco?",
+    "ground_truth_answer": "Sono stati sbloccati via OCR esattamente 586 documenti su 4.132 PDF (14,2%) per un totale di 4.070 pagine sottoposte a riconoscimento ottico: 309 PDF (2.354 pagine) del Consorzio AMP e 277 PDF (1.716 pagine) dell'Ente Parco.",
+    "verified_metric_or_act": "civic_summary.json & archive WHERE ocr_used=1 (586 file, 4.070 pagine: 309 AMP + 277 Parco)",
+    "tested_team_id": "04",
+    "passed": true
+  },
+  {
+    "id": 19,
+    "category": "Nulla Osta & PDF OCR",
+    "question": "Qual è il documento scansionato più corposo sbloccato via OCR per il Consorzio AMP e quale tariffario 2026 è stato estratto da un'immagine PNG?",
+    "ground_truth_answer": "Il PDF OCR più esteso dell'AMP è 'ORDINANZA-75-2014-REGOLAMENTO-DIPORTO.pdf' (73 pagine OCR, id=2724), mentre il listino 'tariffe ormeggio 2026.png' (id=2925, 1 pagina OCR) sblocca le tariffe giornaliere e stagionali 2026 dei campi boe.",
+    "verified_metric_or_act": "archive id=2724 (73 pag. OCR Capitaneria/AMP) e id=2925 (tariffeormeggio2026.png)",
+    "tested_team_id": "04",
+    "passed": true
+  },
+  {
+    "id": 20,
+    "category": "Nulla Osta & PDF OCR",
+    "question": "Per rifare una copertura tradizionale o un muro di fascia nel Parco di Portofino (Art. 21 L.R. 12/1995), quali vincoli materici emergono dai precedenti istruttori?",
+    "ground_truth_answer": "Il Piano del Parco prescrive manti di copertura in lastre di ardesia ligure a spacco (con lattoneria in rame) e paramenti dei muri a secco in pietra locale a vista senza stilatura cementizia apparente, corredati da tavola giallo-rossa e relazione paesaggistica D.P.C.M. 12/12/2005.",
+    "verified_metric_or_act": "Art. 21 L.R. Liguria 12/1995 · Norme di Attuazione Piano del Parco · Checklist 5 step Squadra 04",
+    "tested_team_id": "04",
+    "passed": true
+  },
+  {
+    "id": 21,
+    "category": "Appalti CIG & Biodiversità",
+    "question": "Quanti codici gara CIG e codici progetto CUP risultano condivisi in appalti congiunti tra il Consorzio AMP (Mare) e l'Ente Parco di Portofino (Terra)?",
+    "ground_truth_answer": "Zero: 0 CIG condivisi e 0 CUP condivisi su 2.116 atti di spesa (772 AMP e 1.344 Parco, su un corpus con 156 CIG AMP e 215 CIG Parco). I due enti gestori dello stesso promontorio appaltano in modo integralmente separato.",
+    "verified_metric_or_act": "portofino_public.db -> contracts & civic_summary.json: shared_cigs = 0, shared_cups = 0",
+    "tested_team_id": "05",
+    "passed": true
+  },
+  {
+    "id": 22,
+    "category": "Appalti CIG & Biodiversità",
+    "question": "Quali fornitori ricorrono sia negli atti dell'AMP sia in quelli dell'Ente Parco pur con affidamenti e CIG separati, e con quante menzioni guida la classifica?",
+    "ground_truth_answer": "L'operatore più ricorrente in entrambi gli enti è HALLEY INFORMATICA S.r.l. con 100 menzioni d'archivio (39 AMP + 61 Parco, 39 contratti per software Albo/contabilità), seguito da BPER Banca S.p.A. (9 menzioni: 6 AMP + 3 Parco), Consip S.p.A. (6) e ARIA S.p.A. (3).",
+    "verified_metric_or_act": "civic_summary.json shared_operators + /api/team/05 overlap_matrix (0 CIG condivisi anche su Halley)",
+    "tested_team_id": "05",
+    "passed": true
+  },
+  {
+    "id": 23,
+    "category": "Appalti CIG & Biodiversità",
+    "question": "Su 917 atti di spesa con importo esposto in Euro (> 0 €), quale quota ricade sotto la soglia di 140.000 € per l'affidamento diretto (Art. 50 D.Lgs. 36/2023) e quanti atti prezzati non espongono un CIG estratto?",
+    "ground_truth_answer": "499 atti prezzati su 917 (pari al 54,4%) ricadono sotto la soglia di 140.000 € per complessivi 20.652.720,07 €; inoltre 886 atti con importo in Euro non riportano un codice CIG estratto nel testo/metadato (di cui 251 determinazioni/gare operative).",
+    "verified_metric_or_act": "Verifica SQL su contracts: priced=917, subthreshold(<140k)=499 (54,4%), missing_cig_priced=886",
+    "tested_team_id": "05",
+    "passed": true
+  },
+  {
+    "id": 24,
+    "category": "Appalti CIG & Biodiversità",
+    "question": "Come si distribuiscono le 9.411 osservazioni marine georeferenziate (65 celle) quando vengono incrociate geometricamente con i poligoni ufficiali D.M. 26/04/1999?",
+    "ground_truth_answer": "Su 9.411 osservazioni totali, 6.399 ricadono dentro il perimetro marino AMP (41 celle), concentrate per il 67,96% del totale nella Zona B del fronte sud (6.396 osservazioni in 38 celle), 1 in Zona A, 2 in Zona C e 3.012 nelle celle costiere/esterne limitrofe (24 celle).",
+    "verified_metric_or_act": "Ray-casting point-in-polygon su map_bundle.json marine_hotspots (65 celle, Σ count = 9.411)",
+    "tested_team_id": "06",
+    "passed": true
+  },
+  {
+    "id": 25,
+    "category": "Appalti CIG & Biodiversità",
+    "question": "Quante schede conta il catalogo della biodiversità marina di Portofino e quali specie simbolo guidano il numero di punti di avvistamento certificati?",
+    "ground_truth_answer": "Il catalogo conta 808 schede tassonomiche (con Pesci e Vertebrati Marini primo gruppo a 165 schede, seguito da Molluschi/Nudibranchi 75 e Spugne 72). Per frequenza nei punti di avvistamento guidano la Cernia bruna (Epinephelus marginatus, 6 siti), seguita da Corallo rosso (Corallium rubrum, 5), Corvina (Sciaena umbra, 5) e Nacchera (Pinna nobilis, 5).",
+    "verified_metric_or_act": "portofino_public.db -> species (808 record: Epinephelus marginatus=6, Corallium rubrum=5, Pinna nobilis=5)",
+    "tested_team_id": "06",
+    "passed": true
+  }
+]

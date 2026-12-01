@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="it" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-kind" content="other">
+  <title>Hackathon Portofino Mare e Terra: 8 applicazioni verticali, 5 format e giuria</title>
+  <meta name="description" content="Padiglione pubblico dell'Hackathon Portofino Mare e Terra: 8 applicazioni verticali funzionanti su SQLite e cartografia D.M. 26/04/1999, 5 format operativi, benchmark da 25 quesiti reali e classifica della giuria.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..600&display=swap">
+
+  <link rel="stylesheet" href="assets/system.css">
+  <link rel="stylesheet" href="assets/ui/cards.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="assets/layout/layout.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hackathon/shell.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="skip-link" href="#main">Salta al contenuto</a>
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Portofino Mare e Terra</a>
+    <ul class="nav__links">
+      <li class="nav__item"><a class="nav__link" href="#applicazioni" aria-current="page">8 Squadre</a></li>
+      <li class="nav__item"><a class="nav__link" href="#classifica">Giuria</a></li>
+      <li class="nav__item"><a class="nav__link" href="#benchmark">25 Quesiti</a></li>
+      <li class="nav__item"><a class="nav__link" href="#format">5 Opzioni</a></li>
+      <li class="nav__item"><a class="nav__link" href="index.html">Portale Base</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#applicazioni">Esplora le 8 app</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO SPLIT -->
+  <section class="hero hero--split ground-base" id="top" data-enter>
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text hero-copy span-5">
+          <p class="hero-notice"><strong>Edizione AI Multi-Squadra</strong> · Zero mockup · Dati reali verificati</p>
+          <h1>Otto squadre, otto strumenti verticali per Mare e Monte</h1>
+          <p class="hero__lead">Dallo stesso database pubblico del Promontorio di Portofino otto squadre autonome hanno costruito otto applicazioni specializzate, sottoposte a giuria tecnica e a un benchmark di 25 quesiti reali.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#applicazioni">Esplora le 8 app</a>
+            <a class="btn btn--secondary" href="#classifica">Vedi classifica giuria</a>
+          </div>
+          <dl class="hero-facts">
+            <div>
+              <dt>Applicazioni live</dt>
+              <dd id="fact-teams" class="tabular">8 su 8 attive</dd>
+            </div>
+            <div>
+              <dt>Benchmark ground-truth</dt>
+              <dd id="fact-bench" class="tabular">25 quesiti verificati</dd>
+            </div>
+            <div>
+              <dt>Modalità di gara</dt>
+              <dd class="tabular">5 format replicabili</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero__media span-6 start-7">
+          <img src="assets/img/photo-f169998530-960.jpg" srcset="assets/img/photo-f169998530-500.jpg 500w, assets/img/photo-f169998530-960.jpg 960w" sizes="(min-width: 1024px) 50vw, 100vw" width="960" height="636" alt="Scogliera costiera del Promontorio di Portofino lungo il confine dell'Area Marina Protetta" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 1: LE 8 APPLICAZIONI VERTICALI -->
+  <section class="section civic-section ground-surface" id="applicazioni" aria-labelledby="h-app">
+    <div class="wrap stack-6">
+      <div class="section-head--split">
+        <div>
+          <h2 id="h-app">Le 8 applicazioni verticali <span class="muted">costruite e servite live</span></h2>
+          <p class="t-lead measure">Ogni squadra possiede un modulo API Python dedicato (`/api/team/01..08`) collegato a SQLite FTS5 e alla cartografia ministeriale, più un'interfaccia autonoma verificabile.</p>
+        </div>
+      </div>
+
+      <div class="preset-bar" role="group" aria-label="Vista per opzione di Hackathon">
+        <button type="button" class="chip-btn" data-lens="all" aria-pressed="true">Opzione 1 · Tutti gli 8 Utenti</button>
+        <button type="button" class="chip-btn" data-lens="duel_mare" aria-pressed="false">Opzione 2A · Duelli Mare &amp; Ecologia (Sq. 01, 02, 06, 08)</button>
+        <button type="button" class="chip-btn" data-lens="duel_terra" aria-pressed="false">Opzione 2B · Duelli Terra, Atti &amp; Conti (Sq. 03, 04, 05, 07)</button>
+        <button type="button" class="chip-btn" data-lens="inchiesta" aria-pressed="false">Opzione 3 · Filoni Inchiesta &amp; Norme (Sq. 04, 05, 07)</button>
+      </div>
+
+      <div id="teams-container" class="stack-5">
+        <p class="muted">Caricamento manifesti delle 8 squadre in corso...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 2: CLASSIFICA GIURIA E PODIO -->
+  <section class="section civic-section ground-base" id="classifica" aria-labelledby="h-classifica">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="h-classifica">Verdetto della Giuria Tecnica e Red Team <span class="muted">audit deterministico su 100 punti</span></h2>
+        <p class="t-lead">Ogni progetto è stato collaudato automaticamente su cinque assi: Dati Reali e Zero Mockup (30 pt), Accuratezza Normativa e Citazioni (25 pt), Contratto UI Anti-Slop (20 pt), Utilità sul Campo (15 pt) e Igiene Codice (10 pt).</p>
+      </div>
+
+      <dl id="podium-strip" class="stats civic-stats"></dl>
+
+      <div class="table-region stack-4">
+        <table class="civic-table">
+          <caption class="sr-only">Classifica ufficiale delle 8 squadre dell'Hackathon Portofino</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="num">Pos.</th>
+              <th scope="col">Squadra e applicazione</th>
+              <th scope="col" class="num">Dati Reali /30</th>
+              <th scope="col" class="num">Dominio /25</th>
+              <th scope="col" class="num">Anti-Slop /20</th>
+              <th scope="col" class="num">Campo /15</th>
+              <th scope="col" class="num">Igiene /10</th>
+              <th scope="col" class="num">Totale /100</th>
+              <th scope="col">Giudizio di verifica</th>
+            </tr>
+          </thead>
+          <tbody id="jury-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 3: BENCHMARK 25 QUESITI REALI (OPZIONE 4) -->
+  <section class="section civic-section ground-surface" id="benchmark" aria-labelledby="h-bench">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="h-bench">Benchmark dei 25 quesiti-trappola reali <span class="muted">Opzione 4 · Verifica anti-allucinazione</span></h2>
+        <p class="t-lead">Venticinque domande ancorate a decreti, eccezioni geografiche (come il divieto subacqueo di 150 metri tra Punta Cannette e Scogli Grossi), scansioni OCR e codici gara CIG verificate contro il database ufficiale.</p>
+      </div>
+
+      <form id="bench-filter-form" class="filter-grid" role="search">
+        <label class="field filter-grid__wide" for="bench-q">
+          <span>Filtra quesiti, località o riferimenti normativi</span>
+          <input id="bench-q" type="search" placeholder="Es. Cala dell'Oro, 150 metri, CIG, Nulla Osta, Posidonia">
+        </label>
+        <label class="field" for="bench-cat">
+          <span>Area tematica</span>
+          <select id="bench-cat">
+            <option value="all">Tutte le 5 aree (25)</option>
+          </select>
+        </label>
+        <div class="filter-grid__actions">
+          <button type="submit" class="btn btn--primary">Filtra quesiti</button>
+        </div>
+      </form>
+
+      <div class="table-region stack-4">
+        <p class="t-small muted" role="status">Quesiti visualizzati: <strong id="bench-shown" class="ink tabular">0</strong> · Superati: <strong id="bench-passed" class="ink tabular">0</strong>.</p>
+        <table class="civic-table">
+          <caption class="sr-only">Elenco dei 25 quesiti di benchmark con risposta ground-truth</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="num">#</th>
+              <th scope="col">Quesito-trappola</th>
+              <th scope="col">Risposta verificata (Ground Truth)</th>
+              <th scope="col">Fonte o metrica ufficiale</th>
+              <th scope="col">Squadra / Esito</th>
+            </tr>
+          </thead>
+          <tbody id="bench-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 4: LE 5 OPZIONI DI FORMAT E STARTER KIT -->
+  <section class="section civic-section ground-base" id="format" aria-labelledby="h-format">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="h-format">Cinque opzioni di format pronte per organizzare l'evento <span class="muted">bando e API starter-kit</span></h2>
+        <p class="t-lead">Tutte e cinque le formule usano questa stessa piattaforma dati a costo infrastrutturale ~0 €: puoi usarle per un hackathon universitario, civico o istituzionale di 24–48 ore.</p>
+      </div>
+
+      <ul class="rows">
+        <li>
+          <span class="rows__name">Opzione 1 · Un Promontorio, Otto Utenti (Product Field Jam)</span>
+          <span class="rows__value tag-inline tag-terra">8 verticali distinti</span>
+          <p class="t-small">Ogni squadra adotta una categoria reale (Diportisti, Sub/Diving, Escursionisti, Tecnici L.R. 12/95, Giornalisti Civici, Biologi/Scuole, Protezione Civile, Visitatori IT/EN) consegnando un'app sul campo senza sovrapposizioni.</p>
+        </li>
+        <li>
+          <span class="rows__name">Opzione 2 · Quattro Sfide × Due Squadre (Testa a Testa A/B)</span>
+          <span class="rows__value tag-inline tag-mare">4 duelli diretti</span>
+          <p class="t-small">Due squadre competono sullo stesso problema (Bussola Nautica/Sentieri, Motore Pratiche OCR, Watchdog Appalti CIG, Digital Twin Ecologico): confronto immediato per una giuria mista di enti e cittadini.</p>
+        </li>
+        <li>
+          <span class="rows__name">Opzione 3 · Inchiesta Data-Driven e Fact-Checking</span>
+          <span class="rows__value tag-inline">Dossier + Web App</span>
+          <p class="t-small">Squadre miste sviluppatori + giornalisti/giuristi: ogni team consegna un'analisi documentata (affidamenti sotto-soglia, concessioni, dissesto, Nulla Osta) in cui ogni cifra punta all'atto PDF originale.</p>
+        </li>
+        <li>
+          <span class="rows__name">Opzione 4 · Benchmark AI &amp; RAG a Costo Zero</span>
+          <span class="rows__value tag-inline tag-mare">Leaderboard 25–50 quesiti</span>
+          <p class="t-small">Sfida ingegneristica valutata automaticamente sul dataset di domande-trappola reali: vince chi ottiene la massima precisione normativa con zero citazioni inventate e latenza sotto i 2 secondi.</p>
+        </li>
+        <li>
+          <span class="rows__name">Opzione 5 · Staffetta Cooperativa Open-Source</span>
+          <span class="rows__value tag-inline tag-terra">1 repository, 8 moduli</span>
+          <p class="t-small">Le 8 squadre innestano i propri moduli (`/api/team/01..08` + viste dedicate) dentro un unico portale civico permanente per il Promontorio di Portofino, esattamente come dimostrato in questa istanza live.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div>
+          <h2>Torna ai quattro strumenti principali o apri una delle 8 app verticali.</h2>
+        </div>
+        <a class="btn btn--primary" href="index.html">Apri portale principale</a>
+      </div>
+      <div class="close__media">
+        <img src="assets/img/photo-f23016318-500.jpg" width="500" height="333" alt="Calata e imbarcazioni nel borgo marinaro di Portofino" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Portofino Mare e Terra</a>
+          <p class="footer__lede">Padiglione Hackathon: 8 squadre AI su dati pubblici ufficiali AMP ed Ente Parco.</p>
+        </div>
+        <div class="footer__col span-3 start-7">
+          <h3>Sezioni Hackathon</h3>
+          <ul>
+            <li><a href="#applicazioni">Le 8 applicazioni</a></li>
+            <li><a href="#classifica">Classifica Giuria</a></li>
+            <li><a href="#benchmark">Benchmark 25 quesiti</a></li>
+            <li><a href="#format">5 Opzioni di format</a></li>
+          </ul>
+        </div>
+        <div class="footer__col span-3">
+          <h3>API Pubbliche</h3>
+          <ul>
+            <li><a href="api/hackathon/overview">/api/hackathon/overview</a></li>
+            <li><a href="hackathon/benchmark_25.json">/hackathon/benchmark_25.json</a></li>
+            <li><a href="index.html">4 Strumenti Civici Base</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <span>© 2026 Portofino Mare e Terra · Hackathon Civico su atti pubblici ufficiali</span>
+        <a class="credits" href="credits.html">Fotografie da Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="hackathon/hub.js"></script>
+</body>
+</html>

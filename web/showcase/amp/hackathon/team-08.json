@@ -1,0 +1,33 @@
+{
+  "team_id": "08",
+  "team_name": "Squadra 08 · Accoglienza Sostenibile & Decongestione IT/EN",
+  "app_title": "Bussola Ospiti IT/EN e Vademecum 6 Regole d'Oro",
+  "target_users": "Visitatori Giornalieri, Strutture Ricettive (Hotel/B&B), Info-Point",
+  "challenge_track": "Decongestione Flussi Turistici & Prevenzione Infrazioni Mare-Monte",
+  "tagline": "Consigliere bilingue istantaneo IT/EN che distribuisce gli arrivi fuori dai colli di bottiglia selezionando solo i 552 sentieri realmente aperti, abbina la disciplina della cala marina e genera la scheda ospite anti-sanzione ancorata agli atti ufficiali.",
+  "url": "hackathon/team-08.html",
+  "api_endpoint": "api/team/08",
+  "verified_metrics": [
+    {
+      "label": "Sentieri Promontorio aperti selezionabili",
+      "value": "552 (8 tratti chiusi esclusi)"
+    },
+    {
+      "label": "Siti marini, boe e avvistamenti AMP",
+      "value": "65 punti in Zone A, B, C e fascia 150m"
+    },
+    {
+      "label": "Vademecum anti-sanzione bilingue",
+      "value": "6 Regole d'Oro IT/EN su 8.309 atti"
+    }
+  ],
+  "key_features": [
+    "Switch istantaneo Italiano / English su interfaccia, itinerari, regole marine e scheda ospite",
+    "Motore di decongestione per 4 punti d'arrivo, 3 fasce orarie (2h/4h/7h) e 3 profili con filtro rigoroso status_alert = '' (zero sentieri chiusi)",
+    "Vademecum 6 Regole d'Oro ancorato a D.M. 26/04/1999, Tabella Sanzioni AMP Delibera 43 e ordinanze Parco con stampa A4 per Hotel e B&B"
+  ],
+  "official_sources": [
+    "D.M. 26/04/1999 e REO D.M. 01/07/2008 — Zonazione AMP Portofino e Delibera n. 43/2026 (Tabella Sanzioni Allegato B)",
+    "Ente Parco di Portofino & Comuni di Camogli e Portofino — Rete 560 sentieri, Vademecum Decreto Pres. n. 17/2022 e ordinanze Passo del Bacio / Niasca"
+  ]
+}

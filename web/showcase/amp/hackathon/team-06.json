@@ -1,0 +1,37 @@
+{
+  "team_id": "06",
+  "team_name": "Laboratorio Transetto Costa–Monte",
+  "app_title": "Transetto Ecologico Costa–Monte & Atlante Biodiversità",
+  "target_users": "Ricercatori, Biologi Marini, Scuole Secondarie, Università e Guide Ambientali",
+  "challenge_track": "Ecologia Marina–Terrestre, Monitoraggio Biodiversità e Citizen Science",
+  "tagline": "Laboratorio scientifico che incrocia 9.411 osservazioni georeferenziate su 65 celle, zonazione D.M. 26/04/1999, 808 specie marine, sentieri costieri e atti di ricerca PNRR/ISPRA con scheda da campo stampabile.",
+  "url": "hackathon/team-06.html",
+  "api_endpoint": "api/team/06",
+  "verified_metrics": [
+    {
+      "label": "Osservazioni georeferenziate classificate",
+      "value": "9.411 su 65 celle (6.396 in Zona B, 67,96%)"
+    },
+    {
+      "label": "Catalogo tassonomico marino interrogabile",
+      "value": "808 specie (31 gruppi sistematici, 4 biocenosi guida)"
+    },
+    {
+      "label": "Archivio scientifico incrociato via FTS5",
+      "value": "8.309 atti AMP/Parco (586 PDF sbloccati OCR)"
+    }
+  ],
+  "key_features": [
+    "Classificazione geometrica ray-casting delle 65 celle marine sulle Zone A, B, C e fascia sub interdetta 150 m (D.M. 26/04/1999)",
+    "Mappa Leaflet termica/proporzionale con 4 transetti ecologici verticali Costa–Monte (+610 m s.l.m. a -55 m), 837 tratti sentieristici e vette/sorgenti",
+    "Atlante interattivo delle 808 specie marine filtrabile per biocenosi (Posidonia, coralligeno, pesci predatori, cetacei/Pelagos) e gruppo sistematico",
+    "Incrocio diretto con delibere, determinazioni OCR, protocolli ISPRA/Tethys e progetti PNRR-MER dall'archivio pubblico",
+    "Generatore di Scheda Didattica da Campo stampabile A4 per scuole ed escursioni con checklist personalizzabile e stato ordinanze sentieri"
+  ],
+  "official_sources": [
+    "Ministero dell'Ambiente — D.M. 26 aprile 1999 (Istituzione e zonazione A/B/C Area Marina Protetta di Portofino)",
+    "Consorzio di Gestione Area Marina Protetta di Portofino — Catalogo Organismi, Cartografia Biocenotica & Albo Pretorio",
+    "Regione Liguria L.R. 12/1995 & Ente Parco di Portofino — Rete sentieristica, Geositi e Piani Natura 2000",
+    "Protocollo ASPIM / Santuario Pelagos / Progetti PNRR-MER Missione 2 Componente 4 Investimento 3.5"
+  ]
+}

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="it" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-kind" content="other">
+  <title>Squadra 05 · Laboratorio Forense Appalti, Codici CIG e Fornitori | Portofino Mare e Terra</title>
+  <meta name="description" content="Osservatorio civico e forense sui 2.116 atti di spesa di Consorzio AMP Portofino ed Ente Parco: fasce sotto-soglia, Top 12 fornitori cliccabili, matrice 0 CIG/CUP condivisi, atti privi di CIG ed esportazione CSV.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..600&display=swap">
+
+  <link rel="stylesheet" href="../assets/system.css">
+  <link rel="stylesheet" href="../assets/layout/layout.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./shell.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="skip-link" href="#main">Salta al contenuto</a>
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Portofino Mare e Terra</a>
+    <ul class="nav__links">
+      <li class="nav__item"><a class="nav__link" href="../hackathon.html">Padiglione Hackathon</a></li>
+      <li class="nav__item"><a class="nav__link" href="#cruscotto">Filtri e Atti</a></li>
+      <li class="nav__item"><a class="nav__link" href="#fasce">Fasce Sotto-Soglia</a></li>
+      <li class="nav__item"><a class="nav__link" href="#fornitori">Top 12 Fornitori</a></li>
+      <li class="nav__item"><a class="nav__link" href="#matrice">Matrice CIG e Audit</a></li>
+      <li class="nav__item"><a class="nav__link" href="#serie-storica">Serie Annuale</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#cruscotto">Avvia inchiesta</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO FORENSE -->
+  <section class="section tool-hero ground-base" id="top">
+    <div class="wrap stack-6">
+      <nav class="team-crumb" aria-label="Percorso">
+        <a href="../index.html">Portofino Mare e Terra</a>
+        <span aria-hidden="true">/</span>
+        <a href="../hackathon.html">Padiglione Hackathon</a>
+        <span aria-hidden="true">/</span>
+        <span>Squadra 05 · Inchiesta Appalti e Trasparenza</span>
+      </nav>
+
+      <div class="section-head--split">
+        <div class="stack-4">
+          <p class="hero-notice"><strong>Squadra 05 · Osservatorio Conti Pubblici</strong> · Giornalisti d'Inchiesta, Consiglieri, Cittadini</p>
+          <h1>Laboratorio Forense Appalti, Codici CIG e Fornitori</h1>
+          <p class="t-lead measure">Incrocio integrale sui 2.116 atti di spesa e affidamento pubblicati negli Albi Pretori e in Amministrazione Trasparente dal Consorzio Area Marina Protetta (772 atti) e dall'Ente Parco di Portofino (1.344 atti), con verifica delle soglie D.Lgs. 36/2023, tracciabilità ANAC dei codici CIG/CUP e ricorrenza degli operatori economici.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#cruscotto">Filtra ed esporta atti</a>
+            <button type="button" id="btn-hero-csv" class="btn btn--secondary">Scarica CSV selezione attiva</button>
+          </div>
+        </div>
+      </div>
+
+      <dl class="stats civic-stats" aria-label="Indicatori forensi certificati sul corpus">
+        <div>
+          <dt class="t-small muted">Atti di spesa indicizzati</dt>
+          <dd id="kpi-total-contracts" class="t-stat tabular">2.116</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Affidamenti prezzati sotto 140.000 €</dt>
+          <dd id="kpi-subthreshold" class="t-stat tabular">499 (54,4%)</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Gare congiunte Mare + Terra</dt>
+          <dd id="kpi-shared-cig" class="t-stat tabular">0 CIG / 0 CUP</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Atti con importo in € senza CIG</dt>
+          <dd id="kpi-missing-cig" class="t-stat tabular">886</dd>
+        </div>
+      </dl>
+
+      <div id="forensic-verdict" class="verdict-banner" data-state="caution" role="region" aria-label="Sintesi istruttoria forense">
+        <strong id="verdict-headline">Evidenza strutturale sull'intero archivio dei due enti gestori</strong>
+        <p id="verdict-body" class="t-small">Su 2.116 provvedimenti economici, Consorzio AMP ed Ente Parco non condividono alcun codice CIG né CUP (0 su 371 CIG d'archivio), pur affidando separatamente forniture agli stessi operatori ricorrenti (Halley Informatica S.r.l., BPER Banca S.p.A., Consip S.p.A., ARIA S.p.A.). Tra i 917 atti con importo esposto in Euro, il 54,4% ricade sotto la soglia di 140.000 Euro per l'affidamento diretto e 886 atti riportano valori in Euro senza codice CIG estratto nel metadato.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 1: CRUSCOTTO FILTRI + PRESET D'INCHIESTA + EXPORT CSV + REGISTRO ATTI -->
+  <section class="section civic-section ground-surface" id="cruscotto" aria-labelledby="h-cruscotto">
+    <div class="wrap stack-6">
+      <div class="section-head--split">
+        <div class="stack-2">
+          <h2 id="h-cruscotto">Cruscotto d'inchiesta e registro atti <span class="muted">filtri incrociati ed esportazione CSV</span></h2>
+          <p class="t-lead measure">Filtra in tempo reale per ente appaltante, fascia normativa d'importo, presenza del codice CIG, annualità o fornitore. Ogni combinazione aggiorna indicatori ed esportazione CSV per il lavoro redazionale o ispettivo.</p>
+        </div>
+      </div>
+
+      <div class="preset-bar" role="group" aria-label="Piste d'inchiesta preconfigurate">
+        <button type="button" class="chip-btn" data-preset="all" aria-pressed="true">Tutti i 2.116 atti</button>
+        <button type="button" class="chip-btn" data-preset="missing_priced" aria-pressed="false">Importo &gt; 0 € senza CIG (886)</button>
+        <button type="button" class="chip-btn" data-preset="amp_sotto40" aria-pressed="false">AMP 5k–40k € sotto-soglia</button>
+        <button type="button" class="chip-btn" data-preset="amp_near140" aria-pressed="false">AMP fascia 40k–140k € (soglia art. 50)</button>
+        <button type="button" class="chip-btn" data-preset="halley" aria-pressed="false">Caso Halley Informatica (AMP + Parco)</button>
+        <button type="button" class="chip-btn" data-preset="with_cig" aria-pressed="false">Solo atti con CIG tracciato (277)</button>
+      </div>
+
+      <form id="forensic-form" class="filter-grid" role="search">
+        <label class="field filter-grid__wide" for="f-q">
+          <span>Fornitore, codice CIG/CUP o oggetto dell'atto</span>
+          <input id="f-q" name="q" type="search" placeholder="Es. Halley Informatica, Marsh, Carige, Consip, B898D0DC34, ormeggi">
+        </label>
+
+        <label class="field" for="f-ente">
+          <span>Ente appaltante</span>
+          <select id="f-ente" name="ente">
+            <option value="all">Entrambi (AMP + Parco)</option>
+            <option value="amp">Consorzio AMP (Mare)</option>
+            <option value="parco">Ente Parco (Terra)</option>
+          </select>
+        </label>
+
+        <label class="field" for="f-band">
+          <span>Fascia d'importo</span>
+          <select id="f-band" name="band">
+            <option value="all">Tutte le fasce</option>
+            <option value="micro_5k">Micro &lt; 5.000 €</option>
+            <option value="sotto_40k">5.000 – 40.000 €</option>
+            <option value="sotto_140k">40.000 – 140.000 €</option>
+            <option value="sopra_140k">&gt;= 140.000 €</option>
+            <option value="senza_importo">Importo n.d. (0 €)</option>
+          </select>
+        </label>
+
+        <label class="field" for="f-cig">
+          <span>Tracciabilità CIG</span>
+          <select id="f-cig" name="cig_filter">
+            <option value="all">Tutti gli atti</option>
+            <option value="with_cig">Con codice CIG estratto</option>
+            <option value="missing_cig">Privi di codice CIG</option>
+            <option value="missing_cig_priced">Senza CIG ma con importo &gt; 0 €</option>
+          </select>
+        </label>
+
+        <label class="field" for="f-year">
+          <span>Anno atto</span>
+          <select id="f-year" name="year">
+            <option value="0">Tutti gli anni (1999–2027)</option>
+          </select>
+        </label>
+
+        <label class="field" for="f-sort">
+          <span>Ordinamento</span>
+          <select id="f-sort" name="sort">
+            <option value="euro_desc">Importo decrescente</option>
+            <option value="year_desc">Più recenti prima</option>
+            <option value="cig_first">Prima atti con CIG</option>
+          </select>
+        </label>
+
+        <div class="filter-grid__actions">
+          <button type="submit" class="btn btn--primary">Applica filtri</button>
+          <button type="button" id="btn-reset" class="chip-btn">Azzera</button>
+        </div>
+      </form>
+
+      <div id="active-filter-banner" class="ordinance-note" hidden>
+        <span id="active-filter-text"></span>
+      </div>
+
+      <div class="table-region stack-4">
+        <div class="table-bar">
+          <p class="t-small muted" role="status" aria-live="polite">
+            Selezione attiva: <strong id="res-matching" class="ink tabular">0</strong> atti (<span id="res-breakdown" class="tabular">AMP 0 · Parco 0</span>) · Volume rilevato: <strong id="res-sum-euro" class="ink tabular">0 €</strong> · Mostrati: <strong id="res-shown" class="ink tabular">0</strong>.
+          </p>
+          <div class="preset-bar">
+            <button type="button" id="btn-more-rows" class="chip-btn">Carica fino a 250 righe</button>
+            <button type="button" id="btn-export-csv" class="btn btn--secondary btn--sm">Esporta CSV giornalistico</button>
+          </div>
+        </div>
+
+        <table class="civic-table">
+          <caption class="sr-only">Registro filtrato degli atti di spesa, codici CIG/CUP e operatori economici</caption>
+          <thead>
+            <tr>
+              <th scope="col">Atto, categoria ed estratto</th>
+              <th scope="col">Ente</th>
+              <th scope="col" class="num">Importo rilevato</th>
+              <th scope="col">Fascia e CIG / CUP</th>
+              <th scope="col">Operatore economico</th>
+              <th scope="col" class="num">Anno</th>
+            </tr>
+          </thead>
+          <tbody id="contracts-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 2: DISTRIBUZIONE PER FASCE D'IMPORTO (.bar-meter) E PESO SOTTO-SOGLIA -->
+  <section class="section civic-section ground-base" id="fasce" aria-labelledby="h-fasce">
+    <div class="wrap stack-6">
+      <div class="section-head--split">
+        <div class="stack-2">
+          <h2 id="h-fasce">Distribuzione per fasce d'importo <span class="muted">peso degli affidamenti sotto-soglia</span></h2>
+          <p class="t-lead measure">Ripartizione degli atti secondo le soglie del Codice dei Contratti Pubblici (micro-affidamenti entro 5.000 €, soglia storica 40.000 € e soglia di 140.000 € per affidamento diretto servizi e forniture ex art. 50 D.Lgs. 36/2023). Seleziona una fascia per filtrare il registro.</p>
+        </div>
+      </div>
+
+      <dl class="stats civic-stats" aria-label="Sintesi affidamenti sotto-soglia nella selezione">
+        <div>
+          <dt class="t-small muted">Atti sotto-soglia (&lt; 140.000 €)</dt>
+          <dd id="sub-acts" class="t-stat tabular">499</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Quota sugli atti con importo &gt; 0 €</dt>
+          <dd id="sub-share-acts" class="t-stat tabular">54,4%</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Volume cumulato sotto-soglia</dt>
+          <dd id="sub-euro" class="t-stat tabular">20,65 M€</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Copertura CIG sotto-soglia</dt>
+          <dd id="sub-cig" class="t-stat tabular">22 con CIG / 477 senza</dd>
+        </div>
+      </dl>
+
+      <div class="table-region stack-4">
+        <table class="civic-table">
+          <caption class="sr-only">Distribuzione per fascia d'importo con indicatori visivi e copertura CIG</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fascia normativa d'importo</th>
+              <th scope="col" class="num">Atti totali</th>
+              <th scope="col" class="num">AMP / Parco</th>
+              <th scope="col">Incidenza sugli atti e copertura CIG</th>
+              <th scope="col" class="num">Volume € rilevato</th>
+              <th scope="col" class="num">Picco singolo</th>
+            </tr>
+          </thead>
+          <tbody id="bands-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 3: TOP 12 OPERATORI ECONOMICI CLICCABILI -->
+  <section class="section civic-section ground-surface" id="fornitori" aria-labelledby="h-fornitori">
+    <div class="wrap stack-6">
+      <div class="section-head--split">
+        <div class="stack-2">
+          <h2 id="h-fornitori">Classifica Top 12 operatori economici <span class="muted">cliccabile per ispezione atti</span></h2>
+          <p class="t-lead measure">Operatori ordinati per frequenza di atti e volume massimo rilevato previa normalizzazione delle ragioni sociali estratte dagli Albi Pretori. Un clic sul nome dell'operatore filtra immediatamente tutti i suoi atti nel registro superiore.</p>
+        </div>
+      </div>
+
+      <div class="table-region stack-4">
+        <table class="civic-table">
+          <caption class="sr-only">Top 12 operatori economici per numero di atti e volume massimo rilevato tra Consorzio AMP ed Ente Parco</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="num">Pos.</th>
+              <th scope="col">Operatore economico (clicca per filtrare)</th>
+              <th scope="col" class="num">Atti totali</th>
+              <th scope="col" class="num">AMP (Mare)</th>
+              <th scope="col" class="num">Parco (Terra)</th>
+              <th scope="col" class="num">Atti con CIG</th>
+              <th scope="col" class="num">Importo max rilevato</th>
+              <th scope="col" class="num">Periodo</th>
+            </tr>
+          </thead>
+          <tbody id="operators-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 4: MATRICE SOVRAPPOSIZIONE (0 CIG / 0 CUP vs FORNITORI COMUNI) & AUDIT SENZA CIG -->
+  <section class="section civic-section ground-base" id="matrice" aria-labelledby="h-matrice">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="h-matrice">Matrice di sovrapposizione Mare-Terra e audit assenza CIG <span class="muted">frammentazione contrattuale e opacità documentale</span></h2>
+        <p class="t-lead measure">Confronto tra l'assenza totale di codici di gara congiunti (`0 CIG condivisi` e `0 CUP condivisi`) e la presenza di fornitori ricorrenti in entrambi gli enti, affiancato dalla scomposizione degli 886 atti con valore economico privo di CIG estratto.</p>
+      </div>
+
+      <div class="grid grid--top">
+        <div class="span-6 table-region stack-4">
+          <div class="stack-2">
+            <h3 class="subhead">Matrice fornitori comuni vs 0 CIG / 0 CUP condivisi</h3>
+            <p class="t-small muted">Operatori che compaiono nei documenti di entrambi gli enti ma sempre con procedure e codici separati.</p>
+          </div>
+          <table class="civic-table">
+            <caption class="sr-only">Fornitori ricorrenti in entrambi gli enti e conteggio CIG condivisi</caption>
+            <thead>
+              <tr>
+                <th scope="col">Operatore comune</th>
+                <th scope="col" class="num">Menzioni AMP / Parco</th>
+                <th scope="col" class="num">Contratti AMP / Parco</th>
+                <th scope="col" class="num">CIG condivisi</th>
+              </tr>
+            </thead>
+            <tbody id="overlap-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="span-6 start-7 table-region stack-4">
+          <div class="stack-2">
+            <h3 class="subhead">Scomposizione atti con importo &gt; 0 € privi di CIG</h3>
+            <p class="t-small muted">Distinzione forense tra quadri di bilancio/PIAO (dove il CIG non è dovuto) e determine/scansioni OCR operative (<strong id="audit-op-count" class="ink tabular">251</strong> atti).</p>
+          </div>
+          <table class="civic-table">
+            <caption class="sr-only">Categorie documentali degli atti con importo maggiore di zero privi di codice CIG</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tipologia documentale</th>
+                <th scope="col" class="num">Atti senza CIG</th>
+                <th scope="col" class="num">AMP / Parco</th>
+                <th scope="col" class="num">Volume € rilevato</th>
+              </tr>
+            </thead>
+            <tbody id="missing-cat-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stack-4">
+        <div class="table-bar">
+          <h3 class="subhead">Casi emblematici: determine, bandi e atti con importo rilevato privi di codice CIG estratto</h3>
+          <button type="button" id="btn-inspect-all-missing" class="chip-btn">Mostra tutti gli atti senza CIG nel registro</button>
+        </div>
+        <ul id="missing-notable-list" class="rows"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 5: SERIE STORICA ANNUALE -->
+  <section class="section civic-section ground-surface" id="serie-storica" aria-labelledby="h-serie">
+    <div class="wrap stack-6">
+      <div class="section-head--split">
+        <div class="stack-2">
+          <h2 id="h-serie">Serie storica annuale degli importi e degli atti di spesa <span class="muted">evoluzione temporale Mare vs Terra</span></h2>
+          <p class="t-lead measure">Andamento per anno del numero di determine/atti indicizzati, copertura CIG e volumi economici rilevati per Consorzio AMP ed Ente Parco. Seleziona un anno per filtrare il cruscotto.</p>
+        </div>
+      </div>
+
+      <div class="table-region stack-4">
+        <table class="civic-table">
+          <caption class="sr-only">Serie storica annuale degli atti di spesa e volumi in Euro</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="num">Anno</th>
+              <th scope="col" class="num">Atti spesa</th>
+              <th scope="col" class="num">AMP / Parco</th>
+              <th scope="col" class="num">Con CIG</th>
+              <th scope="col">Volume annuo rilevato</th>
+              <th scope="col" class="num">Quota AMP €</th>
+              <th scope="col" class="num">Quota Parco €</th>
+            </tr>
+          </thead>
+          <tbody id="annual-tbody"></tbody>
+        </table>
+      </div>
+
+      <nav class="team-pager" aria-label="Navigazione Padiglione Hackathon">
+        <a class="btn btn--secondary btn--sm" href="../hackathon.html">Torna al Padiglione Hackathon (8 Squadre)</a>
+        <a class="btn btn--secondary btn--sm" href="../index.html">Apri Portale Civico Principale</a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Portofino Mare e Terra</a>
+          <p class="footer__lede">Squadra 05 · Laboratorio Forense Appalti, Codici CIG e Fornitori. Dati estratti da 2.116 atti reali di Consorzio AMP Portofino ed Ente Parco di Portofino.</p>
+        </div>
+        <div class="footer__col span-3 start-7">
+          <h3>Sezioni dell'osservatorio</h3>
+          <ul>
+            <li><a href="#cruscotto">Cruscotto filtri ed export CSV</a></li>
+            <li><a href="#fasce">Fasce d'importo sotto-soglia</a></li>
+            <li><a href="#fornitori">Top 12 operatori economici</a></li>
+            <li><a href="#matrice">Matrice 0 CIG / 0 CUP e audit</a></li>
+            <li><a href="#serie-storica">Serie storica annuale</a></li>
+          </ul>
+        </div>
+        <div class="footer__col span-3">
+          <h3>Fonti normative e dati</h3>
+          <ul>
+            <li><a href="https://www.portofinoamp.it" target="_blank" rel="noopener noreferrer">Albo e Trasparenza Consorzio AMP</a></li>
+            <li><a href="https://www.parcodiportofino.it" target="_blank" rel="noopener noreferrer">Amministrazione Trasparente Ente Parco</a></li>
+            <li><span>D.Lgs. 36/2023 · L. 190/2012 · D.Lgs. 33/2013</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>© 2026 Portofino Mare e Terra · Hackathon Civico Squadra 05 · Zero mockup, 100% atti pubblici verificabili</span>
+        <a class="credits" href="../hackathon.html">Classifica e Benchmark 25 Quesiti</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="./team-05.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "team_id": "04",
+  "team_name": "Squadra 04 — Giurisprudenza Paesaggistica & OCR",
+  "app_title": "Osservatorio Pratiche Paesaggistiche L.R. 12/1995 & Precedenti OCR",
+  "target_users": "Architetti, Geometri, Residenti dei borghi e del Monte, Studi Legali",
+  "challenge_track": "Trasparenza Edilizia, Vincolo Paesaggistico e Sblocco Archivi OCR",
+  "tagline": "Motore di ricerca tecnico-giuridico sugli 881 Nulla Osta L.R. 12/1995 e sui 586 PDF scansionati sbloccati via OCR (4.070 pagine) nei Comuni di Portofino, Santa Margherita Ligure e Camogli.",
+  "url": "hackathon/team-04.html",
+  "api_endpoint": "api/team/04",
+  "verified_metrics": [
+    {
+      "label": "Nulla Osta L.R. 12/1995 indicizzati",
+      "value": "881 pratiche (2019–2026)"
+    },
+    {
+      "label": "PDF scansionati sbloccati via OCR",
+      "value": "586 PDF / 4.070 pagine (14,2%)"
+    },
+    {
+      "label": "Ripartizione comunale Nulla Osta",
+      "value": "Portofino 429 · S. Margherita 315 · Camogli 134"
+    }
+  ],
+  "key_features": [
+    "Ricerca FTS5 su 7 categorie d'intervento edilizio e forestale (tetti in ardesia, facciate/infissi, muri a secco, taglio alberi, piscine/dehors, sanatorie, sentieri/reti)",
+    "Barre comparative in tempo reale della distribuzione degli 881 Nulla Osta per Comune/frazioni (Paraggi, San Fruttuoso) e serie storica 2019–2026",
+    "Filtro dedicato ai 586 fascicoli PDF immagine recuperati via OCR, guida in 5 passi all'istanza L.R. 12/1995 e lettura integrale dell'estratto in finestra modale accessibile"
+  ],
+  "official_sources": [
+    "Ente Parco di Portofino — Albo Pretorio e Registro Determine Servizio Tecnico (L.R. Liguria 12/1995)",
+    "Consorzio di Gestione dell'Area Marina Protetta di Portofino — Archivio Atti e Provvedimenti PDF OCR"
+  ]
+}

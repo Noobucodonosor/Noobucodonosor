@@ -1,0 +1,34 @@
+{
+  "team_id": "01",
+  "team_name": "Squadra 01 · Cartografia Nautica & REO",
+  "app_title": "Bussola Nautica & Geofencing D.M. 26/04/1999",
+  "target_users": "Diportisti, Skipper, Charter, Kayak e SUP",
+  "challenge_track": "Mare · Navigazione, Campi Boe e Zonazione A/B/C",
+  "tagline": "Verificatore punto-in-poligono in tempo reale per chi naviga o dà fondo attorno al Promontorio: calcola istantaneamente i divieti di Zona A/B/C, la fascia interdetta sub 0-150 m a Punta Cannette, i campi boe compatibili con la lunghezza scafo, le tariffe 2026 e le distanze in miglia nautiche ai gavitelli.",
+  "url": "hackathon/team-01.html",
+  "api_endpoint": "api/team/01",
+  "verified_metrics": [
+    {
+      "label": "Poligoni ufficiali D.M. 26/04/1999",
+      "value": "5 aree (Zone A, B, C Ponente/Levante + Divieto Sub 150 m)"
+    },
+    {
+      "label": "Campi boe e gavitelli georeferenziati",
+      "value": "5 campi diporto + 30 boe confine/sub con calcolo NM"
+    },
+    {
+      "label": "Atti Consorzio AMP e PDF OCR",
+      "value": "3.693 atti AMP indicizzati FTS5 (586 scansioni OCR)"
+    }
+  ],
+  "key_features": [
+    "Geofencing punto-in-poligono immediato al clic in mare su mappa Leaflet con verdetto semaforico per Navigazione, Velocità max 5 nodi, Ancoraggio, Ormeggio e Balneazione",
+    "Filtro normativo Art. 16 REO per lunghezza fuori tutto (natanti <= 7,5 m, 7,5-10 m, imbarcazioni 10-24 m, divieto navi > 24 m) e propulsione (vela/remi/kayak, elettrico, motore eco Dir. 2003/44/CE, termico standard)",
+    "Calcolo Haversine in miglia nautiche, metri e rilevamento bussola verso i 5 campi ormeggio (San Fruttuoso Est/Ovest, Cala Inglesi, Bussego, Porto Pidocchio) e i 10 gavitelli più vicini, con stima tariffario AMP 2026 e ricerca FTS5 sugli atti ufficiali"
+  ],
+  "official_sources": [
+    "D.M. 26/04/1999 — Decreto Istitutivo Area Marina Protetta di Portofino (perimetrazione Zone A, B, C)",
+    "D.M. 01/07/2008 (G.U. n. 181 del 04/08/2008) — Regolamento di Esecuzione e Organizzazione (REO Art. 12 e Art. 16)",
+    "Disciplinare Integrativo 2026/2027, Regolamento Campi Ormeggio e Tariffario AMP 2026 (Albo Pretorio Consorzio AMP Portofino)"
+  ]
+}

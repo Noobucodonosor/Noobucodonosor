@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="it" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-kind" content="other">
+  <title>Portofino Mare e Terra: regole in acqua, sentieri, pratiche e appalti</title>
+  <meta name="description" content="Consulta per ogni punto del Promontorio di Portofino le regole delle Zone marine A, B e C, lo stato di 856 tratti sentieristici, 4.132 PDF con 586 scansioni OCR, i contratti CIG e 9.411 avvistamenti marini.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Portofino Mare e Terra">
+  <meta property="og:title" content="Portofino Mare e Terra: regole in acqua, sentieri, pratiche e appalti">
+  <meta property="og:description" content="Regole Zone A/B/C D.M. 26/04/1999, 856 sentieri, 4.132 PDF con OCR, controllo civico CIG/CUP e atlante di 808 specie marine.">
+  <meta property="og:url" content="https://portofino-pubblico-664856461640.us-central1.run.app/">
+  <meta property="og:image" content="https://portofino-pubblico-664856461640.us-central1.run.app/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://portofino-pubblico-664856461640.us-central1.run.app/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..600&display=swap">
+
+  <link rel="stylesheet" href="assets/system.css">
+  <link rel="stylesheet" href="assets/ui/cards.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="assets/layout/layout.css">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      /* palette: three-stones (tasteskill 2.5.1 deal) */
+      --p-bg: #eeecea; --p-surface: #e4e1dd; --p-ink: #333231; --p-muted: #625f5b;
+      --p-accent: #5c6b54; --p-accent-ink: #ffffff; --p-action: #5c6b54; --p-action-ink: #ffffff;
+      --p-inv-bg: #1e1d1b; --p-inv-surface: #292725; --p-inv-ink: #f2f0ed; --p-inv-muted: #b0aca6;
+      --p-inv-accent: #a6b89c; --p-inv-accent-ink: #1e1d1b; --p-inv-action: #f2f0ed; --p-inv-action-ink: #1e1d1b;
+      /* type: onest (tasteskill 2.5.1 deal) */
+      --font-display: "Onest", system-ui, sans-serif;
+      --font-text: "Onest", system-ui, sans-serif;
+      --display-weight: 400; --display-tracking: -0.035em;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GovernmentService",
+    "name": "Portofino Mare e Terra",
+    "serviceType": "Consultazione civica regolamenti marini, sentieri, pratiche paesaggistiche e contratti pubblici",
+    "url": "https://portofino-pubblico-664856461640.us-central1.run.app/",
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Portofino" },
+      { "@type": "AdministrativeArea", "name": "Camogli" },
+      { "@type": "AdministrativeArea", "name": "Santa Margherita Ligure" }
+    ],
+    "availableLanguage": "it"
+  }
+  </script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="skip-link" href="#main">Salta al contenuto</a>
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Portofino Mare e Terra</a>
+    <ul class="nav__links">
+      <li class="nav__item"><a class="nav__link" href="#luoghi">Luoghi</a></li>
+      <li class="nav__item"><a class="nav__link" href="#pratiche">Pratiche</a></li>
+      <li class="nav__item"><a class="nav__link" href="#conti">Appalti</a></li>
+      <li class="nav__item"><a class="nav__link" href="#mappa">Mappa</a></li>
+      <li class="nav__item"><a class="nav__link" href="#domande">Domande</a></li>
+      <li class="nav__item"><a class="nav__link" href="hackathon.html">Hackathon</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button type="button" id="btn-cmdk" class="nav__link cmdk-trigger" title="Scorciatoia Cmd+K o Ctrl+K">Cerca ⌘K</button>
+      <a class="btn btn--primary" href="#luoghi">Verifica un punto</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- SCREEN 1: EDITORIAL SPLIT HERO -->
+  <section class="hero hero--split ground-base" id="top" data-enter>
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text hero-copy span-5">
+          <p class="hero-notice"><strong>D.M. 26/04/1999 e L.R. 12/1995</strong> · Archivio pubblico Mare e Monte</p>
+          <h1>Regole in acqua, sentieri e atti del Promontorio di Portofino</h1>
+          <p class="hero__lead">Un punto unico per verificare cosa consente la zonazione marina, quali sentieri arrivano alla costa, i permessi nei PDF scansionati e i contratti di Area Marina Protetta ed Ente Parco.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#luoghi">Verifica un punto</a>
+            <a class="btn btn--secondary" href="#mappa">Apri mappa costiera</a>
+          </div>
+          <dl class="hero-facts">
+            <div>
+              <dt>PDF e scansioni OCR</dt>
+              <dd class="tabular">4.132 atti (586 OCR)</dd>
+            </div>
+            <div>
+              <dt>Nulla Osta L.R. 12/95</dt>
+              <dd class="tabular">881 pratiche</dd>
+            </div>
+            <div>
+              <dt>Rilievi biologici</dt>
+              <dd class="tabular">9.411 su 808 specie</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero__media span-6 start-7">
+          <picture>
+            <source media="(max-width: 639px)" srcset="assets/img/photo-f170002288-500.jpg 500w, assets/img/photo-f170002288-960.jpg 960w" sizes="100vw">
+            <img src="assets/img/photo-f170002288-1280.jpg" srcset="assets/img/photo-f170002288-500.jpg 500w, assets/img/photo-f170002288-960.jpg 960w, assets/img/photo-f170002288-1280.jpg 1280w" sizes="(min-width: 1024px) 50vw, 100vw" width="1280" height="848" alt="Sentiero costiero panoramico tra San Fruttuoso e Portofino sul versante marino del Monte" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUMENTO 1: COSA SI PUO FARE IN UN PUNTO PRECISO -->
+  <section class="section civic-section ground-surface" id="luoghi" aria-labelledby="h-luoghi">
+    <div class="wrap stack-6">
+      <div class="section-head--split">
+        <div>
+          <h2 id="h-luoghi">Cosa si può fare in un punto preciso <span class="muted">per diportisti, sub ed escursionisti</span></h2>
+          <p class="t-lead measure">Scrivi una cala, una punta o un valico per leggere insieme la disciplina in acqua (Zone A, B e C, campi boe, limite 5 nodi, siti sub) e i sentieri a terra con eventuali ordinanze di chiusura.</p>
+        </div>
+      </div>
+
+      <form id="place-form" class="search-strip" role="search">
+        <label class="field search-strip__main" for="place-input">
+          <span>Località, cala, sito sub o sentiero</span>
+          <input id="place-input" name="q" type="search" value="San Fruttuoso" autocomplete="off" placeholder="Es. Cala dell'Oro, San Fruttuoso, Punta Chiappa, Passo del Bacio">
+        </label>
+        <div class="search-strip__btn">
+          <button type="submit" class="btn btn--primary">Cerca località</button>
+        </div>
+      </form>
+
+      <div class="preset-bar" role="group" aria-label="Località frequenti del Promontorio">
+        <button type="button" class="chip-btn" data-place-q="San Fruttuoso" aria-current="true">San Fruttuoso</button>
+        <button type="button" class="chip-btn" data-place-q="Cala dell'Oro">Cala dell'Oro (Zona A)</button>
+        <button type="button" class="chip-btn" data-place-q="Punta Chiappa">Punta Chiappa</button>
+        <button type="button" class="chip-btn" data-place-q="Paraggi">Paraggi</button>
+        <button type="button" class="chip-btn" data-place-q="Passo del Bacio">Passo del Bacio</button>
+        <button type="button" class="chip-btn" data-place-q="Portofino">Portofino e Faro</button>
+        <button type="button" class="chip-btn" data-place-q="Camogli">Camogli e San Rocco</button>
+        <button type="button" class="chip-btn" data-place-q="Pietre Strette">Pietre Strette (Vetta)</button>
+      </div>
+
+      <div class="place-header">
+        <div class="stack-2">
+          <div class="place-meta-row">
+            <span id="place-zone-pill" class="zone-badge">ZONA B</span>
+            <span id="place-coords" class="t-small muted mono tabular">44.3160° N, 9.1748° E</span>
+          </div>
+          <h3 id="place-title">Baia di San Fruttuoso di Capodimonte</h3>
+          <p id="place-summary" class="measure"></p>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-place-on-map" class="btn btn--secondary btn--sm">Inquadra sulla mappa</button>
+          <a id="link-place-reg" href="https://www.portofinoamp.it" target="_blank" rel="noopener noreferrer" class="link">Atto normativo AMP</a>
+        </div>
+      </div>
+
+      <div id="place-alerts-banner" class="ordinance-note" role="status" hidden></div>
+
+      <div class="grid grid--top">
+        <div class="span-6 stack-5">
+          <h4 class="subhead">In acqua: Area Marina Protetta (REO D.M. 01/07/2008)</h4>
+          <ul id="place-rules-list" class="rows"></ul>
+
+          <div id="place-dives-wrap" class="stack-4" hidden>
+            <h4 class="subhead">Siti subacquei e gavitelli nel raggio di 1,6 km</h4>
+            <ul id="place-dives-list" class="rows"></ul>
+          </div>
+        </div>
+
+        <div class="span-6 start-7 stack-5">
+          <h4 class="subhead">A terra: rete sentieristica e ordinanze Ente Parco</h4>
+          <ul id="place-trails-list" class="rows"></ul>
+
+          <figure class="pl-photo" style="--pl-r: 1.5">
+            <img id="place-photo" src="assets/img/photo-f170006350-960.jpg" srcset="assets/img/photo-f170006350-500.jpg 500w, assets/img/photo-f170006350-960.jpg 960w" sizes="(min-width: 1024px) 45vw, 100vw" width="960" height="636" alt="Fondale marino costiero nella baia di San Fruttuoso nell'Area Marina Protetta di Portofino" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+
+      <div class="table-region stack-4">
+        <div class="table-bar">
+          <h4 class="subhead">Atti, ordinanze e regolamenti collegati alla località (<span id="place-docs-count" class="tabular">0</span>)</h4>
+        </div>
+        <table class="civic-table">
+          <caption class="sr-only">Atti ufficiali collegati alla località selezionata</caption>
+          <thead>
+            <tr>
+              <th scope="col">Documento o provvedimento</th>
+              <th scope="col">Ente</th>
+              <th scope="col">Tipologia</th>
+              <th scope="col" class="num">Anno</th>
+              <th scope="col">Estratto testuale</th>
+            </tr>
+          </thead>
+          <tbody id="place-docs-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUMENTO 2: PRATICHE, PERMESSI E PDF SCANSIONATI (OCR) -->
+  <section class="section civic-section ground-base" id="pratiche" aria-labelledby="h-pratiche">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="h-pratiche">Pratiche, permessi e precedenti nei PDF scansionati <span class="muted">per tecnici, diving e residenti</span></h2>
+        <p class="t-lead">Ricerca per parola chiave su 4.132 documenti PDF (inclusi 586 fascicoli d'immagine sbloccati via OCR per 4.070 pagine) e 2.665 delibere, determine e Nulla Osta paesaggistici L.R. 12/1995.</p>
+      </div>
+
+      <div class="preset-bar" role="group" aria-label="Ricerche rapide pratiche e regolamenti">
+        <button type="button" class="chip-btn" data-doc-preset="nulla_osta|parco|Portofino|nulla osta">Nulla Osta Portofino</button>
+        <button type="button" class="chip-btn" data-doc-preset="nulla_osta|parco|Camogli|nulla osta">Nulla Osta Camogli</button>
+        <button type="button" class="chip-btn" data-doc-preset="nulla_osta|parco|Santa Margherita Ligure|nulla osta">Nulla Osta S. Margherita</button>
+        <button type="button" class="chip-btn" data-doc-preset="all|amp|all|immersioni diving autorizzazione">Concessioni Diving</button>
+        <button type="button" class="chip-btn" data-doc-preset="all|amp|all|campo boe ormeggio">Campi boe e ormeggi</button>
+        <button type="button" class="chip-btn" data-doc-preset="pdf_ocr|all|all|">586 PDF sbloccati con OCR</button>
+      </div>
+
+      <form id="docs-form" class="filter-grid" role="search">
+        <label class="field filter-grid__wide" for="docs-q">
+          <span>Parole chiave, numero atto, via o codice pratica</span>
+          <input id="docs-q" type="search" placeholder="Es. sanatoria, pontile, San Fruttuoso, cinghiali, sentiero">
+        </label>
+        <label class="field" for="docs-ente">
+          <span>Ente emanante</span>
+          <select id="docs-ente">
+            <option value="all">Entrambi gli enti</option>
+            <option value="amp">Consorzio AMP (Mare)</option>
+            <option value="parco">Ente Parco (Terra)</option>
+          </select>
+        </label>
+        <label class="field" for="docs-kind">
+          <span>Categoria atto</span>
+          <select id="docs-kind">
+            <option value="all">Tutte le categorie</option>
+            <option value="nulla_osta">Nulla Osta L.R. 12/1995 (881)</option>
+            <option value="delibera_determina">Delibere e determine</option>
+            <option value="regolamento_ordinanza">Regolamenti e ordinanze</option>
+            <option value="pdf_ocr">Scansioni sbloccate via OCR (586)</option>
+            <option value="bilancio_gara">Bilanci, gare e contratti</option>
+          </select>
+        </label>
+        <label class="field" for="docs-mun">
+          <span>Comune</span>
+          <select id="docs-mun">
+            <option value="all">Tutti i comuni</option>
+            <option value="Portofino">Portofino</option>
+            <option value="Camogli">Camogli</option>
+            <option value="Santa Margherita Ligure">Santa Margherita Ligure</option>
+            <option value="Rapallo">Rapallo / Zoagli / Chiavari</option>
+          </select>
+        </label>
+        <label class="field" for="docs-year">
+          <span>Anno</span>
+          <select id="docs-year">
+            <option value="0">Tutti gli anni</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+          </select>
+        </label>
+        <div class="filter-grid__actions">
+          <label class="check-line" for="docs-ocr-only">
+            <input id="docs-ocr-only" type="checkbox">
+            <span>Solo scansioni OCR</span>
+          </label>
+          <button type="submit" class="btn btn--primary">Filtra atti</button>
+        </div>
+      </form>
+
+      <div class="table-region stack-4">
+        <div class="table-bar">
+          <p class="t-small muted" role="status">Trovati <strong id="docs-total-count" class="ink tabular">0</strong> documenti nell'archivio (mostrati <span id="docs-shown-count" class="tabular">0</span>; seleziona un titolo per estratto e PDF originale).</p>
+          <button type="button" id="btn-docs-more" class="chip-btn">Mostra fino a 45 atti</button>
+        </div>
+        <table class="civic-table">
+          <caption class="sr-only">Risultati ricerca pratiche, permessi e PDF</caption>
+          <thead>
+            <tr>
+              <th scope="col">Titolo pratica o atto</th>
+              <th scope="col">Ente</th>
+              <th scope="col" class="num">Ambito e anno</th>
+              <th scope="col" class="num">Estremi / CIG / Importo</th>
+              <th scope="col">Estratto con evidenza</th>
+            </tr>
+          </thead>
+          <tbody id="docs-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUMENTO 3: CONTROLLO CIVICO SU CONTI E APPALTI -->
+  <section class="section civic-section ground-surface" id="conti" aria-labelledby="h-conti">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="h-conti">Controllo civico su conti, gare e affidamenti <span class="muted">trasparenza amministrativa dei due enti</span></h2>
+        <p class="t-lead">Incrocio di 6.170 voci economiche in Euro e codici gara estratti dagli Albi Pretori e da Amministrazione Trasparente: Consorzio AMP ed Ente Parco registrano 0 CIG condivisi e 0 CUP congiunti, pur ricorrendo a fornitori comuni sul territorio.</p>
+      </div>
+
+      <dl class="stats civic-stats">
+        <div>
+          <dt class="t-small muted">CIG distinti Consorzio AMP</dt>
+          <dd id="kpi-amp-cig" class="t-stat tabular">156</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">CIG distinti Ente Parco</dt>
+          <dd id="kpi-parco-cig" class="t-stat tabular">215</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Gare congiunte Mare + Terra</dt>
+          <dd id="kpi-shared-cig" class="t-stat tabular">0 CIG / 0 CUP</dd>
+        </div>
+        <div>
+          <dt class="t-small muted">Operatori presenti in entrambi</dt>
+          <dd id="kpi-shared-ops" class="t-stat tabular">3</dd>
+        </div>
+      </dl>
+
+      <div class="grid grid--top">
+        <div class="span-6 table-region stack-4">
+          <div class="stack-2">
+            <h3 class="t-card">Operatori economici presenti nei contratti di entrambi gli enti</h3>
+            <p class="t-small muted">Seleziona un operatore per filtrare sotto gli affidamenti separati di AMP e Parco.</p>
+          </div>
+          <table class="civic-table">
+            <caption class="sr-only">Operatori economici con contratti sia in AMP sia in Ente Parco</caption>
+            <thead>
+              <tr>
+                <th scope="col">Operatore economico</th>
+                <th scope="col" class="num">Atti AMP</th>
+                <th scope="col" class="num">Atti Parco</th>
+                <th scope="col" class="num">Totale</th>
+              </tr>
+            </thead>
+            <tbody id="shared-ops-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="span-6 start-7 table-region stack-4">
+          <div class="stack-2">
+            <h3 class="t-card">Pubblicazioni annue negli Albi Pretori (2019–2026)</h3>
+            <p class="t-small muted">Confronto volumi documentali pubblicati annualmente dai due enti gestori.</p>
+          </div>
+          <table class="civic-table">
+            <caption class="sr-only">Atti pubblicati per anno da AMP e Parco</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="num">Anno</th>
+                <th scope="col" class="num">Albo AMP</th>
+                <th scope="col" class="num">Atti Parco</th>
+                <th scope="col" class="num">Totale</th>
+              </tr>
+            </thead>
+            <tbody id="annual-acts-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <form id="contracts-form" class="filter-grid" role="search">
+        <label class="field filter-grid__wide" for="contracts-q">
+          <span>Fornitore, codice CIG/CUP o oggetto della spesa</span>
+          <input id="contracts-q" type="search" placeholder="Es. Halley, BPER, boe, sentieri, consulenza, monitoraggio">
+        </label>
+        <label class="field" for="contracts-ente">
+          <span>Ente appaltante</span>
+          <select id="contracts-ente">
+            <option value="all">Entrambi gli enti</option>
+            <option value="amp">Consorzio AMP</option>
+            <option value="parco">Ente Parco</option>
+          </select>
+        </label>
+        <label class="field" for="contracts-sort">
+          <span>Ordinamento</span>
+          <select id="contracts-sort">
+            <option value="euro">Importo decrescente</option>
+            <option value="year_desc">Più recenti prima</option>
+          </select>
+        </label>
+        <div class="filter-grid__actions">
+          <label class="check-line" for="contracts-only-cig">
+            <input id="contracts-only-cig" type="checkbox">
+            <span>Solo atti con CIG</span>
+          </label>
+          <button type="submit" class="btn btn--primary">Esplora spese</button>
+        </div>
+      </form>
+
+      <div class="table-region stack-4">
+        <div class="table-bar">
+          <p class="t-small muted" role="status">Atti con importo in Euro o CIG corrispondenti: <strong id="contracts-total" class="ink tabular">0</strong>.</p>
+          <button type="button" id="btn-contracts-more" class="chip-btn">Mostra fino a 50 spese</button>
+        </div>
+        <table class="civic-table">
+          <caption class="sr-only">Elenco spese, affidamenti e codici CIG dei due enti</caption>
+          <thead>
+            <tr>
+              <th scope="col">Atto di spesa o gara</th>
+              <th scope="col">Ente</th>
+              <th scope="col" class="num">Importo max rilevato</th>
+              <th scope="col">CIG e operatore</th>
+              <th scope="col" class="num">Anno</th>
+            </tr>
+          </thead>
+          <tbody id="contracts-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUMENTO 4: MAPPA ECOLOGICA COSTA-MONTE -->
+  <section class="section civic-section ground-base" id="mappa" aria-labelledby="h-mappa">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="h-mappa">Mappa ecologica costa-monte <span class="muted">ricerca, cartografia D.M. 26/04/1999 e 808 specie</span></h2>
+        <p class="t-lead">Poligoni ufficiali delle Zone A, B e C da coordinate ministeriali, divieto immersioni 150 m a levante, 65 siti subacquei e gavitelli, 856 segmenti GPS di sentieri e 9.411 osservazioni georeferenziate.</p>
+      </div>
+
+      <div class="map-toolbar">
+        <div class="preset-bar" role="group" aria-label="Sfondo cartografico">
+          <button type="button" class="chip-btn" data-map-base="streets" aria-pressed="true">Carta topografica</button>
+          <button type="button" class="chip-btn" data-map-base="sat" aria-pressed="false">Ortofoto satellitare</button>
+          <button type="button" class="chip-btn" id="btn-map-fit">Inquadra Promontorio</button>
+        </div>
+
+        <fieldset class="layer-toggles">
+          <legend class="sr-only">Livelli cartografici attivi</legend>
+          <label class="check-line" for="chk-zones"><input type="checkbox" id="chk-zones" checked> <span>Zone AMP A / B / C</span></label>
+          <label class="check-line" for="chk-dives"><input type="checkbox" id="chk-dives" checked> <span>65 Siti sub e boe</span></label>
+          <label class="check-line" for="chk-trails"><input type="checkbox" id="chk-trails" checked> <span>Sentieri e chiusure</span></label>
+          <label class="check-line" for="chk-hotspots"><input type="checkbox" id="chk-hotspots" checked> <span>9.411 Rilievi specie</span></label>
+          <label class="check-line" for="chk-pois"><input type="checkbox" id="chk-pois"> <span>Punti interesse monte</span></label>
+        </fieldset>
+      </div>
+
+      <div class="map-stage">
+        <div id="leaflet-map" role="application" aria-label="Mappa interattiva Area Marina Protetta e Parco di Portofino"></div>
+        <div class="map-legend" aria-label="Legenda cartografica">
+          <span><i class="swatch" style="background:#dc2626"></i>Zona A (Riserva Integrale)</span>
+          <span><i class="swatch" style="background:#d97706"></i>Zona B (Riserva Generale)</span>
+          <span><i class="swatch" style="background:#0284c7"></i>Zona C (Riserva Parziale)</span>
+          <span><i class="swatch" style="background:#9333ea"></i>Divieto sub 150 m</span>
+          <span><i class="swatch" style="background:#15803d"></i>Sentiero aperto</span>
+          <span><i class="swatch" style="background:#b45309"></i>Tratto con ordinanza</span>
+        </div>
+      </div>
+
+      <div class="stack-5">
+        <div class="section-head--split">
+          <div class="stack-2">
+            <h3>Atlante tassonomico delle 808 specie marine censite</h3>
+            <p class="t-small muted">Cerca per nome comune italiano, binomio scientifico latino o gruppo biologico (<span id="species-total" class="tabular">808</span> schede registrate).</p>
+          </div>
+        </div>
+
+        <form id="species-form" class="filter-grid" role="search">
+          <label class="field filter-grid__wide" for="species-q">
+            <span>Nome comune, nome scientifico o habitat</span>
+            <input id="species-q" type="search" placeholder="Es. Posidonia, Epinephelus marginatus, cernia, gorgonia, corallo">
+          </label>
+          <label class="field" for="species-group">
+            <span>Gruppo biologico</span>
+            <select id="species-group">
+              <option value="all">Tutti i gruppi (808)</option>
+            </select>
+          </label>
+          <div class="filter-grid__actions">
+            <button type="submit" class="btn btn--primary">Cerca specie</button>
+          </div>
+        </form>
+
+        <ul id="species-list" class="rows species-rows"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMANDE FREQUENTI OPERATIVE -->
+  <section class="section civic-section ground-surface" id="domande" aria-labelledby="h-domande">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-4 stack-4">
+          <h2 id="h-domande">Domande operative</h2>
+          <p class="muted">Riferimenti diretti ai decreti e alle procedure vigenti tra mare e monte.</p>
+          <figure class="pl-photo" style="--pl-r: 1.3333">
+            <img src="assets/img/photo-f169998530-960.jpg" srcset="assets/img/photo-f169998530-500.jpg 500w, assets/img/photo-f169998530-960.jpg 960w" sizes="(min-width: 1024px) 30vw, 100vw" width="960" height="636" alt="Scogliera della Costa del Termine vista dal mare lungo il perimetro dell'Area Marina Protetta" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="faq span-7 start-6">
+          <details open>
+            <summary>Qual è la differenza pratica tra Zona A, Zona B e Zona C in mare?</summary>
+            <p>A Cala dell'Oro (Zona A, Riserva Integrale) sono vietati accesso, navigazione, balneazione, ancoraggio e immersioni. Nella Zona B (da Punta del Faro di Portofino a Punta Chiappa) la balneazione è libera, l'ancoraggio è sempre vietato ma è consentito l'ormeggio ai campi boe autorizzati e la navigazione entro 5 nodi secondo il REO D.M. 1° luglio 2008. Nella Zona C (Paraggi e Golfo Paradiso verso Camogli) è ammesso l'ormeggio regolamentato e le immersioni diurne, salvo il tratto interdetto di 150 metri tra Punta Cannette e Scogli Grossi.</p>
+          </details>
+          <details open>
+            <summary>Quando serve il Nulla Osta dell'Ente Parco ai sensi della L.R. 12/1995?</summary>
+            <p>Qualsiasi intervento edilizio, paesaggistico, forestale o di manutenzione straordinaria ricadente nel perimetro del Parco di Portofino (nei comuni di Portofino, Camogli e Santa Margherita Ligure) richiede il preventivo Nulla Osta di conformità al Piano del Parco. Nella sezione Pratiche puoi cercare per via, località o tipologia tutti gli 881 Nulla Osta pubblicati per verificare precedenti e prescrizioni.</p>
+          </details>
+          <details open>
+            <summary>Come vengono estratti i dati su scansioni PDF e contratti CIG?</summary>
+            <p>Tutti i documenti provengono dagli Albi Pretori e dalle sezioni Amministrazione Trasparente di Consorzio AMP Portofino ed Ente Parco di Portofino. I 586 PDF pubblicati come sola immagine sono stati sottoposti a riconoscimento ottico (4.070 pagine OCR) per renderli ricercabili parola per parola; ogni scheda rimanda sempre all'URL pubblico dell'atto originale per la verifica ufficiale.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div>
+          <h2>Controlla regole e sentieri prima di uscire in mare o sul Monte.</h2>
+        </div>
+        <a class="btn btn--primary" href="#luoghi">Verifica un punto</a>
+      </div>
+      <div class="close__media">
+        <img src="assets/img/photo-f23016318-500.jpg" width="500" height="333" alt="Imbarcazioni ormeggiate nella calata del borgo di Portofino" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Portofino Mare e Terra</a>
+          <p class="footer__lede">Consultazione civica unificata di atti, cartografia e biodiversità del Promontorio.</p>
+        </div>
+        <div class="footer__col span-3 start-7">
+          <h3>Strumenti pubblici</h3>
+          <ul>
+            <li><a href="#luoghi">Cosa fare in un punto</a></li>
+            <li><a href="#pratiche">Pratiche e PDF OCR</a></li>
+            <li><a href="#conti">Conti e codici CIG</a></li>
+            <li><a href="#mappa">Mappa e 808 specie</a></li>
+            <li><a href="hackathon.html">Padiglione Hackathon (8 App)</a></li>
+          </ul>
+        </div>
+        <div class="footer__col span-3">
+          <h3>Fonti istituzionali</h3>
+          <ul>
+            <li><a href="https://www.portofinoamp.it" target="_blank" rel="noopener noreferrer">Area Marina Protetta di Portofino</a></li>
+            <li><a href="https://www.parcodiportofino.it" target="_blank" rel="noopener noreferrer">Ente Parco di Portofino</a></li>
+            <li><span>D.M. 26/04/1999 · REO D.M. 01/07/2008</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <span>© 2026 Portofino Mare e Terra · Servizio informativo civico basato su atti pubblici ufficiali</span>
+        <a class="credits" href="credits.html">Fotografie da Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Azioni rapide">
+  <a class="btn btn--primary" href="#luoghi">Verifica un punto</a>
+  <a class="btn btn--secondary" href="#mappa">Mappa Zone</a>
+</nav>
+
+<dialog id="detail-dialog" closedby="any" aria-labelledby="dialog-title">
+  <div class="dialog-head">
+    <h3 id="dialog-title">Dettaglio documento</h3>
+    <form method="dialog">
+      <button type="submit" class="btn btn--secondary btn--sm">Chiudi</button>
+    </form>
+  </div>
+  <div id="dialog-body" class="dialog-body stack-4"></div>
+</dialog>
+
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

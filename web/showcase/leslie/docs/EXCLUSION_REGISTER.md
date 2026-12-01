@@ -1,0 +1,9 @@
+# Registro delle Esclusioni Anti-Slop & Progressive Disclosure (`leslie-agency-os-pages`)
+
+| Elemento / Campo Dati | Prescrizione | Motivazione UX & Anti-Slop | Destinazione & Trigger (Information Scent) | Regola di Promozione / Eccezione |
+| :--- | :--- | :--- | :--- | :--- |
+| **`overflow-x: hidden` su `body` e contrasto insufficiente su `--amber` / `--brass`** | `[ELIMINA]` | Elimina mascheramento overflow (`L1-07`) e violazione WCAG AA `color-contrast` (`< 4.5:1`). | Palette calibrata AA (`> 5.7:1`) e griglia fluida fino a `320px`. | Nessuna: invariante P0 permanente. |
+| **Sottotitolo descrittivo ridondante in `.top-header` su viewport mobile (`<= 960px`)** | `[NASCONDI]` | Mantiene `<header> <= 80px` su singola riga accanto alla CTA primaria `Trova nuovi partner`. | Contesto preservato nel sottotitolo della card attiva immediatamente sottostante. | Visibile per intero su desktop (`> 960px`). |
+| **Opzioni mercati internazionali 2027 e generatore preventivo da messaggio WhatsApp** | `[NASCONDI]` | Riduce il carico visivo a riposo mantenendo il focus sulla coda giornaliera di contatti. | Progressive disclosure nativa `<details class="disclosure-box">` a 1 clic. | Apertura immediata senza navigazione esterna. |
+| **Bozza outreach completa per singolo partner** | `[NASCONDI]` | Evita di ripetere blocchi testuali lunghi su ogni riga contatto (`D_box <= 2`). | Modale leggera attivata dal pulsante `Contatta` sulla riga partner. | Espone contestualmente la nota EU AI Act Art. 50 prima dell'uso. |
+| **Contatori operativi giornalieri (`Da ricontattare`, `Pronti oggi`, `Settimana`)** | `[ACCORPA]` | Riassume lo stato della pipeline in 3 KPI con `tabular-nums` e barra di avanzamento. | Fascia `.kpi-strip` in testa alla scheda `Oggi`. | I partner `Da ricontattare` (> 7 gg) sono promossi in cima alla lista con `[data-status]` semantico. |

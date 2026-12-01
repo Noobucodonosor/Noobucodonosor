@@ -1,0 +1,156 @@
+{
+  "event_title": "Hackathon Civico Portofino Mare e Terra — Edizione 8 Squadre AI",
+  "evaluated_at": "2026-12-01",
+  "red_team_fixes": [
+    {
+      "team_id": "03",
+      "file": "teams/team_03.py",
+      "issue": "Parametro query limite max_km=inf/nan produceva costante Infinity non conforme a RFC 8259 JSON.",
+      "fix": "Aggiunto import math e guardia math.isfinite(parsed_km) con fallback sicuro a 0.0."
+    }
+  ],
+  "benchmark_summary": {
+    "total_questions": 25,
+    "passed_questions": 25,
+    "accuracy_pct": 100.0
+  },
+  "podium": [
+    {
+      "rank": 1,
+      "team_id": "08",
+      "award": "Vincitore Assoluto Hackathon Portofino"
+    },
+    {
+      "rank": 2,
+      "team_id": "05",
+      "award": "Menzione Impatto Civico & Trasparenza"
+    },
+    {
+      "rank": 3,
+      "team_id": "03",
+      "award": "Menzione Usabilità Sul Campo"
+    }
+  ],
+  "rankings": [
+    {
+      "rank": 1,
+      "team_id": "08",
+      "team_name": "Squadra 08 · Accoglienza Sostenibile & Decongestione IT/EN",
+      "app_title": "Bussola Ospiti IT/EN e Vademecum 6 Regole d'Oro",
+      "total_score": 99,
+      "scores": {
+        "real_data": 30,
+        "domain_accuracy": 24,
+        "anti_slop_ui": 20,
+        "field_utility": 15,
+        "hygiene": 10
+      },
+      "verdict": "Vincitore Assoluto (99/100): esperienza bilingue IT/EN impeccabile sul campo, filtro deterministico `status_alert = ''` che garantisce 0 sentieri chiusi consigliati (552 aperti vs 8 esclusi), abbinamento cala marina + sentiero, mappa Leaflet, copia appunti e stampa A4 delle 6 Regole d'Oro ancorate agli atti reali AMP/Parco."
+    },
+    {
+      "rank": 2,
+      "team_id": "05",
+      "team_name": "Squadra 05 · Osservatorio Conti & Contratti",
+      "app_title": "Laboratorio Forense Appalti, Codici CIG & Fornitori",
+      "total_score": 97,
+      "scores": {
+        "real_data": 30,
+        "domain_accuracy": 25,
+        "anti_slop_ui": 19,
+        "field_utility": 13,
+        "hygiene": 10
+      },
+      "verdict": "Menzione Impatto Civico & Trasparenza (97/100): inchiesta forense su 2.116 contratti con prova SQL di 0 CIG/CUP condivisi tra AMP e Parco, analisi soglia 140k D.Lgs. 36/2023 (54,4%), 6 tabelle `.civic-table` accessibili con drill-down fornitori (Halley 100 menzioni), export CSV e zero stili inline."
+    },
+    {
+      "rank": 3,
+      "team_id": "03",
+      "team_name": "Squadra 03 · Sentieri & Sicurezza CAI",
+      "app_title": "Rete Sentieri, Allerte Ordinanze & Ricalcolo Percorsi",
+      "total_score": 97,
+      "scores": {
+        "real_data": 29,
+        "domain_accuracy": 24,
+        "anti_slop_ui": 20,
+        "field_utility": 14,
+        "hygiene": 10
+      },
+      "verdict": "Menzione Usabilità Sul Campo (97/100): mappa 837 segmenti GPS (445,2 km), isolando le 2 ordinanze attive su 8 sentieri (Passo del Bacio e Niasca Ord. 44) con ricalcolo automatico di 2 alternative aperte ed export GeoJSON. Fix chirurgica Red Team applicata su `max_km=inf/nan`."
+    },
+    {
+      "rank": 4,
+      "team_id": "06",
+      "team_name": "Laboratorio Transetto Costa–Monte",
+      "app_title": "Transetto Ecologico Costa–Monte & Atlante Biodiversità",
+      "total_score": 96,
+      "scores": {
+        "real_data": 30,
+        "domain_accuracy": 25,
+        "anti_slop_ui": 19,
+        "field_utility": 13,
+        "hygiene": 9
+      },
+      "verdict": "Eccellenza scientifica e cartografica (96/100): ray-casting in tempo reale delle 9.411 osservazioni (65 celle) sulle Zone A/B/C D.M. 26/04/1999 (6.396 in Zona B), atlante 808 specie, 4 transetti Costa–Monte (+610 m / -55 m), dialogo modale e scheda didattica A4 stampabile. (-1 pt igiene per prefisso `team_name`)."
+    },
+    {
+      "rank": 5,
+      "team_id": "01",
+      "team_name": "Squadra 01 · Cartografia Nautica & REO",
+      "app_title": "Bussola Nautica & Geofencing D.M. 26/04/1999",
+      "total_score": 96,
+      "scores": {
+        "real_data": 30,
+        "domain_accuracy": 24,
+        "anti_slop_ui": 19,
+        "field_utility": 13,
+        "hygiene": 10
+      },
+      "verdict": "Solida bussola nautica point-in-polygon (96/100): verifica istantanea D.M. 26/04/1999 su Cala dell'Oro (Zona A interdetta), divieto sub 150 m Punta Cannette–Scogli Grossi, compatibilità campi boe 7,5 m / 24 m, calcolo rilevamento in miglia nautiche e tariffario OCR 2026 (`id=2925`)."
+    },
+    {
+      "rank": 6,
+      "team_id": "02",
+      "team_name": "Squadra 02 — Gavitelli & Subacquea REO",
+      "app_title": "Pianificatore Immersioni & Regole REO Subacquea",
+      "total_score": 95,
+      "scores": {
+        "real_data": 30,
+        "domain_accuracy": 24,
+        "anti_slop_ui": 19,
+        "field_utility": 12,
+        "hygiene": 10
+      },
+      "verdict": "Pianificatore subacqueo REO accurato (95/100): 65 siti e boe incrociati con i 4 profili subacquei (esclusione Cristo degli Abissi ai privati Art. 13 c. 4, interdizione 150 m Scogli Grossi e tutela Abbazia), point-check cliccabile su mappa Leaflet, 14 diving ufficiali e zero `innerHTML`."
+    },
+    {
+      "rank": 7,
+      "team_id": "04",
+      "team_name": "Squadra 04 — Giurisprudenza Paesaggistica & OCR",
+      "app_title": "Osservatorio Pratiche Paesaggistiche L.R. 12/1995 & Precedenti OCR",
+      "total_score": 94,
+      "scores": {
+        "real_data": 30,
+        "domain_accuracy": 24,
+        "anti_slop_ui": 20,
+        "field_utility": 10,
+        "hygiene": 10
+      },
+      "verdict": "Riferimento tecnico-giuridico L.R. 12/1995 (94/100): disambiguazione esatta degli 881 Nulla Osta L.R. 12/95 (su 1.139 atti autorizzativi) e 586 PDF OCR (4.070 pagine), ripartizione comunale verificata, checklist progettuale in 5 step e ispettore modale estratti OCR; assenza di export/mappa."
+    },
+    {
+      "rank": 8,
+      "team_id": "07",
+      "team_name": "Squadra 07 · Presidio Idrogeologico & Rurale",
+      "app_title": "Presidio Versanti, Muri a Secco & Fauna",
+      "total_score": 94,
+      "scores": {
+        "real_data": 30,
+        "domain_accuracy": 23,
+        "anti_slop_ui": 20,
+        "field_utility": 11,
+        "hygiene": 10
+      },
+      "verdict": "Presidio idrogeologico e faunistico ben ingegnerizzato (94/100): mappa dei 9 segmenti GPS interdetti (12,84 km) e incrocio FTS5 su 365 atti e 108 contratti nei 5 assi di rischio (frane, muri a secco, rii, cinghiali PSA, incendi AIB) con regex anti-falso-positivo su `Prom.rio`."
+    }
+  ]
+}

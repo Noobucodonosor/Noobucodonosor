@@ -1,0 +1,92 @@
+/*
+  Shared tasteskill 2.5.1 Hackathon Shell (`three-stones` + `Onest`)
+  Used by /hackathon.html and /hackathon/team-01.html .. team-08.html
+  Enforces D_box <= 2, @container responsive tables, tabular-nums, and zero AI-slop.
+*/
+:root {
+  --p-bg: #eeecea; --p-surface: #e4e1dd; --p-ink: #333231; --p-muted: #625f5b;
+  --p-accent: #5c6b54; --p-accent-ink: #ffffff; --p-action: #5c6b54; --p-action-ink: #ffffff;
+  --p-inv-bg: #1e1d1b; --p-inv-surface: #292725; --p-inv-ink: #f2f0ed; --p-inv-muted: #b0aca6;
+  --p-inv-accent: #a6b89c; --p-inv-accent-ink: #1e1d1b; --p-inv-action: #f2f0ed; --p-inv-action-ink: #1e1d1b;
+  --font-display: "Onest", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+}
+
+main > section.tool-hero {
+  height: auto;
+  min-height: 0;
+  padding: calc(var(--nav) + var(--s-7)) 0 var(--s-7);
+}
+main > section.tool-hero > .wrap {
+  height: auto;
+}
+
+.team-crumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.team-crumb a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--ink);
+}
+
+.verdict-banner {
+  padding: var(--s-5);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
+  display: grid;
+  gap: var(--s-2);
+}
+.verdict-banner[data-state="forbidden"] {
+  border-top-color: #b91c1c;
+  background: color-mix(in oklab, #dc2626 9%, var(--bg));
+}
+.verdict-banner[data-state="caution"] {
+  border-top-color: #b45309;
+  background: color-mix(in oklab, #d97706 10%, var(--bg));
+}
+.verdict-banner[data-state="allowed"] {
+  border-top-color: #15803d;
+  background: color-mix(in oklab, #16a34a 9%, var(--bg));
+}
+
+.tool-map {
+  width: 100%;
+  height: clamp(340px, 50svh, 500px);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  z-index: 1;
+}
+
+.bar-meter {
+  height: 8px;
+  background: color-mix(in oklab, var(--ink) 10%, transparent);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.bar-meter > span {
+  display: block;
+  height: 100%;
+  background: var(--action);
+  border-radius: 4px;
+}
+
+.team-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}

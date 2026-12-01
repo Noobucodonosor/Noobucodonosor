@@ -1,0 +1,33 @@
+{
+  "team_id": "02",
+  "team_name": "Squadra 02 — Gavitelli & Subacquea REO",
+  "app_title": "Pianificatore Immersioni & Regole REO Subacquea",
+  "target_users": "Centri Diving autorizzati, subacquei individuali (residenti e ospiti), apneisti e guide snorkeling",
+  "challenge_track": "Mare & Ecologia Subacquea — Sicurezza Costiera e Regolamento REO",
+  "tagline": "Console operativa sui 65 siti e gavitelli dell'AMP Portofino con verifica istantanea REO D.M. 01/07/2008, fascia vietata 150 m Punta Cannette – Scogli Grossi, specie entro 300 m e tariffe ufficiali.",
+  "url": "hackathon/team-02.html",
+  "api_endpoint": "api/team/02",
+  "verified_metrics": [
+    {
+      "label": "Siti sub, boe e rilievi georeferenziati",
+      "value": "65 punti (25 gavitelli + 5 boe confine + 35 rilievi)"
+    },
+    {
+      "label": "Celle di biodiversità incrociate",
+      "value": "65 celle (9.411 osservazioni su 808 specie)"
+    },
+    {
+      "label": "Operatori e tariffe ufficiali AMP",
+      "value": "14 Diving autorizzati · Listino 2026 (10–15 € giorn.)"
+    }
+  ],
+  "key_features": [
+    "Motore normativo REO D.M. 01/07/2008 (Artt. 12–15) per 4 profili subacquei, inclusa l'esclusione del Cristo degli Abissi per i privati (Art. 13 c. 4) e il divieto notturno individuale",
+    "Cartografia Leaflet dei 65 punti con poligono interattivo della fascia interdetta 0–150 m tra Punta Cannette e Scogli Grossi (BAN_SUB) e cerchi metrici da 50 m (raggio gavitello) e 300 m (biodiversità)",
+    "Scheda briefing immersione collegata in tempo reale a monografie fondali, specie osservate ASPIM, 14 Centri Diving accreditati e determine/tariffe sbloccate via OCR"
+  ],
+  "official_sources": [
+    "D.M. 26/04/1999 (Perimetrazione Zone A, B, C) e REO D.M. 01/07/2008 (G.U. n. 181 del 04/08/2008)",
+    "Consorzio di Gestione AMP Portofino — Disciplinare Integrativo 2026–2027, Delibera Tariffe n. 43, Elenco Diving Autorizzati e Atlante Specie ASPIM"
+  ]
+}
