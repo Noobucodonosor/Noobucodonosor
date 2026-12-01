@@ -1,9 +1,9 @@
 # Noobucodonosor — Officina Digitale, AI Agentica & Sistemi IoT
 
 Progetto e sviluppo **prodotti web reali**, **flussi di AI agentica a costo controllato** e **sistemi IoT** (Genova & Rapallo).
-Tutti gli 8 prodotti qui sotto sono esplorabili subito online; i 4 playground AI girano sulla [plancia interattiva statica](https://noobucodonosor.github.io/Noobucodonosor/) con gateway Node.js 22 on-demand.
+Tutti i 9 prodotti qui sotto sono esplorabili subito online (con repository sorgenti privati e vetrine pubbliche); i 4 playground AI girano sulla [plancia interattiva statica](https://noobucodonosor.github.io/Noobucodonosor/) con gateway Node.js 22 on-demand.
 
-## 8 Prodotti Reali
+## 9 Prodotti Reali
 
 <!-- SHOWCASE:START -->
 | Progetto | Problema risolto | Stack | Live / Playground |
