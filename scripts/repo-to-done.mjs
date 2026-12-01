@@ -619,7 +619,9 @@ export function runWorkspaceDoDAudit(workspaceRoot, repos = ACTIVE_DOD_REPOS, op
 }
 
 async function main() {
-  const { command, flags } = parseCliArgs(process.argv.slice(2));
+  const rawArgs = process.argv.slice(2);
+  const normalizedArgs = rawArgs[0]?.startsWith('--') ? ['audit', ...rawArgs] : rawArgs;
+  const { command, flags } = parseCliArgs(normalizedArgs);
   const workspaceRoot = flags.workspace
     ? path.resolve(flags.workspace)
     : fs.existsSync(path.join(process.cwd(), 'Noobucodonosor'))
