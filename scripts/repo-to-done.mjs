@@ -262,7 +262,7 @@ export function inspectGitAndGitHub(repoDir, owner, repoName, { skipGitHub = fal
       openPrs = JSON.parse(
         execFileSync(
           'gh',
-          ['pr', 'list', '-R', `${owner}/${repoName}`, '--state', 'open', '--limit', '20', '--json', 'number,title,isDraft,headRefName,url,statusCheckRollup'],
+          ['pr', 'list', '-R', `${owner}/${repoName}`, '--state', 'open', '--limit', '20', '--json', 'number,title,body,isDraft,headRefName,url,statusCheckRollup'],
           { encoding: 'utf8', timeout: 15000, stdio: ['ignore', 'pipe', 'pipe'] }
         )
       );
@@ -405,16 +405,22 @@ export function classifyRepoState(audit) {
 
   // Cross-check Open GitHub Issues
   const coveredTaskCodes = new Set();
+  const prClosedIssues = new Set();
   for (const pr of git.openPrs || []) {
-    const tc = extractTaskCode(pr.title) || extractTaskCode(pr.headRefName);
-    if (tc) coveredTaskCodes.add(tc);
+    const combined = `${pr.title || ''}\n${pr.headRefName || ''}\n${pr.body || ''}`;
+    for (const m of combined.matchAll(/\b(TASK-[A-Z0-9-]+)\b/g)) {
+      coveredTaskCodes.add(m[1]);
+    }
+    for (const num of extractClosedIssueNumbers([combined])) {
+      prClosedIssues.add(num);
+    }
   }
 
   for (const issue of git.openIssues || []) {
     const tc = extractTaskCode(issue.title);
-    if (branchClosedIssues.has(issue.number)) {
+    if (branchClosedIssues.has(issue.number) || prClosedIssues.has(issue.number)) {
       if (tc) coveredTaskCodes.add(tc);
-      continue; // Will be linked by PUBLISH_LOCAL_BRANCH_PR
+      continue; // Already covered by local branch or open PR
     }
     if (tc && coveredTaskCodes.has(tc)) {
       continue; // Already has an open PR

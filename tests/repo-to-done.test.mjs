@@ -105,6 +105,39 @@ test('classifyRepoState quarantines dirty worktrees and detects zombie issues & 
   assert.equal(branchAndZombie.status, 'ACTIONABLE');
   assert.ok(branchAndZombie.actions.some((a) => a.kind === 'PUBLISH_LOCAL_BRANCH_PR'));
   assert.ok(branchAndZombie.actions.some((a) => a.kind === 'ZOMBIE_OPEN_ISSUE' && a.issueNumber === 20));
+
+  const coveredByPrBody = classifyRepoState({
+    repo: 'mediometeo',
+    structureFindings: [],
+    triad: {
+      preRelease: { ok: true },
+      poteriScrub: { ok: true, leaks: [] },
+      secaiAudit: { ok: true, highCount: 0 },
+      testSuite: { ok: true, skipped: false }
+    },
+    git: {
+      branch: 'main',
+      defaultBranch: 'main',
+      dirtyFiles: [],
+      aheadCommits: [],
+      openIssues: [{ number: 35, title: '[TASK-HPC-01] Mesoscale grid', labels: [], url: 'https://example.com/35' }],
+      openPrs: [
+        {
+          number: 44,
+          title: 'feat(ADR-0015): Split-Compute HPC',
+          body: 'Implements HPC suite (closes #35)',
+          isDraft: true,
+          headRefName: 'feat/adr-0015-hpc',
+          url: 'https://example.com/pull/44',
+          statusCheckRollup: [{ conclusion: 'SUCCESS' }]
+        }
+      ]
+    },
+    adr: { openTasks: [], doneTaskCodes: [] }
+  });
+  assert.equal(coveredByPrBody.status, 'AWAITING_MERGE');
+  assert.equal(coveredByPrBody.actions.length, 1);
+  assert.equal(coveredByPrBody.actions[0].kind, 'PR_AWAITING_HUMAN_MERGE');
 });
 
 test('formatDoDMarkdown produces a readable dashboard table', () => {
