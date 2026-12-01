@@ -18,6 +18,7 @@ export const ECOSYSTEM_REPOS = [
 ];
 
 export const PRIVATE_REPOS = [
+  'instagen',
   'entanglement-system',
   'cibo',
   'PACK',
@@ -26,6 +27,8 @@ export const PRIVATE_REPOS = [
   'kn5-agentic-downloader',
   'claude-24h-project'
 ];
+
+export const ACTIVE_DOD_REPOS = [...ECOSYSTEM_REPOS, 'instagen'];
 
 export function resolveReposForScope(scope, projNum) {
   if (scope === 'private' || Number(projNum) === 2) return PRIVATE_REPOS;
