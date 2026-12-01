@@ -16,6 +16,7 @@ Usage via Antigravity `run_workflow`:
 
 import json
 import os
+import subprocess
 
 DEFAULT_WS = WORKSPACES[0] if "WORKSPACES" in dir() and WORKSPACES else os.getcwd()
 WORKSPACE_ROOT = args.get("workspace", DEFAULT_WS) if "args" in dir() and args else DEFAULT_WS
@@ -29,23 +30,16 @@ SCRIPT_CANDIDATES = [
 
 phase("1. Deterministic 7-Gate DoD Audit & Hardware Guard")
 
-cmd_parts = [
-    f'SCRIPT=""; for c in {" ".join(SCRIPT_CANDIDATES)}; do if [ -f "$c" ]; then SCRIPT="$c"; break; fi; done;',
-    f'node "$SCRIPT" json --workspace "{WORKSPACE_ROOT}"'
-    + (f' --repos "{REPOS_ARG}"' if REPOS_ARG else "")
-]
-audit_raw = await call_tool(
-    "run_command",
-    CommandLine=" ".join(cmd_parts),
-    WaitMsBeforeAsync=10000,
-    toolSummary="Run 7-gate DoD audit across repositories",
-)
+script_path = next((c for c in SCRIPT_CANDIDATES if os.path.isfile(c)), None)
+if not script_path:
+    raise RuntimeError(f"repo-to-done.mjs not found in {SCRIPT_CANDIDATES}")
 
-# Extract JSON payload from run_command output
-json_start = audit_raw.find("{")
-if json_start == -1:
-    raise RuntimeError(f"Failed to parse JSON from repo-to-done.mjs:\n{audit_raw}")
-report = json.loads(audit_raw[json_start:])
+cmd = ["node", script_path, "json", "--workspace", WORKSPACE_ROOT]
+if REPOS_ARG:
+    cmd.extend(["--repos", REPOS_ARG])
+
+proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
+report = json.loads(proc.stdout)
 
 mac_guard = report.get("macGuard", {})
 concurrency = int(mac_guard.get("agentConcurrency", 1))
