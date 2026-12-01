@@ -5,6 +5,8 @@ import {
   renderCard,
   renderShowcase,
   renderBentoShowcase,
+  renderCompactProductTable,
+  renderPulse,
   parseProfileArgs,
   replaceBlock,
 } from '../.github/scripts/update-profile.mjs';
@@ -201,4 +203,56 @@ test('SVG HUD generator produces pure native SVG without foreignObject and respe
     isStatic: true,
   });
   assert.ok(cardSvg.includes('ONLINE 95ms'));
+});
+
+test('renderCompactProductTable keeps previews and never links private GitHub repos', () => {
+  const table = renderCompactProductTable(
+    [
+      {
+        repo: 'kn5',
+        slug: 'kn5',
+        title: 'kn5 — Knowledge Ingestor',
+        summary: 'Summary kn5',
+        stack: 'Python',
+        liveUrl: 'https://noobucodonosor.github.io/Noobucodonosor/?app=kn5',
+        liveLabel: 'Prova Live',
+        secondaryUrl: 'https://noobucodonosor.github.io/Noobucodonosor/showcase/kn5/',
+        secondaryLabel: 'Scheda Live',
+        infoUrl: 'https://github.com/Noobucodonosor/kn5',
+      },
+      {
+        repo: 'mediometeo',
+        slug: 'mediometeo',
+        title: 'MedioMeteo Genova',
+        summary: 'Summary meteo',
+        stack: 'Python',
+        liveUrl: 'https://mediometeo.example',
+        liveLabel: 'Apri Live',
+        infoUrl: 'https://github.com/Noobucodonosor/mediometeo',
+      },
+    ],
+    { previewFor: (p) => (p.slug === 'kn5' ? './assets/previews/kn5.jpg' : null) },
+  );
+
+  assert.ok(table.startsWith('| Anteprima | Progetto & Problema Risolto | Stack | Live / Playground |'));
+  assert.ok(table.includes('<img src="./assets/previews/kn5.jpg" width="220"'));
+  assert.ok(table.includes('[**kn5 — Knowledge Ingestor**](https://noobucodonosor.github.io/Noobucodonosor/showcase/kn5/)'));
+  assert.ok(table.includes('[**MedioMeteo Genova**](https://mediometeo.example)'));
+  assert.ok(!table.includes('github.com/Noobucodonosor/'), 'No links to private source repos');
+});
+
+test('private repos (API 404) are shown as private, not as stale N/D', async () => {
+  const notFound = async (url, opts) =>
+    opts?.method === 'HEAD' ? { ok: false, status: 404 } : { ok: false, status: 404, statusText: 'Not Found' };
+  const state = await fetchProjectState(
+    { repo: 'amp', slug: 'amp', title: 'AMP', category: 'Territorio', liveUrl: 'https://x.example', summary: 'S' },
+    { fetchImpl: notFound },
+  );
+  assert.equal(state.privateSource, true);
+  assert.equal(state.freshness, '🔒 Sorgente privata');
+
+  const pulse = renderPulse([state]);
+  assert.ok(pulse.includes('attività dei sorgenti non pubblica'));
+  assert.ok(pulse.includes('**1** con sorgente privata'));
+  assert.ok(!pulse.includes('N/D'));
 });

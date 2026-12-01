@@ -53,10 +53,10 @@ tokens:
 - Nessuna card annidata dentro un'altra card (`D_box <= 2`) e nessuna card arrotondata (`r >= 6px`) con bordo sinistro colorato spesso (`>= 3px`).
 - Nessun `overflow-x: hidden` o `overflow-x: clip` su `<html>` o `<body>` usato per mascherare overflow orizzontali reali.
 - Nessuna azione secondaria con lo stesso peso cromatico della CTA primaria (`--accent` usato `<= 2` volte above-the-fold; le azioni delle card usano `--slate`).
-- Nessuna barra filtri o pillola di stato decorativa su una griglia di soli 8 prodotti, nessun puntino animato ad alta frequenza e nessun gergo interno di infrastruttura nella vista primaria a riposo.
+- Nessuna barra filtri o pillola di stato decorativa su una griglia di soli 9 prodotti, nessun puntino animato ad alta frequenza e nessun gergo interno di infrastruttura nella vista primaria a riposo.
 
 ## 1. Gerarchia Assoluta di Priorità
-1. **Completezza Funzionale, Accessibilità e Sicurezza:** tutti gli 8 prodotti e i 4 playground AI restano raggiungibili in `<= 1` clic dalla vetrina, con sanitizzazione DOM rigorosa e disclosure EU AI Act Art. 50.
+1. **Completezza Funzionale, Accessibilità e Sicurezza:** tutti i 9 prodotti e i 4 playground AI restano raggiungibili in `<= 1` clic dalla vetrina, con sanitizzazione DOM rigorosa e disclosure EU AI Act Art. 50.
 2. **Integrità Dati e Onestà Semantica:** conteggi calcolati dal dataset reale (`8` app totali: `4` provabili in pagina, `4` online), esempi prescaricati istantanei senza finte attese di rete.
 3. **Sottrazione e Salienza:** hero essenziale, griglia card immediata above-the-fold (prima i 4 progetti provabili subito, poi le 4 app online), dettagli tecnici e opzioni sviluppatori differiti dietro `<details>`.
 4. **Identità Editoriale Calda:** carta avorio (`#f6f4ef`), superfici bianche (`#ffffff`), inchiostro ad alto contrasto (`#15181e`), ardesia ligure (`#1c364d`) per navigazione e azioni di card, terracotta (`#c44922` / `#9e3818`) riservato alle CTA primarie di invio/esecuzione.

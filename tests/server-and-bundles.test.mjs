@@ -37,7 +37,16 @@ test('HTTP server serves portal, dataset, health without secret leaks, AI proxy 
   const dataRes = await fetch(`${base}/data/preloaded-services.json`);
   assert.equal(dataRes.status, 200);
   const dataset = await dataRes.json();
-  assert.equal(dataset.projects.length, 8);
+  assert.equal(dataset.projects.length, 9);
+  // Plancia web e README devono mostrare gli stessi prodotti (showcase.config.json → profileHud.projects)
+  const config = JSON.parse(fs.readFileSync(new URL('../showcase.config.json', import.meta.url), 'utf8'));
+  assert.deepEqual(
+    dataset.projects.map((p) => p.id).sort(),
+    config.profileHud.projects.map((p) => p.slug).sort(),
+  );
+  for (const p of dataset.projects.filter((x) => x.sourcePrivate)) {
+    assert.ok(!String(p.previewUrl).includes(`/Noobucodonosor/${p.repo}/`), `${p.id}: preview from private repo`);
+  }
   assert.ok(dataset.playgrounds.leslie.items.length >= 3);
   assert.ok(dataset.playgrounds.kn5.items.length >= 3);
   assert.ok(dataset.playgrounds.resuscipack.items.length >= 4);
