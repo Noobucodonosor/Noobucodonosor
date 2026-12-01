@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-01T09:30:00+01:00",
+  "tickets": {
+    "TL-4821": {
+      "zone": "Genova Albaro",
+      "workType": "Sostituzione caldaia condensazione + intubamento",
+      "stage": "Ricambio e generatore in sede",
+      "nextStep": "Installazione confermata giovedì ore 08:30 (tempo stimato 5 ore)",
+      "dicoReady": false
+    },
+    "TL-5104": {
+      "zone": "Rapallo Centro",
+      "workType": "Installazione Dual-Split anti-salsedine",
+      "stage": "Collaudo completato · Pratica ENEA in trasmissione",
+      "nextStep": "Invio ricevuta telematica ENEA e DiCo via email entro venerdì",
+      "dicoReady": true
+    },
+    "TL-5290": {
+      "zone": "Arenzano",
+      "workType": "Riparazione scheda circolatore pompa di calore",
+      "stage": "In attesa corriere ricambio originale",
+      "nextStep": "Consegna prevista domani mattina; ti avvisiamo su WhatsApp appena arriva",
+      "dicoReady": false
+    }
+  }
+}

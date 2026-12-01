@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "schedule": {
+    "1": [["08:00", "12:30"], ["14:30", "18:30"]],
+    "2": [["08:00", "12:30"], ["14:30", "18:30"]],
+    "3": [["08:00", "12:30"], ["14:30", "18:30"]],
+    "4": [["08:00", "12:30"], ["14:30", "18:30"]],
+    "5": [["08:00", "12:30"], ["14:30", "18:30"]],
+    "6": [["08:30", "12:30"]],
+    "0": []
+  },
+  "departments": [
+    { "id": "ALL", "label": "Tutti i reparti" },
+    { "id": "pdc", "label": "Pompe di Calore" },
+    { "id": "caldaie", "label": "Caldaie Condensazione" },
+    { "id": "clima", "label": "Climatizzatori" },
+    { "id": "manutenzione", "label": "Manutenzione & Bollino" },
+    { "id": "selezioni", "label": "Selezioni Ex-Expo (Score v.i.n.o.)" }
+  ],
+  "items": [
+    {
+      "id": "pdc-r290-monoblocco",
+      "dept": "pdc",
+      "title": "Pompa di Calore Idronica R290 Alta Temperatura (8–12 kW)",
+      "availability": "Sopralluogo in 48h",
+      "priceBand": "Da € 5.400 installata",
+      "summary": "Adatta anche a impianti con radiatori esistenti fino a 70 °C; include lavaggio circuito, defangatore magnetico, DiCo DM 37/2008 e pratica ENEA.",
+      "tags": ["pompa di calore", "r290", "radiatori", "enea", " villetta"]
+    },
+    {
+      "id": "ibrido-compatto",
+      "dept": "pdc",
+      "title": "Sistema Ibrido Factory-Made da Incasso / Balcone Ligure",
+      "availability": "Disponibile a magazzino",
+      "priceBand": "Da € 4.600 installato",
+      "summary": "Unità compatta progettata per spazi ridotti tipici dei balconi genovesi: centralina climatica integrata che sceglie tra elettrico e gas.",
+      "tags": ["ibrido", "balcone", "condominio", "enea", "risparmio"]
+    },
+    {
+      "id": "caldaia-condensazione-24",
+      "dept": "caldaie",
+      "title": "Caldaia Murale a Condensazione 24–28 kW Classe A+ (con Comando Evoluto)",
+      "availability": "Pronta consegna",
+      "priceBand": "Da € 2.150 chiavi in mano",
+      "summary": "Scambiatore primario in acciaio inox, intubamento fumi certificato UNI 7129, neutralizzatore condensa, termostato modulante e registrazione CAITEL.",
+      "tags": ["caldaia", "condensazione", "acqua calda", "condominio", "uni 7129"]
+    },
+    {
+      "id": "clima-dual-split-costiero",
+      "dept": "clima",
+      "title": "Dual-Split Inverter A+++ Trattamento Anti-Salsedine (9.000 + 12.000 BTU)",
+      "availability": "Installazione in 5 gg",
+      "priceBand": "Da € 2.350 installato",
+      "summary": "Batteria esterna protetta per zone marine (Genova Quinto, Nervi, Rapallo), silenziosità 19 dB(A) e funzione deumidificazione estiva.",
+      "tags": ["climatizzatore", "aria condizionata", "dual split", "salsedine", "estate"]
+    },
+    {
+      "id": "bollino-manutenzione-annuale",
+      "dept": "manutenzione",
+      "title": "Manutenzione Ordinaria + Analisi Combustione e Bollino Regionale",
+      "availability": "Appuntamenti settimanali",
+      "priceBand": "€ 95 ordinaria · € 125 con bollino",
+      "summary": "Pulizia corpo caldaia, verifica tiraggio e sicurezza gas, analisi fumi ex D.P.R. 74/2013 e rilascio rapporto telematico su Libretto d'Impianto.",
+      "tags": ["manutenzione", "bollino", "controllo fumi", "libretto", "dpr 74"]
+    },
+    {
+      "id": "vino-nos-caldaia-expo",
+      "dept": "selezioni",
+      "title": "Selezione Fine Serie — Caldaia Condensazione 28 kW Nuova Imballata (NOS)",
+      "availability": "2 unità in sede",
+      "priceBand": "€ 1.690 installata (listino € 2.350)",
+      "vinoScore": "9.2 / 10 Indice Qualità/Prezzo",
+      "summary": "Esemplare New Old Stock mai acceso, garanzia ufficiale integrale 24 mesi attivata al collaudo; valutato col motore deterministico v.i.n.o. (ricambi 10/10, resa 9/10, sconto 28%).",
+      "tags": ["occasione", "ex expo", "nos", "caldaia", "sconto", "garanzia"]
+    },
+    {
+      "id": "vino-expo-monosplit",
+      "dept": "selezioni",
+      "title": "Ex-Showroom — Monosplit 12.000 BTU A+++ Serie Silenziosa",
+      "availability": "1 unità in sede",
+      "priceBand": "€ 990 installato (listino € 1.380)",
+      "vinoScore": "8.9 / 10 Indice Qualità/Prezzo",
+      "summary": "Unità espositiva non collegata al circuito frigorifero, completa di staffe inox e garanzia 24 mesi dal collaudo.",
+      "tags": ["occasione", "monosplit", "clima", "showroom"]
+    }
+  ]
+}

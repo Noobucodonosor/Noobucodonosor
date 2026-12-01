@@ -58,6 +58,6 @@ La produzione dei siti clienti è organizzata in tre livelli commerciali e tecni
 
 - [x] **TASK-FACTORY-01**: Consolidamento branch `Noobucodonosor` (`PR #22` + `fix/multi-skill-audit`) e allineamento vetrina ai pacchetti Siti a Tier + WhatsApp (`VISION.md`, `showcase.config.json`, `web/`).
 - [x] **TASK-FACTORY-02**: Script MVP `scripts/eleanor-xray-pack.mjs` (governato da `poteri` + anti-SSRF) per generare la **Scheda Raggi-X Prospect** + bozza `data/site.json` zero-invenzioni dai dati `xray_site.mjs` / `genova-settimana`, con test automatici (`tests/eleanor-xray-pack.test.mjs`).
-- [ ] **TASK-FACTORY-03**: Primo Sito Pilota Tier 3 completo al 100% esposto in vetrina per il ciclo commerciale di Eleanor.
-- [ ] **TASK-FACTORY-04**: Estrattore build-time `PACK` → `data/diagnostic-tree.json` + `data/verified-kb.json` per l'Orientatore Tecnico Citato client-side.
-- [ ] **TASK-FACTORY-05**: Worker `whatsapp-hub` (`X-Hub-Signature-256`, `BSUID`, media `< 5 min` EXIF-strip, debouncer e `WhatsApp-to-PR` su `allowed_paths`).
+- [x] **TASK-FACTORY-03**: Primo Sito Pilota Tier 3 completo al 100% (`web/pilot/`) esposto in vetrina per il ciclo commerciale di Eleanor, con kit QR CMYK `ISO/IEC 18004:2024 Model 2` e console `area-personale.html`.
+- [x] **TASK-FACTORY-04**: Estrattore build-time `PACK` (`scripts/pack-static-compiler.mjs`) → `data/diagnostic-tree.json` + `data/verified-kb.json` per l'Orientatore Tecnico Citato client-side.
+- [x] **TASK-FACTORY-05**: Core `whatsapp-hub` (`scripts/whatsapp-hub-core.mjs`: `X-Hub-Signature-256`, `BSUID`, magic-bytes media check, debouncer e guardia `WhatsApp-to-PR` su `allowed_paths` + EU AI Act Art. 50).

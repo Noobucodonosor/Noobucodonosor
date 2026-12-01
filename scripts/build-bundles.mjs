@@ -49,6 +49,7 @@ export function buildPortableBundle() {
       '<span><strong>Noobucodonosor</strong> · Genova &amp; Rapallo</span>',
       '<span><strong>Noobucodonosor</strong> · Edizione locale portabile</span>',
     )
+    .replace('href="./pilot/"', 'href="https://noobucodonosor.github.io/Noobucodonosor/pilot/" target="_blank" rel="noopener"')
     .replace(/<section id="locale"[\s\S]*?<\/section>/, '');
 
   fs.mkdirSync(BUNDLES_DIR, { recursive: true });

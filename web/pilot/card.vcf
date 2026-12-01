@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:TermoClima Levante — Demo Sito Tier 3 (Noobucodonosor)
+ORG:TermoClima Levante (Modello Dimostrativo)
+TITLE:Impianti Termoidraulici, Pompe di Calore e Climatizzazione
+ADR;TYPE=WORK:;;Area Operativa Genova e Tigullio;Genova;GE;;Italia
+EMAIL;TYPE=INTERNET:preventivi@termoclima-levante.example
+URL:https://noobucodonosor.github.io/Noobucodonosor/pilot/
+NOTE:Modello dimostrativo Sito Aziendale Tier 3 realizzato con pipeline Noobucodonosor (Zero Cookie Wall, Orientatore PACK, Catalogo istantaneo, WhatsApp-to-PR).
+END:VCARD

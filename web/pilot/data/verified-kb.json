@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "1.0.0",
+  "sector": "termoidraulica-impianti",
+  "sources": [
+    {
+      "id": "DPR-74-2013",
+      "title": "D.P.R. 16 aprile 2013, n. 74 — Esercizio, conduzione, controllo e manutenzione impianti termici",
+      "reference": "Art. 7, Art. 8 e Allegato A (Cadenza controlli di efficienza energetica)",
+      "summary": "Stabilisce l'obbligo del Libretto di Impianto per la climatizzazione (invernale ed estiva) e i controlli periodici di efficienza energetica (Bollino) su generatori a fiamma > 10 kW e pompe di calore > 12 kW, eseguiti esclusivamente da ditte abilitate DM 37/2008."
+    },
+    {
+      "id": "DM-37-2008",
+      "title": "D.M. 22 gennaio 2008, n. 37 — Sicurezza degli impianti negli edifici",
+      "reference": "Art. 5 e Art. 7 (Dichiarazione di Conformità DiCo — Lettere C, D, E)",
+      "summary": "Al termine di ogni nuova installazione o sostituzione di caldaia, pompa di calore o impianto gas/idrico, l'impresa abilitata rilascia obbligatoriamente la Dichiarazione di Conformità comprensiva degli allegati tecnici e relazione materiali."
+    },
+    {
+      "id": "ENEA-DETRAZIONI-2026",
+      "title": "Quadro Detrazioni Fiscali Riqualificazione Energetica & Bonus Casa (Comunicazione ENEA)",
+      "reference": "Legge di Bilancio vigente — Abitazione principale vs seconde case (invio pratica entro 90 giorni)",
+      "summary": "Gli interventi certificati di sostituzione con pompe di calore ad alta efficienza, sistemi ibridi factory-made o climatizzatori reversibili rientrano nelle detrazioni fiscali edilizie/energetiche vigenti, subordinatamente a bonifico parlante e trasmissione telematica ENEA entro 90 giorni dal collaudo."
+    },
+    {
+      "id": "UNI-7129-SCARICHI",
+      "title": "Norma UNI 7129 & D.Lgs. 102/2014 — Scarico fumi e intubamento generatori a condensazione",
+      "reference": "Scarico a tetto obbligatorio e deroghe tecniche asseverate + neutralizzatore condensa acida",
+      "summary": "La sostituzione con caldaia a condensazione richiede verifica preliminare della canna fumaria (intubamento resistente alle condense acide) e smaltimento conforme dello scarico condensa."
+    }
+  ],
+  "invertedIndex": {
+    "102": [
+      "UNI-7129-SCARICHI"
+    ],
+    "2008": [
+      "DPR-74-2013",
+      "DM-37-2008"
+    ],
+    "2013": [
+      "DPR-74-2013"
+    ],
+    "2014": [
+      "UNI-7129-SCARICHI"
+    ],
+    "7129": [
+      "UNI-7129-SCARICHI"
+    ],
+    "aprile": [
+      "DPR-74-2013"
+    ],
+    "esercizio": [
+      "DPR-74-2013"
+    ],
+    "conduzione": [
+      "DPR-74-2013"
+    ],
+    "controllo": [
+      "DPR-74-2013"
+    ],
+    "manutenzione": [
+      "DPR-74-2013"
+    ],
+    "impianti": [
+      "DPR-74-2013",
+      "DM-37-2008"
+    ],
+    "termici": [
+      "DPR-74-2013"
+    ],
+    "art": [
+      "DPR-74-2013",
+      "DM-37-2008"
+    ],
+    "allegato": [
+      "DPR-74-2013"
+    ],
+    "cadenza": [
+      "DPR-74-2013"
+    ],
+    "controlli": [
+      "DPR-74-2013"
+    ],
+    "efficienza": [
+      "DPR-74-2013",
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "energetica": [
+      "DPR-74-2013",
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "stabilisce": [
+      "DPR-74-2013"
+    ],
+    "obbligo": [
+      "DPR-74-2013"
+    ],
+    "del": [
+      "DPR-74-2013"
+    ],
+    "libretto": [
+      "DPR-74-2013"
+    ],
+    "impianto": [
+      "DPR-74-2013",
+      "DM-37-2008"
+    ],
+    "per": [
+      "DPR-74-2013"
+    ],
+    "climatizzazione": [
+      "DPR-74-2013"
+    ],
+    "invernale": [
+      "DPR-74-2013"
+    ],
+    "estiva": [
+      "DPR-74-2013"
+    ],
+    "periodici": [
+      "DPR-74-2013"
+    ],
+    "bollino": [
+      "DPR-74-2013"
+    ],
+    "generatori": [
+      "DPR-74-2013",
+      "UNI-7129-SCARICHI"
+    ],
+    "fiamma": [
+      "DPR-74-2013"
+    ],
+    "pompe": [
+      "DPR-74-2013",
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "calore": [
+      "DPR-74-2013",
+      "DM-37-2008",
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "eseguiti": [
+      "DPR-74-2013"
+    ],
+    "esclusivamente": [
+      "DPR-74-2013"
+    ],
+    "ditte": [
+      "DPR-74-2013"
+    ],
+    "abilitate": [
+      "DPR-74-2013"
+    ],
+    "gennaio": [
+      "DM-37-2008"
+    ],
+    "sicurezza": [
+      "DM-37-2008"
+    ],
+    "degli": [
+      "DM-37-2008"
+    ],
+    "negli": [
+      "DM-37-2008"
+    ],
+    "edifici": [
+      "DM-37-2008"
+    ],
+    "dichiarazione": [
+      "DM-37-2008"
+    ],
+    "conformita": [
+      "DM-37-2008"
+    ],
+    "dico": [
+      "DM-37-2008"
+    ],
+    "lettere": [
+      "DM-37-2008"
+    ],
+    "termine": [
+      "DM-37-2008"
+    ],
+    "ogni": [
+      "DM-37-2008"
+    ],
+    "nuova": [
+      "DM-37-2008"
+    ],
+    "installazione": [
+      "DM-37-2008"
+    ],
+    "sostituzione": [
+      "DM-37-2008",
+      "ENEA-DETRAZIONI-2026",
+      "UNI-7129-SCARICHI"
+    ],
+    "caldaia": [
+      "DM-37-2008",
+      "UNI-7129-SCARICHI"
+    ],
+    "pompa": [
+      "DM-37-2008"
+    ],
+    "gas": [
+      "DM-37-2008"
+    ],
+    "idrico": [
+      "DM-37-2008"
+    ],
+    "impresa": [
+      "DM-37-2008"
+    ],
+    "abilitata": [
+      "DM-37-2008"
+    ],
+    "rilascia": [
+      "DM-37-2008"
+    ],
+    "obbligatoriamente": [
+      "DM-37-2008"
+    ],
+    "comprensiva": [
+      "DM-37-2008"
+    ],
+    "allegati": [
+      "DM-37-2008"
+    ],
+    "tecnici": [
+      "DM-37-2008"
+    ],
+    "relazione": [
+      "DM-37-2008"
+    ],
+    "materiali": [
+      "DM-37-2008"
+    ],
+    "quadro": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "detrazioni": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "fiscali": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "riqualificazione": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "bonus": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "casa": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "comunicazione": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "enea": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "legge": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "bilancio": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "vigente": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "abitazione": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "principale": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "seconde": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "case": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "invio": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "pratica": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "entro": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "giorni": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "gli": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "interventi": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "certificati": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "con": [
+      "ENEA-DETRAZIONI-2026",
+      "UNI-7129-SCARICHI"
+    ],
+    "alta": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "sistemi": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "ibridi": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "factory": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "made": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "climatizzatori": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "reversibili": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "rientrano": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "nelle": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "edilizie": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "energetiche": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "vigenti": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "subordinatamente": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "bonifico": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "parlante": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "trasmissione": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "telematica": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "dal": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "collaudo": [
+      "ENEA-DETRAZIONI-2026"
+    ],
+    "norma": [
+      "UNI-7129-SCARICHI"
+    ],
+    "uni": [
+      "UNI-7129-SCARICHI"
+    ],
+    "lgs": [
+      "UNI-7129-SCARICHI"
+    ],
+    "scarico": [
+      "UNI-7129-SCARICHI"
+    ],
+    "fumi": [
+      "UNI-7129-SCARICHI"
+    ],
+    "intubamento": [
+      "UNI-7129-SCARICHI"
+    ],
+    "condensazione": [
+      "UNI-7129-SCARICHI"
+    ],
+    "tetto": [
+      "UNI-7129-SCARICHI"
+    ],
+    "obbligatorio": [
+      "UNI-7129-SCARICHI"
+    ],
+    "deroghe": [
+      "UNI-7129-SCARICHI"
+    ],
+    "tecniche": [
+      "UNI-7129-SCARICHI"
+    ],
+    "asseverate": [
+      "UNI-7129-SCARICHI"
+    ],
+    "neutralizzatore": [
+      "UNI-7129-SCARICHI"
+    ],
+    "condensa": [
+      "UNI-7129-SCARICHI"
+    ],
+    "acida": [
+      "UNI-7129-SCARICHI"
+    ],
+    "richiede": [
+      "UNI-7129-SCARICHI"
+    ],
+    "verifica": [
+      "UNI-7129-SCARICHI"
+    ],
+    "preliminare": [
+      "UNI-7129-SCARICHI"
+    ],
+    "della": [
+      "UNI-7129-SCARICHI"
+    ],
+    "canna": [
+      "UNI-7129-SCARICHI"
+    ],
+    "fumaria": [
+      "UNI-7129-SCARICHI"
+    ],
+    "resistente": [
+      "UNI-7129-SCARICHI"
+    ],
+    "alle": [
+      "UNI-7129-SCARICHI"
+    ],
+    "condense": [
+      "UNI-7129-SCARICHI"
+    ],
+    "acide": [
+      "UNI-7129-SCARICHI"
+    ],
+    "smaltimento": [
+      "UNI-7129-SCARICHI"
+    ],
+    "conforme": [
+      "UNI-7129-SCARICHI"
+    ],
+    "dello": [
+      "UNI-7129-SCARICHI"
+    ]
+  }
+}

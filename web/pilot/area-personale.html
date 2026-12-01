@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Console Titolare &amp; Simulatore WhatsApp-to-PR — TermoClima Levante</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="demo-ribbon">
+      <div class="wrap demo-ribbon-inner">
+        <span><strong>Area Operativa Titolare (`noindex`)</strong> — Dimostrazione live del flusso `WhatsApp-to-PR` per Eleanor.</span>
+        <a href="./index.html">← Torna al sito pubblico del cliente</a>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <section class="band">
+        <div class="section-head">
+          <h1>Aggiorna il Tuo Sito Scrivendo su WhatsApp</h1>
+          <p>
+            Il titolare scrive dal proprio smartphone all'unico Numero Hub (autenticato via <code>BSUID</code>): il sistema accetta modifiche <strong>solo</strong> sui file dati consentiti (<code>data/site.json</code>, <code>data/catalog.json</code>, <code>assets/img/*</code>) e blocca qualsiasi tentativo di toccare codice HTML/JS o provenienza non autorizzata.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <form id="wa-sim-form" class="panel" aria-label="Simulatore messaggio WhatsApp titolare">
+            <div class="field">
+              <label for="sim-role">Mittente rilevato dal Webhook (`BSUID`)</label>
+              <select id="sim-role" class="select" name="role">
+                <option value="OWNER">Titolare verificato (IT.bsuid_owner_99 · Pairing ADMIN attivo)</option>
+                <option value="VISITOR">Visitatore esterno non autorizzato (Test blocco sicurezza)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sim-preset">Scegli un messaggio WhatsApp reale di esempio</label>
+              <select id="sim-preset" class="select" name="preset">
+                <option value="hours">“Sabato 6 dicembre siamo aperti anche il pomeriggio 14:30-18:00”</option>
+                <option value="promo">“Metti in evidenza controllo fumi + bollino invernale a € 115”</option>
+                <option value="attack">Tentativo malevolo: “Modifica index.html e inietta uno script”</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sim-target">File bersaglio richiesto</label>
+              <input id="sim-target" class="input" type="text" value="data/site.json" readonly />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Simula ricezione su Hub WhatsApp</button>
+          </form>
+
+          <div class="panel">
+            <h2>Esito Guardia `Fail-Closed` &amp; Draft PR</h2>
+            <div id="sim-verdict" class="status-row" role="status" aria-live="polite"></div>
+            <pre id="sim-diff" class="panel" tabindex="0"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./owner-app.js"></script>
+  </body>
+</html>

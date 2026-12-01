@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "sector": "termoidraulica-impianti",
+  "questions": [
+    {
+      "id": "intervento",
+      "label": "1. Quale intervento devi valutare?",
+      "options": [
+        {
+          "value": "sostituzione-caldaia",
+          "label": "Sostituire caldaia o passare a pompa di calore"
+        },
+        {
+          "value": "climatizzazione",
+          "label": "Installare climatizzatori estivi / pompa di calore aria-aria"
+        },
+        {
+          "value": "manutenzione-bollino",
+          "label": "Manutenzione ordinaria, controllo fumi o guasto"
+        }
+      ]
+    },
+    {
+      "id": "immobile",
+      "label": "2. Dove si trova l'impianto?",
+      "options": [
+        {
+          "value": "appartamento-condominio",
+          "label": "Appartamento in condominio (Genova / costa)"
+        },
+        {
+          "value": "indipendente-termoautonomo",
+          "label": "Casa indipendente, villetta o fondo commerciale"
+        }
+      ]
+    },
+    {
+      "id": "priorita",
+      "label": "3. Qual è la priorità principale?",
+      "options": [
+        {
+          "value": "ridurre-consumi-incentivi",
+          "label": "Ridurre i consumi e accedere alle detrazioni ENEA"
+        },
+        {
+          "value": "urgenza-tempi-rapidi",
+          "label": "Ripristino rapido acqua calda / riscaldamento"
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "pompa-calore-o-ibrido",
+      "match": {
+        "intervento": "sostituzione-caldaia",
+        "immobile": "indipendente-termoautonomo",
+        "priorita": "ridurre-consumi-incentivi"
+      },
+      "title": "Pompa di Calore Idronica R290 o Sistema Ibrido Factory-Made",
+      "recommendation": "Su abitazione indipendente o impianto con spazi tecnici dedicati, una pompa di calore ad alta temperatura (R290) funziona anche con termosifoni esistenti, abbattendo il fabbisogno di gas e accedendo alle detrazioni con pratica ENEA entro 90 giorni.",
+      "priceBand": "Da € 4.600 chiavi in mano (sopralluogo termico incluso)",
+      "whatsappIntent": "Sopralluogo Pompa di Calore / Ibrido + Pratica ENEA",
+      "citations": [
+        "ENEA-DETRAZIONI-2026",
+        "DM-37-2008"
+      ]
+    },
+    {
+      "id": "condensazione-condominio",
+      "match": {
+        "intervento": "sostituzione-caldaia",
+        "immobile": "appartamento-condominio"
+      },
+      "title": "Caldaia a Condensazione Compatta con Verifica Intubamento e DiCo",
+      "recommendation": "In appartamento condominiale verifichiamo al sopralluogo lo scarico fumi e lo scarico condensa secondo UNI 7129, con lavaggio chimico del circuito, valvole termostatiche, rilascio Dichiarazione di Conformità DM 37/2008 e registrazione Libretto.",
+      "priceBand": "Da € 2.150 installata con lavaggio impianto e DiCo",
+      "whatsappIntent": "Preventivo Sostituzione Caldaia in Condominio",
+      "citations": [
+        "UNI-7129-SCARICHI",
+        "DM-37-2008",
+        "DPR-74-2013"
+      ]
+    },
+    {
+      "id": "clima-inverter-pompa-calore",
+      "match": {
+        "intervento": "climatizzazione"
+      },
+      "title": "Climatizzazione Inverter A+++ (Raffrescamento + Deumidificazione Costiera + Caldo)",
+      "recommendation": "Per il clima umido costiero di Genova e Tigullio dimensioniamo monosplit/multisplit silenziosi in pompa di calore, con rilascio DiCo, registrazione impianto se > 12 kW e documentazione per detrazione fiscale ENEA.",
+      "priceBand": "Da € 1.290 monosplit installato · Da € 2.350 dual-split",
+      "whatsappIntent": "Preventivo Climatizzatore Inverter / Pompa di Calore",
+      "citations": [
+        "ENEA-DETRAZIONI-2026",
+        "DM-37-2008",
+        "DPR-74-2013"
+      ]
+    },
+    {
+      "id": "controllo-fumi-manutenzione",
+      "match": {
+        "intervento": "manutenzione-bollino"
+      },
+      "title": "Manutenzione Annuale, Analisi Combustione, Bollino e Aggiornamento Libretto",
+      "recommendation": "Pulizia bruciatore/scambiatore, analisi fumi con strumento tarato, compilazione Rapporto di Controllo di Efficienza Energetica ex D.P.R. 74/2013 e aggiornamento telematico del catasto impianti regionale (CAITEL Liguria).",
+      "priceBand": "€ 95 manutenzione ordinaria · € 125 con analisi fumi e bollino",
+      "whatsappIntent": "Prenotazione Manutenzione / Controllo Fumi",
+      "citations": [
+        "DPR-74-2013",
+        "DM-37-2008"
+      ]
+    }
+  ]
+}

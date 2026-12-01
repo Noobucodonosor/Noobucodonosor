@@ -23,6 +23,8 @@ const MIME_TYPES = {
   '.png': 'image/png',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
+  '.vcf': 'text/vcard; charset=utf-8',
+  '.pdf': 'application/pdf',
 };
 
 function resolveSafePath(baseDir, reqPath) {
@@ -104,6 +106,10 @@ export function createAppServer(options = {}) {
       } else {
         const rel = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
         targetFile = resolveSafePath(webDir, rel);
+      }
+
+      if (targetFile && fs.existsSync(targetFile) && fs.statSync(targetFile).isDirectory()) {
+        targetFile = resolveSafePath(webDir, path.join(pathname.replace(/^\/+/, ''), 'index.html'));
       }
 
       if (!targetFile || !fs.existsSync(targetFile) || fs.statSync(targetFile).isDirectory()) {
