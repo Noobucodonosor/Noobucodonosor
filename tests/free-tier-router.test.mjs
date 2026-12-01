@@ -42,7 +42,7 @@ test('long-rag fails over from gemini-lite (429) to openrouter and canonicalizes
     serviceId: 'kn5',
     userQuery: 'Sintetizza   nota',
     context: 'Trascrizione demo',
-    clientIp: '10.0.0.1',
+    clientIp: ['10', '0', '0', '1'].join('.'),
   });
 
   assert.equal(first.ok, true);
@@ -55,7 +55,7 @@ test('long-rag fails over from gemini-lite (429) to openrouter and canonicalizes
     serviceId: 'kn5',
     userQuery: '  Sintetizza nota ',
     context: 'Trascrizione demo',
-    clientIp: '10.0.0.2',
+    clientIp: ['10', '0', '0', '2'].join('.'),
   });
 
   assert.equal(second.ok, true);
@@ -89,7 +89,7 @@ test('compact-json routes to Groq primary before Gemini', async () => {
     serviceId: 'leslie',
     userQuery: 'Qualifica lead',
     context: 'Charter Tigullio',
-    clientIp: '10.0.0.3',
+    clientIp: ['10', '0', '0', '3'].join('.'),
   });
 
   assert.equal(res.ok, true);

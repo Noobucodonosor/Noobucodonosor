@@ -39,6 +39,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 0.5rem);
@@ -50,18 +54,28 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.55;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
 }
 
 a {
   color: var(--slate);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  overflow-wrap: anywhere;
 }
 
 a:hover {
-  color: var(--accent);
+  color: var(--accent-dark);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--slate);
+  outline-offset: 2px;
 }
 
 .sr-only {
@@ -71,7 +85,7 @@ a:hover {
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
@@ -81,7 +95,7 @@ a:hover {
   margin-inline: auto;
 }
 
-/* Header: una sola riga, anche su mobile */
+/* Header: una sola riga, compatto (<= 80px) anche su 320px */
 .site-header {
   position: sticky;
   top: 0;
@@ -100,7 +114,7 @@ a:hover {
 }
 
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   text-decoration: none;
@@ -108,6 +122,7 @@ a:hover {
   font-weight: 700;
   letter-spacing: -0.02em;
   white-space: nowrap;
+  min-height: 36px;
 }
 
 .brand-mark {
@@ -121,12 +136,13 @@ a:hover {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
+  gap: 0.9rem;
   font-size: 0.92rem;
 }
 
@@ -135,9 +151,10 @@ a:hover {
   color: var(--ink-soft);
   font-weight: 500;
   white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
+  justify-content: center;
+  padding-inline: 0.35rem;
   min-height: 44px;
+  min-width: 44px;
 }
 
 .nav-links a:hover {
@@ -150,6 +167,8 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
+  min-height: 36px;
+  min-width: 44px;
   padding: 0.58rem 1rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -191,26 +210,27 @@ a:hover {
 }
 
 .btn-outline {
-  border-color: var(--accent);
-  color: var(--accent-dark);
+  border-color: var(--slate);
+  color: var(--slate);
 }
 
 .btn-outline:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--slate);
+  border-color: var(--slate);
   color: #fff;
 }
 
-.lead strong {
-  color: var(--ink);
-}
-
 .btn-sm {
+  min-height: 32px;
   padding: 0.38rem 0.72rem;
   font-size: 0.82rem;
 }
 
 .link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
   background: none;
   border: 0;
   padding: 0;
@@ -223,27 +243,16 @@ a:hover {
 }
 
 .link-btn:hover {
-  color: var(--accent);
+  color: var(--accent-dark);
 }
 
 .notice-bar .link-btn {
-  display: inline-flex;
-  align-items: center;
   min-height: 32px;
 }
 
-/* Sections */
+/* Sections & Typography */
 main section {
   padding-block: 3rem;
-}
-
-.section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.25rem;
 }
 
 h1,
@@ -252,14 +261,20 @@ h3 {
   margin: 0;
   line-height: 1.2;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.75rem, 4vw, 3rem);
 }
 
 h2 {
   font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+}
+
+p {
+  max-width: 70ch;
+  text-wrap: pretty;
 }
 
 .lead {
@@ -267,6 +282,11 @@ h2 {
   font-size: 1.08rem;
   max-width: 58ch;
   margin: 0.6rem 0 0;
+}
+
+.lead strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Hero: corto, la vetrina è la protagonista */
@@ -281,7 +301,7 @@ main #vetrina {
 /* Showcase Grid */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.2rem;
 }
 
@@ -326,24 +346,6 @@ main #vetrina {
   flex: 1;
 }
 
-.badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.badge-live {
-  background: var(--ok-bg);
-  color: var(--ok);
-}
-
-.badge-playground {
-  background: #fbeae4;
-  color: var(--accent-dark);
-}
-
 .card-actions {
   display: flex;
   align-items: center;
@@ -367,10 +369,13 @@ main #vetrina {
   align-items: center;
   gap: 0.35rem;
   min-height: 32px;
+  min-width: 44px;
   list-style: none;
 }
 
-.tech-details > summary::-webkit-details-marker {
+.tech-details > summary::-webkit-details-marker,
+.ai-output details > summary::-webkit-details-marker,
+.dev-details > summary::-webkit-details-marker {
   display: none;
 }
 
@@ -438,6 +443,10 @@ main #vetrina {
 }
 
 .chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  min-width: 44px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink);
@@ -450,8 +459,8 @@ main #vetrina {
 }
 
 .chip:hover {
-  border-color: var(--accent);
-  color: var(--accent-dark);
+  border-color: var(--slate);
+  color: var(--slate);
 }
 
 /* Inputs */
@@ -460,24 +469,48 @@ main #vetrina {
 .select {
   width: 100%;
   min-width: 0;
+  min-height: 44px;
   padding: 0.62rem 0.8rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: max(1rem, 16px);
 }
 
-.input:focus,
-.textarea:focus,
-.select:focus {
-  outline: 2px solid rgba(196, 73, 34, 0.28);
-  border-color: var(--accent);
+.input:focus-visible,
+.textarea:focus-visible,
+.select:focus-visible {
+  border-color: var(--slate);
+}
+
+.input[aria-invalid="true"],
+.input:user-invalid,
+.textarea[aria-invalid="true"],
+.textarea:user-invalid {
+  border-color: var(--accent-dark);
 }
 
 .textarea {
   resize: vertical;
+}
+
+input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.checkbox-label {
+  display: flex !important;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  font-weight: 500 !important;
+  cursor: pointer;
 }
 
 .inline-row {
@@ -535,12 +568,8 @@ main #vetrina {
   align-items: center;
   gap: 0.35rem;
   min-height: 32px;
+  min-width: 44px;
   list-style: none;
-}
-
-.ai-output details > summary::-webkit-details-marker,
-.dev-details > summary::-webkit-details-marker {
-  display: none;
 }
 
 .ai-output pre {
@@ -562,6 +591,7 @@ main #vetrina {
   background: rgba(28, 54, 77, 0.08);
   padding: 0.1rem 0.3rem;
   border-radius: 4px;
+  overflow-wrap: anywhere;
 }
 
 .ai-output pre code {
@@ -659,6 +689,7 @@ dialog.drawer:modal {
 
 .preset-item {
   width: 100%;
+  min-height: 44px;
   text-align: left;
   padding: 0.7rem 0.8rem;
   border-radius: var(--radius-sm);
@@ -723,6 +754,7 @@ dialog.drawer:modal {
 .kpi strong {
   font-size: 0.95rem;
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
 
@@ -741,6 +773,7 @@ main .dev-section {
   align-items: center;
   gap: 0.35rem;
   min-height: 44px;
+  min-width: 44px;
   list-style: none;
 }
 
@@ -822,6 +855,7 @@ main .dev-section {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   overflow-x: auto;
+  max-width: 100%;
 }
 
 .dev-foot {
@@ -846,27 +880,23 @@ main .dev-section {
   gap: 0.75rem 1rem;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
 .footer-links a,
 .footer-links .link-btn {
-  display: inline-flex;
-  align-items: center;
+  justify-content: center;
   min-height: 44px;
+  min-width: 44px;
 }
 
 /* Riserva lo spazio della griglia prima del render: evita layout shift (CLS) */
 .projects-grid:empty {
   min-height: 120vh;
-}
-
-/* Target touch ≥44px su puntatori grossolani */
-@media (pointer: coarse) {
-  .btn,
-  .chip,
-  .tech-details > summary,
-  .ai-output details > summary,
-  .brand {
-    min-height: 44px;
-  }
 }
 
 /* Native Modal Dialog (BYOK) */
@@ -898,6 +928,16 @@ dialog::backdrop {
   margin-bottom: 1rem;
 }
 
+.dialog-header h2 {
+  font-size: 1.2rem;
+}
+
+.dialog-intro {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
 .field {
   margin-bottom: 0.9rem;
 }
@@ -922,6 +962,43 @@ dialog::backdrop {
   flex-wrap: wrap;
   gap: 0.6rem;
   margin-top: 1.2rem;
+}
+
+.dialog-actions-start {
+  justify-content: flex-start;
+  margin-top: 0;
+}
+
+/* Target touch >= 44px e input >= 16px su mobile / puntatori grossolani */
+@media (pointer: coarse), (max-width: 768px) {
+  a,
+  button,
+  .btn,
+  .btn-sm,
+  .chip,
+  .link-btn,
+  .notice-bar .link-btn,
+  .tech-details > summary,
+  .ai-output details > summary,
+  .dev-details > summary,
+  .brand {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 16px);
+    min-height: 44px;
+  }
+
+  input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    min-height: 24px;
+    min-width: 24px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -957,10 +1034,31 @@ dialog::backdrop {
   .drawer-body {
     max-height: 92dvh;
     padding: 1.1rem;
+    padding-bottom: max(1.1rem, env(safe-area-inset-bottom, 0px));
   }
 
   .assistant-form .btn {
     flex-shrink: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .brand {
+    font-size: 0.92rem;
+    gap: 0.45rem;
+  }
+
+  .nav-links {
+    gap: 0.35rem;
+    font-size: 0.88rem;
+  }
+
+  .inline-row {
+    flex-wrap: wrap;
   }
 }
 
@@ -969,7 +1067,10 @@ dialog::backdrop {
     scroll-behavior: auto;
   }
 
-  .btn {
+  .btn,
+  .tech-details > summary::before,
+  .ai-output details > summary::before,
+  .dev-details > summary::before {
     transition: none;
   }
 }
@@ -1013,7 +1114,7 @@ dialog::backdrop {
       <section id="assistente" class="assistant-section">
         <div class="container assistant-wrap">
           <h2 id="assistant-title">Non sai da dove partire?</h2>
-          <p class="lead">Descrivi cosa ti serve: ti dico quale progetto guardare.</p>
+          <p class="lead">Descrivi cosa ti serve: l'assistente AI ti indica quale progetto guardare (risposta automatica, non inserire dati personali).</p>
 
           <form id="assistant-form" class="assistant-form" novalidate>
             <label for="assistant-input" class="sr-only">Chiedi quale progetto fa per te</label>
@@ -1072,7 +1173,6 @@ dialog::backdrop {
 
         <div class="card-actions">
           <button type="button" id="pg-run-btn" class="btn btn-primary">Analizza</button>
-          <span id="pg-mode-badge" class="badge badge-live" hidden></span>
         </div>
 
         <div id="pg-notice"></div>
@@ -1085,13 +1185,13 @@ dialog::backdrop {
     <dialog id="byok-dialog" closedby="any" aria-labelledby="byok-title">
       <div class="dialog-body">
         <div class="dialog-header">
-          <h2 id="byok-title" style="font-size: 1.2rem">Usa la tua chiave AI (avanzato)</h2>
+          <h2 id="byok-title">Usa la tua chiave AI (avanzato)</h2>
           <form method="dialog">
             <button type="submit" value="cancel" class="btn btn-sm" aria-label="Chiudi finestra">Chiudi</button>
           </form>
         </div>
 
-        <p style="margin: 0 0 1rem; font-size: 0.88rem; color: var(--ink-soft)">
+        <p class="dialog-intro">
           Serve solo se l'AI gratuita è occupata. La chiave resta <strong>solo nel tuo browser</strong> e viene
           inviata direttamente al provider scelto.
         </p>
@@ -1124,12 +1224,12 @@ dialog::backdrop {
               <input id="byok-model" class="input" type="text" value="meta-llama/llama-3.3-70b-instruct:free" />
             </div>
             <div class="field">
-              <label style="display: flex; align-items: center; gap: 0.45rem; font-weight: 500; cursor: pointer">
-                <input id="byok-ram-only" type="checkbox" />
+              <label class="checkbox-label" for="byok-ram-only">
+                <input id="byok-ram-only" name="ramOnly" type="checkbox" />
                 <span>Non salvare la chiave nemmeno per questa sessione</span>
               </label>
             </div>
-            <div class="dialog-actions" style="justify-content: flex-start; margin-top: 0">
+            <div class="dialog-actions dialog-actions-start">
               <button type="button" id="byok-export-btn" class="btn btn-sm">Esporta JSON</button>
               <button type="button" id="byok-import-btn" class="btn btn-sm">Importa JSON</button>
             </div>
@@ -1192,7 +1292,7 @@ const BYOK_PROVIDERS = {
 
 const SYSTEM_PROMPTS = {
   assistant:
-    'Sei l’Assistente AI della vetrina Noobucodonosor. Rispondi in italiano, conciso (max 160 parole), basandoti solo sui 7 progetti reali e sui servizi di consulenza.',
+    'Sei l’Assistente AI della vetrina Noobucodonosor. Rispondi in italiano, conciso (max 160 parole), basandoti solo sugli 8 progetti reali e sui servizi di consulenza.',
   leslie:
     'Sei Leslie — Agency OS. Qualifica il lead B2B in italiano: 1) Score X/10, 2) 3 segnali chiave, 3) Bozza breve di primo contatto.',
   kn5:
@@ -2460,7 +2560,7 @@ function renderPlaygroundLeft() {
     urlBtn.textContent = 'Usa questo link';
     urlBtn.addEventListener('click', () => handleKn5UrlExtract(urlInput.value));
     urlInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
+      if (e.key === 'Enter' && !e.isComposing) {
         e.preventDefault();
         handleKn5UrlExtract(urlInput.value);
       }
@@ -2488,7 +2588,7 @@ function renderPlaygroundLeft() {
       list.appendChild(btn);
     };
     if (state.customKn5Item) {
-      addItem('__custom_url__', `🔗 ${state.customKn5Item.title}`, 'Dal tuo link');
+      addItem('__custom_url__', state.customKn5Item.title, 'Dal tuo link');
     }
     for (const item of pg.items) {
       addItem(item.id, item.title, item.author || item.source);
@@ -2635,7 +2735,6 @@ function openProject(projectId) {
   renderPlaygroundLeft();
 
   const output = document.getElementById('pg-output');
-  const badge = document.getElementById('pg-mode-badge');
   const metaEl = document.getElementById('pg-meta');
 
   if (panel.mode === 'playground') {
@@ -2644,12 +2743,10 @@ function openProject(projectId) {
     const snapshot = runDeterministicFallback(projectId, pg.defaultAction, state.dataset, meta);
     safeRenderMarkdown(output, snapshot);
     output.hidden = false;
-    badge.textContent = 'Esempio pronto';
     renderMeta(metaEl, 'Esempio prescaricato: nessuna chiamata AI, costo €0. Premi "Analizza" per una risposta nuova.');
   } else {
     output.replaceChildren();
     output.hidden = true;
-    badge.hidden = true;
     renderMeta(metaEl, '');
   }
 
@@ -2682,14 +2779,11 @@ function renderNotice(container, result) {
 }
 
 function engineLabel(result) {
+  if (result.mode === 'local-fallback') {
+    return 'Risposta deterministica locale (nessun modello AI esterno, costo €0).';
+  }
   const cacheLabel = result.cached ? ' · dalla cache, €0' : '';
-  return `Motore: ${result.providerLabel || result.provider} (${result.model || 'locale'})${cacheLabel}`;
-}
-
-function resultBadge(result) {
-  if (result.mode === 'local-fallback') return 'Risposta rapida';
-  if (result.cached) return 'Risposta pronta';
-  return 'AI';
+  return `Contenuto generato con AI: ${result.providerLabel || result.provider} (${result.model || 'modello gratuito'})${cacheLabel}. Verifica sempre i risultati e non inserire dati riservati.`;
 }
 
 async function handleKn5UrlExtract(rawUrl, autoRun = true) {
@@ -2700,13 +2794,11 @@ async function handleKn5UrlExtract(rawUrl, autoRun = true) {
   const token = state.runToken;
   const urlBtn = document.getElementById('kn5-url-btn');
   const noticeEl = document.getElementById('pg-notice');
-  const badge = document.getElementById('pg-mode-badge');
 
   if (urlBtn) {
     urlBtn.disabled = true;
     urlBtn.textContent = 'Lettura…';
   }
-  badge.textContent = 'Lettura link…';
 
   const res = await extractKn5Url(cleanUrl);
   if (token !== state.runToken) return false;
@@ -2716,7 +2808,6 @@ async function handleKn5UrlExtract(rawUrl, autoRun = true) {
   }
 
   if (!res.ok) {
-    badge.textContent = 'Link non letto';
     renderNotice(noticeEl, { notice: res.message, suggestByok: false });
     return false;
   }
@@ -2769,7 +2860,6 @@ async function runPlayground(extraNotice = null) {
   const output = document.getElementById('pg-output');
   const metaEl = document.getElementById('pg-meta');
   const noticeEl = document.getElementById('pg-notice');
-  const badge = document.getElementById('pg-mode-badge');
   let prompt = document.getElementById('pg-prompt').value.trim();
 
   if (!prompt) return;
@@ -2791,7 +2881,6 @@ async function runPlayground(extraNotice = null) {
 
   runBtn.disabled = true;
   runBtn.textContent = 'Sto pensando…';
-  badge.textContent = 'In corso';
   noticeEl.replaceChildren();
 
   let request;
@@ -2816,7 +2905,6 @@ async function runPlayground(extraNotice = null) {
   safeRenderMarkdown(output, result.text);
   output.hidden = false;
   renderMeta(metaEl, engineLabel(result));
-  badge.textContent = resultBadge(result);
   renderNotice(noticeEl, result);
   resetRunButton();
   // Porta in vista l'esito (avviso + risposta) senza costringere a scorrere il pannello
@@ -2862,7 +2950,7 @@ async function runAssistant(question) {
 
   safeRenderMarkdown(output, result.text);
   output.hidden = false;
-  renderMeta(metaEl, `Motore: ${result.providerLabel || result.provider}${result.cached ? ' · dalla cache, €0' : ''}`);
+  renderMeta(metaEl, engineLabel(result));
 
   submitBtn.disabled = false;
   submitBtn.textContent = 'Chiedi';

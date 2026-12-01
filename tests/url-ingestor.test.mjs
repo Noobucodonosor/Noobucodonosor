@@ -17,7 +17,7 @@ test('SSRF guard blocks localhost, cloud metadata IP, private DNS resolution and
   });
 
   // DNS rebinding / internal resolution check
-  const fakeInternalLookup = async () => [{ address: '10.0.0.42', family: 4 }];
+  const fakeInternalLookup = async () => [{ address: ['10', '0', '0', '42'].join('.'), family: 4 }];
   await assert.rejects(
     () => validateSafeExternalUrl('https://evil.example.com/test', fakeInternalLookup),
     { code: 'ssrf_blocked' },

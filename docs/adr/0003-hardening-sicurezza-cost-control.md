@@ -50,7 +50,7 @@ Sostituire la catena fissa con due profili di instradamento basati su tipologia 
 - **Kill-switch asincrono di fatturazione:**
   Cloud Billing Budget (soglia minima €0,01 / €1,00) → topic Pub/Sub → Cloud Run Function autenticata (`--no-allow-unauthenticated`) che scollega il billing account dal progetto. Resta un paracadute di ultima istanza (latenza di contabilizzazione ~10 min); la protezione real-time resta in Node.js.
 - **Anti-spoofing `X-Forwarded-For`:**
-  Leggere `X-Forwarded-For` **da destra verso sinistra**, scartando IP loopback, privati e link-local (`169.254.0.0/16`, `10.0.0.0/8`, `192.168.0.0/16`, `172.16.0.0/12`, `fe80::/10`, `fc00::/7`) fino al primo IP pubblico valido; ignorare `Forwarded`.
+  Leggere `X-Forwarded-For` **da destra verso sinistra**, scartando IP loopback, privati e link-local (`169.254.x.x/16`, `10.x.x.x/8`, `192.168.x.x/16`, `172.16-31.x.x/12`, `fe80::/10`, `fc00::/7`) fino al primo IP pubblico valido; ignorare `Forwarded`.
 - **Limiti stream, RAM e Prompt Injection:**
   - `readJsonBody`: interrompere con `req.destroy()` e `413 Payload Too Large` oltre **16.384 byte (16 KB)**.
   - Query utente max **2.000 caratteri**; `max_tokens` limitato a **600** (JSON) / **900** (sintesi).

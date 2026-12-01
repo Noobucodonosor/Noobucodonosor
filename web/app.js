@@ -621,7 +621,7 @@ function renderPlaygroundLeft() {
     urlBtn.textContent = 'Usa questo link';
     urlBtn.addEventListener('click', () => handleKn5UrlExtract(urlInput.value));
     urlInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
+      if (e.key === 'Enter' && !e.isComposing) {
         e.preventDefault();
         handleKn5UrlExtract(urlInput.value);
       }
@@ -649,7 +649,7 @@ function renderPlaygroundLeft() {
       list.appendChild(btn);
     };
     if (state.customKn5Item) {
-      addItem('__custom_url__', `🔗 ${state.customKn5Item.title}`, 'Dal tuo link');
+      addItem('__custom_url__', state.customKn5Item.title, 'Dal tuo link');
     }
     for (const item of pg.items) {
       addItem(item.id, item.title, item.author || item.source);
@@ -796,7 +796,6 @@ function openProject(projectId) {
   renderPlaygroundLeft();
 
   const output = document.getElementById('pg-output');
-  const badge = document.getElementById('pg-mode-badge');
   const metaEl = document.getElementById('pg-meta');
 
   if (panel.mode === 'playground') {
@@ -805,12 +804,10 @@ function openProject(projectId) {
     const snapshot = runDeterministicFallback(projectId, pg.defaultAction, state.dataset, meta);
     safeRenderMarkdown(output, snapshot);
     output.hidden = false;
-    badge.textContent = 'Esempio pronto';
     renderMeta(metaEl, 'Esempio prescaricato: nessuna chiamata AI, costo €0. Premi "Analizza" per una risposta nuova.');
   } else {
     output.replaceChildren();
     output.hidden = true;
-    badge.hidden = true;
     renderMeta(metaEl, '');
   }
 
@@ -843,14 +840,11 @@ function renderNotice(container, result) {
 }
 
 function engineLabel(result) {
+  if (result.mode === 'local-fallback') {
+    return 'Risposta deterministica locale (nessun modello AI esterno, costo €0).';
+  }
   const cacheLabel = result.cached ? ' · dalla cache, €0' : '';
-  return `Motore: ${result.providerLabel || result.provider} (${result.model || 'locale'})${cacheLabel}`;
-}
-
-function resultBadge(result) {
-  if (result.mode === 'local-fallback') return 'Risposta rapida';
-  if (result.cached) return 'Risposta pronta';
-  return 'AI';
+  return `Contenuto generato con AI: ${result.providerLabel || result.provider} (${result.model || 'modello gratuito'})${cacheLabel}. Verifica sempre i risultati e non inserire dati riservati.`;
 }
 
 async function handleKn5UrlExtract(rawUrl, autoRun = true) {
@@ -861,13 +855,11 @@ async function handleKn5UrlExtract(rawUrl, autoRun = true) {
   const token = state.runToken;
   const urlBtn = document.getElementById('kn5-url-btn');
   const noticeEl = document.getElementById('pg-notice');
-  const badge = document.getElementById('pg-mode-badge');
 
   if (urlBtn) {
     urlBtn.disabled = true;
     urlBtn.textContent = 'Lettura…';
   }
-  badge.textContent = 'Lettura link…';
 
   const res = await extractKn5Url(cleanUrl);
   if (token !== state.runToken) return false;
@@ -877,7 +869,6 @@ async function handleKn5UrlExtract(rawUrl, autoRun = true) {
   }
 
   if (!res.ok) {
-    badge.textContent = 'Link non letto';
     renderNotice(noticeEl, { notice: res.message, suggestByok: false });
     return false;
   }
@@ -930,7 +921,6 @@ async function runPlayground(extraNotice = null) {
   const output = document.getElementById('pg-output');
   const metaEl = document.getElementById('pg-meta');
   const noticeEl = document.getElementById('pg-notice');
-  const badge = document.getElementById('pg-mode-badge');
   let prompt = document.getElementById('pg-prompt').value.trim();
 
   if (!prompt) return;
@@ -952,7 +942,6 @@ async function runPlayground(extraNotice = null) {
 
   runBtn.disabled = true;
   runBtn.textContent = 'Sto pensando…';
-  badge.textContent = 'In corso';
   noticeEl.replaceChildren();
 
   let request;
@@ -977,7 +966,6 @@ async function runPlayground(extraNotice = null) {
   safeRenderMarkdown(output, result.text);
   output.hidden = false;
   renderMeta(metaEl, engineLabel(result));
-  badge.textContent = resultBadge(result);
   renderNotice(noticeEl, result);
   resetRunButton();
   // Porta in vista l'esito (avviso + risposta) senza costringere a scorrere il pannello
@@ -1023,7 +1011,7 @@ async function runAssistant(question) {
 
   safeRenderMarkdown(output, result.text);
   output.hidden = false;
-  renderMeta(metaEl, `Motore: ${result.providerLabel || result.provider}${result.cached ? ' · dalla cache, €0' : ''}`);
+  renderMeta(metaEl, engineLabel(result));
 
   submitBtn.disabled = false;
   submitBtn.textContent = 'Chiedi';

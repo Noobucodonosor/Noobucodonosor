@@ -52,7 +52,7 @@
       <section id="assistente" class="assistant-section">
         <div class="container assistant-wrap">
           <h2 id="assistant-title">Non sai da dove partire?</h2>
-          <p class="lead">Descrivi cosa ti serve: ti dico quale progetto guardare.</p>
+          <p class="lead">Descrivi cosa ti serve: l'assistente AI ti indica quale progetto guardare (risposta automatica, non inserire dati personali).</p>
 
           <form id="assistant-form" class="assistant-form" novalidate>
             <label for="assistant-input" class="sr-only">Chiedi quale progetto fa per te</label>
@@ -109,7 +109,7 @@
                   <code>packages/ai-gateway</code>: Node.js 22, zero dipendenze, CORS allowlist, ALTCHA PoW e rate
                   limiting. Pronto per locale o Cloud Run.
                 </p>
-                <pre tabindex="0" aria-label="Comandi per avviare il gateway"><code>git clone https://github.com/Noobucodonosor/Noobucodonosor.git
+                <pre tabindex="0" role="region" aria-label="Comandi per avviare il gateway"><code>git clone https://github.com/Noobucodonosor/Noobucodonosor.git
 cd Noobucodonosor
 cp .env.example .env
 node server/index.mjs</code></pre>
@@ -160,7 +160,6 @@ node server/index.mjs</code></pre>
 
         <div class="card-actions">
           <button type="button" id="pg-run-btn" class="btn btn-primary">Analizza</button>
-          <span id="pg-mode-badge" class="badge badge-live" hidden></span>
         </div>
 
         <div id="pg-notice"></div>
@@ -173,13 +172,13 @@ node server/index.mjs</code></pre>
     <dialog id="byok-dialog" closedby="any" aria-labelledby="byok-title">
       <div class="dialog-body">
         <div class="dialog-header">
-          <h2 id="byok-title" style="font-size: 1.2rem">Usa la tua chiave AI (avanzato)</h2>
+          <h2 id="byok-title">Usa la tua chiave AI (avanzato)</h2>
           <form method="dialog">
             <button type="submit" value="cancel" class="btn btn-sm" aria-label="Chiudi finestra">Chiudi</button>
           </form>
         </div>
 
-        <p style="margin: 0 0 1rem; font-size: 0.88rem; color: var(--ink-soft)">
+        <p class="dialog-intro">
           Serve solo se l'AI gratuita è occupata. La chiave resta <strong>solo nel tuo browser</strong> e viene
           inviata direttamente al provider scelto.
         </p>
@@ -212,12 +211,12 @@ node server/index.mjs</code></pre>
               <input id="byok-model" class="input" type="text" value="meta-llama/llama-3.3-70b-instruct:free" />
             </div>
             <div class="field">
-              <label style="display: flex; align-items: center; gap: 0.45rem; font-weight: 500; cursor: pointer">
-                <input id="byok-ram-only" type="checkbox" />
+              <label class="checkbox-label" for="byok-ram-only">
+                <input id="byok-ram-only" name="ramOnly" type="checkbox" />
                 <span>Non salvare la chiave nemmeno per questa sessione</span>
               </label>
             </div>
-            <div class="dialog-actions" style="justify-content: flex-start; margin-top: 0">
+            <div class="dialog-actions dialog-actions-start">
               <button type="button" id="byok-export-btn" class="btn btn-sm">Esporta JSON</button>
               <button type="button" id="byok-import-btn" class="btn btn-sm">Importa JSON</button>
             </div>

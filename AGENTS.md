@@ -23,6 +23,10 @@
 | File / Cartella | Ruolo |
 | :--- | :--- |
 | [`VISION.md`](./VISION.md) | **Visione del progetto** (vetrina ~€0, servizi prescaricati, pool API free-tier, binari separati). |
+| [`SECURITY.md`](./SECURITY.md) | **Security Policy, FinOps 3-tier (`poteri`) & Trasparenza EU AI Act Art. 50** (`secai`). |
+| [`DESIGN.md`](./DESIGN.md) | **Contratto UI Anti-Slop v2.0** (token cromatici/tipografici, banned tokens e invarianti L1/L2). |
+| [`docs/EXCLUSION_REGISTER.md`](./docs/EXCLUSION_REGISTER.md) | **Registro delle Esclusioni & Progressive Disclosure** (`[ELIMINA]`, `[NASCONDI]`, `[ACCORPA]`). |
+| [`packages/ai-gateway/`](./packages/ai-gateway/) | **Motore AI Gateway zero-brand** (`ADR-0004`: router free-tier, CORS allowlist, ALTCHA PoW). |
 | [`docs/adr/README.md`](./docs/adr/README.md) | **Indice degli ADR**, diagramma architetturale Mermaid e **Master Task Backlog**. |
 | [`docs/adr/NNNN-*.md`](./docs/adr/) | Singoli Architecture Decision Records con contesto, decisioni e task collegati. |
 | [`README.md`](./README.md) | Pagina vetrina pubblica del profilo GitHub, aggiornata automaticamente tra i marker HTML. |
@@ -63,7 +67,9 @@
 - **Mai committare segreti:** Il file `.env` e i database locali (`*.db`, `*.sqlite`) devono restare sempre in `.gitignore`. In CI usare esclusivamente `${{ secrets.GITHUB_TOKEN }}`.
 - **Verifica Pre-Release:** Prima di fare push di milestone importanti, esegui:
   ```bash
-  python3 ~/.gemini/config/skills/adr-github-methodology/scripts/pre_release_check.py
+  nice -n 12 python3 ~/.gemini/config/skills/adr-github-methodology/scripts/pre_release_check.py
+  nice -n 12 python3 ~/.gemini/config/skills/poteri/scripts/poteri_radar.py --scrub-check .
+  nice -n 12 python3 ~/.gemini/config/skills/secai/scripts/secai_audit.py . --strict
   ```
 
 ---
