@@ -65,12 +65,13 @@
   ```bash
   python3 scripts/pre_release_check.py .
   ```
-  Lo script e' versionato nel repo (non piu' letto da una cartella di skill esterna),
-  cosi' anche il job `adr-pre-release.yml` lo trova: prima lo cercava in `scripts/` e,
-  non trovandolo, saltava il controllo in silenzio.
+  Lo script è versionato nel repo (non più letto da una cartella di skill esterna),
+  così anche il job `adr-pre-release.yml` lo trova: prima lo cercava in `scripts/` e,
+  non trovandolo, saltava il controllo in silenzio. Ora quel job **fallisce** se lo
+  script manca, invece di passare oltre.
   **Come leggere l'esito:** `exit 0` significa "nessun segreto fra i pattern cercati";
-  `exit 2` significa INCOMPLETE, cioe' che uno o piu' controlli non sono stati eseguiti
-  (per esempio i comandi Git fuori da un repository). Un controllo non eseguito non e'
+  `exit 2` significa INCOMPLETE, cioè che uno o più controlli non sono stati eseguiti
+  (per esempio i comandi Git fuori da un repository). Un controllo non eseguito non è
   un controllo superato. Copertura parziale per definizione: affiancare uno scrubber con
   pattern complementari.
 
