@@ -32,7 +32,7 @@ export const PROJECTS = [
     repo: 'basilico',
     title: 'Basilico — Rapallo',
     category: 'App Consumer & Risparmio',
-    liveUrl: 'https://basilico-txfxsxuuma-ew.a.run.app/?room=room-1-negozi',
+    liveUrl: 'https://noobucodonosor.github.io/cibo-app/?room=room-1-negozi',
     liveLabel: 'Apri Vista Offerte',
     infoUrl: 'https://github.com/Noobucodonosor/basilico',
     summary:

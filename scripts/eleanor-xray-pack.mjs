@@ -88,7 +88,7 @@ const SECTOR_MODULE_MAP = {
       'Area riservata titolare: calcolo Food Cost al grammo dish_bom (C.I.B.O.)',
       'Aggiornamento piatto del giorno o orari con un messaggio WhatsApp',
     ],
-    showcaseDemoUrl: 'https://basilico-txfxsxuuma-ew.a.run.app/?room=room-1-negozi',
+    showcaseDemoUrl: 'https://noobucodonosor.github.io/cibo-app/?room=room-1-negozi',
     pageType: 'place',
   },
   7: {

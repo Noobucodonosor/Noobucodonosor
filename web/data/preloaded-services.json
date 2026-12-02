@@ -33,7 +33,7 @@
       "category": "App Consumer & Lista Spesa",
       "accessType": "live",
       "badge": "Lista Spesa · Cloud Run",
-      "liveUrl": "https://basilico-txfxsxuuma-ew.a.run.app/?room=room-6-pianificatore",
+      "liveUrl": "https://noobucodonosor.github.io/cibo-app/?room=room-6-pianificatore",
       "repoUrl": "https://github.com/Noobucodonosor/basilico",
       "previewUrl": "https://raw.githubusercontent.com/Noobucodonosor/basilico/main/docs/preview/social-preview.png",
       "summary": "Confronta in tempo reale offerte e volantini dei 14 supermercati reali di Rapallo, organizza la dispensa e pianifica la spesa settimanale anche offline (PWA).",

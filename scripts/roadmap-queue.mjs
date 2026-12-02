@@ -441,7 +441,7 @@ export function discoverWorkspaceTodos(workspaceRoot = path.resolve(process.cwd(
 
 export const LIVE_ENDPOINTS = [
   { repo: 'Noobucodonosor', url: 'https://noobucodonosor-hub-664856461640.us-central1.run.app/api/health' },
-  { repo: 'basilico', url: 'https://basilico-txfxsxuuma-ew.a.run.app' },
+  { repo: 'basilico', url: 'https://noobucodonosor.github.io/cibo-app/' },
   { repo: 'mediometeo', url: 'https://mediometeo-664856461640.europe-west1.run.app' },
   { repo: 'genova-settimana', url: 'https://noobucodonosor.github.io/genova-settimana/' },
   { repo: 'resuscipack', url: 'https://noobucodonosor.github.io/resuscipack/' },
