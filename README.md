@@ -39,7 +39,7 @@ Tutti i 9 prodotti qui sotto sono esplorabili subito online (con repository sorg
 <summary><strong>Stato dei Progetti in Tempo Reale & Dettagli Architetturali (ADR-0001..0004)</strong></summary>
 
 <!-- PULSE:START -->
-> **9** progetti attivi in vetrina · **0** miglioramenti negli ultimi 7 giorni · **0** aggiornati oggi · *Ultimo controllo automatico: 06 dic 2026, 04:58*
+> **9** progetti attivi in vetrina · **0** miglioramenti negli ultimi 7 giorni · **0** aggiornati oggi · *Ultimo controllo automatico: 06 dic 2026, 14:33*
 
 | Progetto | Ambito | Stato | Ultimo aggiornamento | Attività (7 giorni) |
 | :--- | :--- | :--- | :--- | :---: |
